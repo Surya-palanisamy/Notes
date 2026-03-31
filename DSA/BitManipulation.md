@@ -18,6 +18,13 @@ if ((n & 1) == 0) System.out.println("Even");
 else System.out.println("Odd");
 
 ```
+```python
+n = 13
+if (n & 1) == 0:
+    print("Even")
+else:
+    print("Odd")
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -47,6 +54,13 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def addDigits(self, n: int) -> int:
+        if n == 0:
+            return 0
+        return 1 + (n - 1) % 9
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -70,6 +84,11 @@ class Solution {
 int n = 7;
 int result = n << 1;
 System.out.println(result);
+```
+```python
+n = 7
+result = n << 1
+print(result)
 ```
 
 | Type  | Value    |
@@ -95,6 +114,11 @@ System.out.println(result);
 int n = 14;
 int result = n >> 1;
 System.out.println(result);
+```
+```python
+n = 14
+result = n >> 1
+print(result)
 ```
 
 | Type  | Value    |
@@ -126,6 +150,13 @@ if (n > 0 && (n & (n - 1)) == 0)
 else
     System.out.println("Not power of 2");
 ```
+```python
+n = 16
+if n > 0 and (n & (n - 1)) == 0:
+    print("Power of 2")
+else:
+    print("Not power of 2")
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -155,6 +186,14 @@ while (n != 0) {
 }
 System.out.println(count);
 ```
+```python
+n = 15
+count = 0
+while n != 0:
+    count += (n & 1)
+    n = n >> 1
+print(count)
+```
 
 | Type  | Value        |
 | ----- | ------------ |
@@ -181,6 +220,11 @@ for (int i = 0; i <= n; i++) {
     System.out.println("2^" + i + " = " + (1 << i));
 }
 ```
+```python
+n = 5
+for i in range(n + 1):
+    print(f"2^{i} = {1 << i}")
+```
 
 | Type | Value    |
 | ---- | -------- |
@@ -205,6 +249,12 @@ for (int i = 0; i <= n; i++) {
 int n = 10, k = 2;
 n = n | (1 << k);
 System.out.println(n);
+```
+```python
+n = 10
+k = 2
+n = n | (1 << k)
+print(n)
 ```
 
 | Type  | Value    |
@@ -231,6 +281,12 @@ System.out.println(n);
 int n = 14, k = 1;
 n = n & ~(1 << k);
 System.out.println(n);
+```
+```python
+n = 14
+k = 1
+n = n & ~(1 << k)
+print(n)
 ```
 
 ````
@@ -260,6 +316,12 @@ n = n ^ (1 << k);
 System.out.println(n);
 
 ````
+```python
+n = 12
+k = 2
+n = n ^ (1 << k)
+print(n)
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -289,6 +351,14 @@ while ((n & 1) == 0 && n != 0) {
 }
 System.out.println(count);
 
+```
+```python
+n = 40
+count = 0
+while (n & 1) == 0 and n != 0:
+    count += 1
+    n = n >> 1
+print(count)
 ```
 
 | Type  | Value        |
@@ -324,6 +394,14 @@ public int[] countBits(int n) {
     return ans;
 }
 
+```
+```python
+class Solution:
+    def countBits(self, n: int) -> List[int]:
+        ans = [0] * (n + 1)
+        for i in range(1, n + 1):
+            ans[i] = ans[i >> 1] + (i & 1)
+        return ans
 ```
 
 | i   | Binary | i>>1 | ans[i>>1] | (i&1) | ans[i] |
@@ -386,6 +464,19 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def minOperations(self, s: str) -> int:
+        p1 = p2 = 0
+        for i, char in enumerate(s):
+            e1 = '0' if i % 2 == 0 else '1'
+            e2 = '1' if i % 2 == 0 else '0'
+            if char != e1:
+                p1 += 1
+            if char != e2:
+                p2 += 1
+        return min(p1, p2)
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -435,6 +526,23 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def addBinary(self, a: str, b: str) -> str:
+        res = []
+        i, j, carry = len(a) - 1, len(b) - 1, 0
+        while i >= 0 or j >= 0 or carry:
+            s = carry
+            if i >= 0:
+                s += int(a[i])
+                i -= 1
+            if j >= 0:
+                s += int(b[j])
+                j -= 1
+            res.append(str(s % 2))
+            carry = s // 2
+        return "".join(res[::-1])
+```
 
 | Type  | Value            |
 | ----- | ---------------- |
@@ -480,6 +588,17 @@ class Solution {
         return a;
     }
 }
+```
+```python
+class Solution:
+    def getSum(self, a: int, b: int) -> int:
+        mask = 0xFFFFFFFF
+        max_int = 0x7FFFFFFF
+        while b != 0:
+            c = (a & b) << 1
+            a = (a ^ b) & mask
+            b = c & mask
+        return a if a <= max_int else ~(a ^ mask)
 ```
 
 ---
@@ -530,6 +649,16 @@ public class Solution {
 
 }
 ```
+```python
+class Solution:
+    def reverseBits(self, n: int) -> int:
+        res = 0
+        for _ in range(32):
+            res <<= 1
+            res |= (n & 1)
+            n >>= 1
+        return res
+```
 
 | Type             | Value    |
 | ---------------- | -------- |
@@ -571,6 +700,11 @@ class Solution {
                (n - 1) % 3 == 0;
     }
 }
+```
+```python
+class Solution:
+    def isPowerOfFour(self, n: int) -> bool:
+        return n > 0 and (n & (n - 1)) == 0 and (n - 1) % 3 == 0
 ```
 
 | Type  | Value    |
@@ -628,6 +762,16 @@ class Solution {
         return ((mask - 1) ^ n);
     }
 }
+```
+```python
+class Solution:
+    def bitwiseComplement(self, n: int) -> int:
+        if n == 0:
+            return 1
+        mask = 1
+        while mask <= n:
+            mask <<= 1
+        return (mask - 1) ^ n
 ```
 
 | Type  | Value         |

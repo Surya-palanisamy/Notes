@@ -26,6 +26,17 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def isPalindrome(self, x: int) -> bool:
+        if x < 0:
+            return False
+        rev, temp = 0, x
+        while temp != 0:
+            rev = rev * 10 + temp % 10
+            temp //= 10
+        return rev == x
+```
 
 | Type  | Value         |
 | ----- | ------------- |
@@ -71,6 +82,23 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def isHappy(self, n: int) -> bool:
+        def get_next(num):
+            total_sum = 0
+            while num > 0:
+                digit = num % 10
+                total_sum += digit ** 2
+                num //= 10
+            return total_sum
+            
+        seen = set()
+        while n != 1 and n not in seen:
+            seen.add(n)
+            n = get_next(n)
+        return n == 1
+```
 
 | Type  | Value         |
 | ----- | ------------- |
@@ -103,6 +131,13 @@ class Solution {
         return (num - 1) % 9 + 1;
     }
 }
+```
+```python
+class Solution:
+    def addDigits(self, num: int) -> int:
+        if num == 0:
+            return 0
+        return (num - 1) % 9 + 1
 ```
 
 | Type  | Value    |
@@ -141,6 +176,16 @@ class Solution {
         return n == 1;
     }
 }
+```
+```python
+class Solution:
+    def isUgly(self, n: int) -> bool:
+        if n <= 0:
+            return False
+        for i in [2, 3, 5]:
+            while n % i == 0:
+                n //= i
+        return n == 1
 ```
 
 | Type  | Value         |
@@ -193,6 +238,22 @@ class Solution {
         return rev;
     }
 }
+```
+```python
+class Solution:
+    def reverse(self, x: int) -> int:
+        sign = -1 if x < 0 else 1
+        x *= sign
+        rev = 0
+        while x != 0:
+            digit = x % 10
+            rev = rev * 10 + digit
+            x //= 10
+            
+        rev *= sign
+        if rev < -2**31 or rev > 2**31 - 1:
+            return 0
+        return rev
 ```
 
 | Type  | Value    |
@@ -249,6 +310,24 @@ class Solution {
     
     }
 }
+```
+```python
+class Solution:
+    def prime_Sum(self, n: int) -> int:
+        if n < 2:
+            return 0
+            
+        is_prime = [True] * (n + 1)
+        is_prime[0] = is_prime[1] = False
+        
+        i = 2
+        while i * i <= n:
+            if is_prime[i]:
+                for j in range(i * i, n + 1, i):
+                    is_prime[j] = False
+            i += 1
+            
+        return sum(i for i in range(2, n + 1) if is_prime[i])
 ```
 
 | Type  | Value    |

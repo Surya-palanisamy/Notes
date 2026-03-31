@@ -11,6 +11,14 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def printRightTriangle(self, n: int) -> None:
+        for i in range(1, n + 1):
+            for j in range(1, i + 1):
+                print("* ", end="")
+            print()
+```
 
 ```
 *
@@ -40,6 +48,14 @@ class Solution {
         }
     }
 }
+```
+```python
+class Solution:
+    def printInvertedRightTriangle(self, n: int) -> None:
+        for i in range(n, 0, -1):
+            for j in range(1, i + 1):
+                print("* ", end="")
+            print()
 ```
 
 ```
@@ -72,6 +88,16 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def printLeftTriangle(self, n: int) -> None:
+        for i in range(1, n + 1):
+            for j in range(1, n - i + 1):
+                print("  ", end="")
+            for k in range(1, i + 1):
+                print("* ", end="")
+            print()
+```
 
 ```
         *
@@ -103,6 +129,16 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def printPyramid(self, n: int) -> None:
+        for i in range(1, n + 1):
+            for j in range(1, n - i + 1):
+                print(" ", end="")
+            for k in range(1, 2 * i):
+                print("*", end="")
+            print()
+```
 
 ```
     *
@@ -133,6 +169,16 @@ class Solution {
         }
     }
 }
+```
+```python
+class Solution:
+    def printInvertedPyramid(self, n: int) -> None:
+        for i in range(n, 0, -1):
+            for j in range(1, n - i + 1):
+                print(" ", end="")
+            for k in range(1, 2 * i):
+                print("*", end="")
+            print()
 ```
 
 ```
@@ -169,6 +215,22 @@ class Solution {
         }
     }
 }
+```
+```python
+class Solution:
+    def printDiamond(self, n: int) -> None:
+        for i in range(1, n + 1):
+            for j in range(1, n - i + 1):
+                print(" ", end="")
+            for k in range(1, 2 * i):
+                print("*", end="")
+            print()
+        for i in range(n - 1, 0, -1):
+            for j in range(1, n - i + 1):
+                print(" ", end="")
+            for k in range(1, 2 * i):
+                print("*", end="")
+            print()
 ```
 
 ```
@@ -207,6 +269,15 @@ class Main {
     }
 }
 ```
+```python
+class Main:
+    def main(self):
+        n = 4
+        for i in range(1, n + 1):
+            for j in range(1, i + 1):
+                print(f"{(i + j) % 2} ", end="")
+            print()
+```
 
 ```
 0
@@ -239,6 +310,18 @@ class Main {
         }
     }
 }
+```
+```python
+class Main:
+    def main(self):
+        n = 5
+        for i in range(1, n + 1):
+            for j in range(1, n + 1):
+                if i == j or i + j == n + 1:
+                    print("* ", end="")
+                else:
+                    print("  ", end="")
+            print()
 ```
 
 ```
@@ -274,6 +357,18 @@ class Main {
     }
 }
 ```
+```python
+class Main:
+    def main(self):
+        n = 4
+        for i in range(1, n + 1):
+            for j in range(1, n + 1):
+                if i == j:
+                    print(f"{i} ", end="")
+                else:
+                    print("  ", end="")
+            print()
+```
 
 ```
 1
@@ -306,6 +401,18 @@ class Main {
         }
     }
 }
+```
+```python
+class Main:
+    def main(self):
+        n = 5
+        for i in range(1, n + 1):
+            for j in range(1, n + 1):
+                if i == j or i + j == n + 1:
+                    print(f"{i} ", end="")
+                else:
+                    print("  ", end="")
+            print()
 ```
 
 ```
@@ -342,6 +449,18 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def printPascalsTriangle(self, n: int) -> None:
+        for i in range(n):
+            for j in range(n - i - 1):
+                print(" ", end="")
+            num = 1
+            for k in range(i + 1):
+                print(f"{num} ", end="")
+                num = num * (i - k) // (k + 1)
+            print()
+```
 
 ```
    1 
@@ -373,6 +492,15 @@ class Solution {
         }
     }
 }
+```
+```python
+class Solution:
+    def printHalfDiamond(self, n: int) -> None:
+        for i in range(1, 2 * n):
+            stars = i if i <= n else 2 * n - i
+            for j in range(1, stars + 1):
+                print("* ", end="")
+            print()
 ```
 
 ```
@@ -406,6 +534,17 @@ class Solution {
         }
     }
 }
+```
+```python
+class Solution:
+    def printHollowSquare(self, n: int) -> None:
+        for i in range(1, n + 1):
+            for j in range(1, n + 1):
+                if i == 1 or i == n or j == 1 or j == n:
+                    print("* ", end="")
+                else:
+                    print("  ", end="")
+            print()
 ```
 
 ```
@@ -466,6 +605,28 @@ public class ButterflyPattern {
 }
 
 ```
+```python
+class ButterflyPattern:
+    def main(self):
+        n = int(input("Enter the number of rows for one half (n): \n"))
+        for i in range(1, n + 1):
+            for j in range(1, i + 1):
+                print("*", end="")
+            for j in range(1, 2 * (n - i) + 1):
+                print(" ", end="")
+            for j in range(1, i + 1):
+                print("*", end="")
+            print()
+            
+        for i in range(n - 1, 0, -1):
+            for j in range(1, i + 1):
+                print("*", end="")
+            for j in range(1, 2 * (n - i) + 1):
+                print(" ", end="")
+            for j in range(1, i + 1):
+                print("*", end="")
+            print()
+```
 
 ```
 *        *
@@ -504,6 +665,16 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def printFloydTriangle(self, n: int) -> None:
+        num = 1
+        for i in range(1, n + 1):
+            for j in range(1, i + 1):
+                print(f"{num} ", end="")
+                num += 1
+            print()
+```
 
 ```
 1 
@@ -533,6 +704,16 @@ class Solution {
         }
     }
 }
+```
+```python
+class Solution:
+    def printRhombus(self, n: int) -> None:
+        for i in range(1, n + 1):
+            for j in range(1, n - i + 1):
+                print(" ", end="")
+            for j in range(1, n + 1):
+                print("* ", end="")
+            print()
 ```
 
 ```

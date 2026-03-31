@@ -26,6 +26,15 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def reverseString(self, s):
+        left, right = 0, len(s) - 1
+        while left < right:
+            s[left], s[right] = s[right], s[left]
+            left += 1
+            right -= 1
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -60,6 +69,12 @@ class Solution {
         return words[words.length - 1].length();
     }
 }
+```
+```python
+class Solution:
+    def lengthOfLastWord(self, s: str) -> int:
+        words = s.split()
+        return len(words[-1])
 ```
 
 | Type  | Value    |
@@ -118,6 +133,23 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        l = r = 0
+        n = len(s)
+        m = 0
+        seen = set()
+        while r < n:
+            c = s[r]
+            while c in seen:
+                seen.remove(s[l])
+                l += 1
+            seen.add(c)
+            m = max(m, r - l + 1)
+            r += 1
+        return m
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -161,6 +193,26 @@ class Solution {
         return s.substring(start, start + maxLen);
     }
 }
+```
+```python
+class Solution:
+    def longestSubstring(self, s: str) -> str:
+        l = r = 0
+        n = len(s)
+        max_len = 0
+        start = 0
+        seen = set()
+        while r < n:
+            c = s[r]
+            while c in seen:
+                seen.remove(s[l])
+                l += 1
+            seen.add(c)
+            if r - l + 1 > max_len:
+                max_len = r - l + 1
+                start = l
+            r += 1
+        return s[start:start + max_len]
 ```
 
 | Type  | Value    |
@@ -212,6 +264,19 @@ class Solution {
         return sum;
     }
 }
+```
+```python
+class Solution:
+    def romanToInt(self, s: str) -> int:
+        roman_map = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}
+        total = 0
+        for i in range(len(s) - 1, -1, -1):
+            num = roman_map[s[i]]
+            if num * 4 < total:
+                total -= num
+            else:
+                total += num
+        return total
 ```
 
 | Type  | Value    |
@@ -292,6 +357,18 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def intToRoman(self, num: int) -> str:
+        values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
+        symbols = ["M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"]
+        res = []
+        for v, sym in zip(values, symbols):
+            while num >= v:
+                res.append(sym)
+                num -= v
+        return "".join(res)
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -336,6 +413,17 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+        freq = [0] * 26
+        for c1, c2 in zip(s, t):
+            freq[ord(c1) - ord('a')] += 1
+            freq[ord(c2) - ord('a')] -= 1
+        return all(count == 0 for count in freq)
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -374,6 +462,18 @@ class Main {
         }
     }
 }
+```
+```python
+class Main:
+    def main(self):
+        s = "SURYAS"
+        freq = [0] * 26
+        for char in s:
+            freq[ord(char) - ord('A')] += 1
+            
+        for i, count in enumerate(freq):
+            if count > 0:
+                print(f"{chr(i + ord('A'))} {count}")
 ```
 
 | Type  | Value    |
@@ -442,6 +542,21 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        l, r = 0, len(s) - 1
+        while l < r:
+            while l < r and not s[l].isalnum():
+                l += 1
+            while l < r and not s[r].isalnum():
+                r -= 1
+            if s[l].lower() != s[r].lower():
+                return False
+            l += 1
+            r -= 1
+        return True
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -501,6 +616,25 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def validPalindrome(self, s: str) -> bool:
+        def check_palindrome(s, i, j):
+            while i < j:
+                if s[i] != s[j]:
+                    return False
+                i += 1
+                j -= 1
+            return True
+
+        left, right = 0, len(s) - 1
+        while left < right:
+            if s[left] != s[right]:
+                return check_palindrome(s, left, right - 1) or check_palindrome(s, left + 1, right)
+            left += 1
+            right -= 1
+        return True
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -557,6 +691,29 @@ public class PalindromeFix {
     }
 }
 ```
+```python
+class PalindromeFix:
+    def makePalindrome(self, s: str) -> str:
+        def check_palindrome(s, i, j):
+            while i < j:
+                if s[i] != s[j]:
+                     return False
+                i += 1
+                j -= 1
+            return True
+            
+        left, right = 0, len(s) - 1
+        while left < right:
+            if s[left] != s[right]:
+                if check_palindrome(s, left + 1, right):
+                    return s[:left] + s[left+1:]
+                if check_palindrome(s, left, right - 1):
+                    return s[:right] + s[right+1:]
+                return "Not possible"
+            left += 1
+            right -= 1
+        return s
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -597,6 +754,11 @@ class Solution {
       return true;
     }
 }
+```
+```python
+class Solution:
+    def checkOnesSegment(self, s: str) -> bool:
+        return "01" not in s
 ```
 
 | Type  | Value    |
@@ -650,6 +812,33 @@ class Solution {
         return (int) (sign * n);
     }
 }
+```
+```python
+class Solution:
+    def myAtoi(self, s: str) -> int:
+        s = s.strip()
+        if not s:
+            return 0
+            
+        sign = 1
+        i = 0
+        n = 0
+        
+        if s[i] in ['+', '-']:
+            if s[i] == '-':
+                sign = -1
+            i += 1
+            
+        while i < len(s) and s[i].isdigit():
+            n = n * 10 + int(s[i])
+            i += 1
+            
+            if sign * n > 2**31 - 1:
+                return 2**31 - 1
+            if sign * n < -2**31:
+                return -2**31
+                
+        return sign * n
 ```
 
 | Type  | Value    |
@@ -706,6 +895,23 @@ class Solution {
         }
     }
 }
+```
+```python
+class Solution:
+    def countSubstrings(self, s: str) -> int:
+        self.count = 0
+        
+        def expand(left, right):
+            while left >= 0 and right < len(s) and s[left] == s[right]:
+                self.count += 1
+                left -= 1
+                right += 1
+                
+        for i in range(len(s)):
+            expand(i, i)
+            expand(i, i + 1)
+            
+        return self.count
 ```
 
 | Type  | Value     |
@@ -766,6 +972,21 @@ class Solution {
         return dp[s.length()];
     }
 }
+```
+```python
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+        word_set = set(wordDict)
+        dp = [False] * (len(s) + 1)
+        dp[0] = True
+        
+        for i in range(1, len(s) + 1):
+            for j in range(i):
+                if dp[j] and s[j:i] in word_set:
+                    dp[i] = True
+                    break
+                    
+        return dp[len(s)]
 ```
 
 | Type  | Value     |
@@ -834,6 +1055,18 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def isIsomorphic(self, s: str, t: str) -> bool:
+        map_s = {}
+        map_t = {}
+        for i, (c1, c2) in enumerate(zip(s, t)):
+            if map_s.get(c1, -1) != map_t.get(c2, -1):
+                return False
+            map_s[c1] = i + 1
+            map_t[c2] = i + 1
+        return True
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -872,6 +1105,19 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+        word_set = set(wordDict)
+        dp = [False] * (len(s) + 1)
+        dp[0] = True
+        for i in range(1, len(s) + 1):
+            for j in range(i):
+                if dp[j] and s[j:i] in word_set:
+                    dp[i] = True
+                    break
+        return dp[len(s)]
+```
 
 | Type  | Value     |
 | ----- | --------- |
@@ -908,6 +1154,15 @@ public class Main {
         }
     }
 }
+```
+```python
+class Main:
+    def main(self):
+        s = "surya"
+        n = len(s)
+        for i in range(n):
+            print(s[n - i - 1], end="")
+        print()
 ```
 
 | Type  | Value    |

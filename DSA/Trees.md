@@ -19,6 +19,13 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def maxDepth(self, root):
+        if not root:
+            return 0
+        return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -48,6 +55,15 @@ public void preOrder(Node root) {
     preOrder(root.left);
     preOrder(root.right);
 }
+```
+```python
+class Solution:
+    def preOrder(self, root):
+        if not root:
+            return
+        print(root.data, end=" ")
+        self.preOrder(root.left)
+        self.preOrder(root.right)
 ```
 
 | Type  | Value    |
@@ -95,6 +111,18 @@ class Solution {
      }
 }
 ```
+```python
+class Solution:
+    def inorderTraversal(self, root):
+        res = []
+        def inorder(node):
+            if not node: return
+            inorder(node.left)
+            res.append(node.val)
+            inorder(node.right)
+        inorder(root)
+        return res
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -133,6 +161,15 @@ public void postOrder(Node root) {
     postOrder(root.right);
     System.out.print(root.data + " ");
 }
+```
+```python
+class Solution:
+    def postOrder(self, root):
+        if not root:
+            return
+        self.postOrder(root.left)
+        self.postOrder(root.right)
+        print(root.data, end=" ")
 ```
 
 | Type  | Value    |
@@ -173,6 +210,18 @@ public boolean search(Node root, int key) {
     else
         return search(root.right, key);
 }
+```
+```python
+class Solution:
+    def searchBST(self, root, val):
+        if not root:
+            return None
+        if root.val == val:
+            return root
+        if val < root.val:
+            return self.searchBST(root.left, val)
+        else:
+            return self.searchBST(root.right, val)
 ```
 
 | Type  | Value    |
@@ -223,6 +272,17 @@ class Solution {
                validate(node.right, node.val, max);
     }
 }
+```
+```python
+class Solution:
+    def isValidBST(self, root):
+        def validate(node, low, high):
+            if not node:
+                return True
+            if not (low < node.val < high):
+                return False
+            return validate(node.left, low, node.val) and validate(node.right, node.val, high)
+        return validate(root, float('-inf'), float('inf'))
 ```
 
 | Metric | Value    |
@@ -275,6 +335,16 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def invertTree(self, root):
+        if not root:
+            return None
+        root.left, root.right = root.right, root.left
+        self.invertTree(root.left)
+        self.invertTree(root.right)
+        return root
+```
 
 | Metric | Value    |
 | ------ | -------- |
@@ -326,6 +396,17 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def isSameTree(self, p, q):
+        if not p and not q:
+            return True
+        if not p or not q:
+            return False
+        if p.val != q.val:
+            return False
+        return self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right)
+```
 
 | Metric | Value    |
 | ------ | -------- |
@@ -374,6 +455,24 @@ class Solution {
         return sameTree(a.left, b.left) && sameTree(a.right, b.right);
     }
 }
+```
+```python
+class Solution:
+    def isSubtree(self, root, subRoot):
+        if not root:
+            return False
+        if self.isSameTree(root, subRoot):
+            return True
+        return self.isSubtree(root.left, subRoot) or self.isSubtree(root.right, subRoot)
+        
+    def isSameTree(self, a, b):
+        if not a and not b:
+            return True
+        if not a or not b:
+            return False
+        if a.val != b.val:
+            return False
+        return self.isSameTree(a.left, b.left) and self.isSameTree(a.right, b.right)
 ```
 
 | Metric | Value        |
@@ -444,6 +543,29 @@ class Solution {
     }
 }
 ```
+```python
+from collections import deque
+class Solution:
+    def levelOrder(self, root):
+        res = []
+        if not root:
+            return res
+            
+        queue = deque([root])
+        while queue:
+            level_size = len(queue)
+            level = []
+            for _ in range(level_size):
+                node = queue.popleft()
+                level.append(node.val)
+                if node.left:
+                    queue.append(node.left)
+                if node.right:
+                    queue.append(node.right)
+            res.append(level)
+            
+        return res
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -501,6 +623,24 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def kthSmallest(self, root, k):
+        self.count = 0
+        self.result = 0
+        
+        def inorder(node):
+            if not node: return
+            inorder(node.left)
+            self.count += 1
+            if self.count == k:
+                self.result = node.val
+                return
+            inorder(node.right)
+            
+        inorder(root)
+        return self.result
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -549,6 +689,19 @@ class Solution {
         return root;
     }
 }
+```
+```python
+class Solution:
+    def sortedArrayToBST(self, nums):
+        def build(l, r):
+            if l > r: return None
+            mid = (l + r) // 2
+            root = TreeNode(nums[mid])
+            root.left = build(l, mid - 1)
+            root.right = build(mid + 1, r)
+            return root
+            
+        return build(0, len(nums) - 1)
 ```
 
 | Type  | Value    |
@@ -619,6 +772,24 @@ class Solution {
 }
 
 ```
+```python
+class Solution:
+    def maxPathSum(self, root):
+        self.max_sum = float('-inf')
+        
+        def dfs(node):
+            if not node:
+                return 0
+                
+            left = max(0, dfs(node.left))
+            right = max(0, dfs(node.right))
+            
+            self.max_sum = max(self.max_sum, left + right + node.val)
+            return node.val + max(left, right)
+            
+        dfs(root)
+        return self.max_sum
+```
 ---
 [543. Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
 
@@ -658,6 +829,23 @@ int dfs(TreeNode node) {
     return 1 + Math.max(left, right); 
 }
 }
+```
+```python
+class Solution:
+    def diameterOfBinaryTree(self, root):
+        self.max_diam = 0
+        
+        def dfs(node):
+            if not node:
+                return 0
+            left = dfs(node.left)
+            right = dfs(node.right)
+            
+            self.max_diam = max(self.max_diam, left + right)
+            return 1 + max(left, right)
+            
+        dfs(root)
+        return self.max_diam
 ```
 
 | Type  | Value    |

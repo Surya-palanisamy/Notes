@@ -27,6 +27,20 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def reverseList(self, head):
+        prev = None
+        curr = head
+        
+        while curr:
+            next_node = curr.next
+            curr.next = prev
+            prev = curr
+            curr = next_node
+            
+        return prev
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -78,6 +92,21 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def hasCycle(self, head):
+        if not head:
+            return False
+            
+        slow = fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if slow == fast:
+                return True
+                
+        return False
+```
 
 ![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772347011/Image-3_t2fcxt.gif](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772347011/Image-3_t2fcxt.gif)
 
@@ -122,6 +151,19 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def middleNode(self, head):
+        if not head:
+            return None
+            
+        slow = fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            
+        return slow
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -149,24 +191,43 @@ class Solution {
 **Example 2:**
 **Input:** `head = [1], n = 1`
 
+```java
 class Solution {
-public ListNode removeNthFromEnd(ListNode head, int n) {
-ListNode slow=head;
-ListNode fast=head;
-for(int i=0;i<=n;i++){
-fast=fast.next;
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode slow = head;
+        ListNode fast = head;
+        for (int i = 0; i <= n; i++) {
+            if (fast == null) return head.next;
+            fast = fast.next;
+        }
+        if (fast == null) return head.next;
+        while (fast != null) {
+            slow = slow.next;
+            fast = fast.next;
+        }
+        slow.next = slow.next.next;
+        return head;
+    }
 }
-if(fast==null) return head.next;
-while(fast!=null){
-slow=slow.next;
-fast=fast.next;
-}
-slow.next=slow.next.next;
-return head;
-}
-}
-
-````
+```
+```python
+class Solution:
+    def removeNthFromEnd(self, head, n: int):
+        dummy = ListNode(0, head)
+        slow = fast = dummy
+        
+        for _ in range(n + 1):
+            if not fast:
+                return dummy.next
+            fast = fast.next
+            
+        while fast:
+            slow = slow.next
+            fast = fast.next
+            
+        slow.next = slow.next.next
+        return dummy.next
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -219,7 +280,22 @@ class Solution {
         return null;
     }
 }
-````
+```
+```python
+class Solution:
+    def detectCycle(self, head):
+        slow = fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if slow == fast:
+                slow = head
+                while slow != fast:
+                    slow = slow.next
+                    fast = fast.next
+                return slow
+        return None
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -271,6 +347,34 @@ class Solution {
         prev.next=null;
 }
 }
+```
+```python
+class Solution:
+    def removeCycle(self, head):
+        if not head or not head.next:
+            return
+            
+        slow = fast = head
+        has_cycle = False
+        
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if slow == fast:
+                has_cycle = True
+                break
+                
+        if not has_cycle:
+            return
+            
+        slow = head
+        prev = None
+        while slow != fast:
+            prev = fast
+            slow = slow.next
+            fast = fast.next
+            
+        prev.next = None
 ```
 
 | Type  | Value    |
@@ -336,6 +440,24 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def mergeTwoLists(self, list1, list2):
+        dummy = ListNode(-1)
+        current = dummy
+        
+        while list1 and list2:
+            if list1.val <= list2.val:
+                current.next = list1
+                list1 = list1.next
+            else:
+                current.next = list2
+                list2 = list2.next
+            current = current.next
+            
+        current.next = list1 if list1 else list2
+        return dummy.next
+```
 
 | Type             | Value               |
 | ---------------- | ------------------- |
@@ -394,6 +516,21 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def removeElements(self, head, val: int):
+        dummy = ListNode(-1)
+        dummy.next = head
+        curr = dummy
+        
+        while curr.next:
+            if curr.next.val == val:
+                curr.next = curr.next.next
+            else:
+                curr = curr.next
+                
+        return dummy.next
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -446,6 +583,17 @@ class Solution {
         return head;
     }
 }
+```
+```python
+class Solution:
+    def deleteDuplicates(self, head):
+        curr = head
+        while curr and curr.next:
+            if curr.val == curr.next.val:
+                curr.next = curr.next.next
+            else:
+                curr = curr.next
+        return head
 ```
 
 | Type  | Value    |
@@ -529,6 +677,40 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def reorderList(self, head):
+        if not head or not head.next:
+            return
+            
+        slow = fast = head
+        while fast.next and fast.next.next:
+            slow = slow.next
+            fast = fast.next.next
+            
+        second = slow.next
+        slow.next = None
+        prev = None
+        
+        while second:
+            next_node = second.next
+            second.next = prev
+            prev = second
+            second = next_node
+            
+        second = prev
+        first = head
+        
+        while second:
+            f_next = first.next
+            s_next = second.next
+            
+            first.next = second
+            second.next = f_next
+            
+            first = f_next
+            second = s_next
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -583,6 +765,31 @@ class Solution {
         return root;
     }
 }
+```
+```python
+class Solution:
+    def sortedListToBST(self, head):
+        if not head:
+            return None
+        if not head.next:
+            return TreeNode(head.val)
+            
+        slow = fast = head
+        prev = None
+        
+        while fast and fast.next:
+            prev = slow
+            slow = slow.next
+            fast = fast.next.next
+            
+        if prev:
+            prev.next = None
+            
+        root = TreeNode(slow.val)
+        root.left = self.sortedListToBST(head if head != slow else None)
+        root.right = self.sortedListToBST(slow.next)
+        
+        return root
 ```
 
 | Type  | Value          |

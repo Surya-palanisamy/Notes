@@ -44,6 +44,20 @@ class Main {
     }
 }
 ```
+```python
+class Solution:
+    def equilibriumPoint(self, arr):
+        total = sum(arr)
+        pref_sum = 0
+        
+        for pivot, num in enumerate(arr):
+            suff_sum = total - pref_sum - num
+            if pref_sum == suff_sum:
+                return pivot
+            pref_sum += num
+            
+        return -1
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -89,6 +103,17 @@ class Solution {
     }
 }
 
+```
+```python
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        hash_map = {}
+        for i, num in enumerate(nums):
+            diff = target - num
+            if diff in hash_map:
+                return [hash_map[diff], i]
+            hash_map[num] = i
+        return []
 ```
 
 | Type  | Value    |
@@ -164,6 +189,30 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+        res = []
+        nums.sort()
+        
+        for i, a in enumerate(nums):
+            if i > 0 and a == nums[i - 1]:
+                continue
+                
+            l, r = i + 1, len(nums) - 1
+            while l < r:
+                threeSum = a + nums[l] + nums[r]
+                if threeSum > 0:
+                    r -= 1
+                elif threeSum < 0:
+                    l += 1
+                else:
+                    res.append([a, nums[l], nums[r]])
+                    l += 1
+                    while nums[l] == nums[l - 1] and l < r:
+                        l += 1
+        return res
+```
 
 | Type  | Value                       |
 | ----- | --------------------------- |
@@ -227,6 +276,28 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def findPairs(self, arr):
+        res = []
+        arr.sort()
+        left, right = 0, len(arr) - 1
+        
+        while left < right:
+            current_sum = arr[left] + arr[right]
+            if current_sum == 0:
+                res.append([arr[left], arr[right]])
+                l_val, r_val = arr[left], arr[right]
+                while left < right and arr[left] == l_val:
+                    left += 1
+                while left < right and arr[right] == r_val:
+                    right -= 1
+            elif current_sum < 0:
+                left += 1
+            else:
+                right -= 1
+        return res
+```
 
 | Type  | Value          |
 | ----- | -------------- |
@@ -270,6 +341,18 @@ class Solution {
         return j;
     }
 }
+```
+```python
+class Solution:
+    def removeDuplicates(self, nums: List[int]) -> int:
+        if not nums:
+            return 0
+        j = 1
+        for i in range(1, len(nums)):
+            if nums[i] != nums[i - 1]:
+                nums[j] = nums[i]
+                j += 1
+        return j
 ```
 
 | Type  | Value    |
@@ -327,6 +410,11 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def containsDuplicate(self, nums: List[int]) -> bool:
+        return len(nums) != len(set(nums))
+```
 
 ---
 
@@ -361,6 +449,20 @@ class Solution {
         return left;
     }
 }
+```
+```python
+class Solution:
+    def searchInsert(self, nums: List[int], target: int) -> int:
+        left, right = 0, len(nums) - 1
+        while left <= right:
+            mid = (left + right) // 2
+            if nums[mid] == target:
+                return mid
+            elif nums[mid] < target:
+                left = mid + 1
+            else:
+                right = mid - 1
+        return left
 ```
 
 | Type  | Value        |
@@ -423,6 +525,16 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def plusOne(self, digits: List[int]) -> List[int]:
+        for i in range(len(digits) - 1, -1, -1):
+            if digits[i] < 9:
+                digits[i] += 1
+                return digits
+            digits[i] = 0
+        return [1] + digits
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -477,6 +589,19 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:
+        i, j, k = m - 1, n - 1, m + n - 1
+        while j >= 0:
+            if i >= 0 and nums1[i] > nums2[j]:
+                nums1[k] = nums1[i]
+                i -= 1
+            else:
+                nums1[k] = nums2[j]
+                j -= 1
+            k -= 1
+```
 
 | Type  | Value      |
 | ----- | ---------- |
@@ -526,6 +651,17 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def moveZeroes(self, nums: List[int]) -> None:
+        insert_pos = 0
+        for num in nums:
+            if num != 0:
+                nums[insert_pos] = num
+                insert_pos += 1
+        for i in range(insert_pos, len(nums)):
+            nums[i] = 0
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -569,6 +705,16 @@ class Solution {
         return candidate;
     }
 }
+```
+```python
+class Solution:
+    def majorityElement(self, nums: List[int]) -> int:
+        count = candidate = 0
+        for num in nums:
+            if count == 0:
+                candidate = num
+            count += 1 if num == candidate else -1
+        return candidate
 ```
 
 | Type  | Value    |
@@ -618,6 +764,24 @@ public class Main {
         }
     }
 }
+```
+```python
+class Main:
+    def main(self):
+        import sys
+        input_data = sys.stdin.read().split()
+        if not input_data: return
+        N = int(input_data[0])
+        A = [int(x) for x in input_data[1:N+1]]
+        
+        for i in range(N):
+            count = 0
+            if A[(i - 1 + N) % N] > A[i]:
+                count += 1
+            if A[(i + 1) % N] > A[i]:
+                count += 1
+            print(count, end=" ")
+        print()
 ```
 
 | Type  | Value    |
@@ -670,6 +834,15 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def largestPerimeter(self, nums: List[int]) -> int:
+        nums.sort(reverse=True)
+        for i in range(len(nums) - 2):
+            if nums[i+1] + nums[i+2] > nums[i]:
+                return nums[i] + nums[i+1] + nums[i+2]
+        return 0
+```
 
 | Type  | Value          |
 | ----- | -------------- |
@@ -711,6 +884,16 @@ class Solution {
 
     }
 }
+```
+```python
+class Solution:
+    def canJump(self, nums: List[int]) -> bool:
+        m = 0
+        for i, val in enumerate(nums):
+            if i > m:
+                return False
+            m = max(m, i + val)
+        return True
 ```
 
 | Type  | Value    |
@@ -762,6 +945,16 @@ class Solution {
         return max;
     }
 }
+```
+```python
+class Solution:
+    def maxSubArray(self, nums: List[int]) -> int:
+        max_sum = nums[0]
+        curr_sum = nums[0]
+        for i in range(1, len(nums)):
+            curr_sum = max(nums[i], curr_sum + nums[i])
+            max_sum = max(max_sum, curr_sum)
+        return max_sum
 ```
 
 | Type  | Value    |
@@ -824,6 +1017,21 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def longestConsecutive(self, nums: List[int]) -> int:
+        num_set = set(nums)
+        longest = 0
+        for n in num_set:
+            if (n - 1) not in num_set:
+                curr = n
+                temp = 1
+                while (curr + 1) in num_set:
+                    curr += 1
+                    temp += 1
+                longest = max(longest, temp)
+        return longest
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -867,6 +1075,14 @@ class Solution {
 
     }
 }
+```
+```python
+class Solution:
+    def singleNumber(self, nums: List[int]) -> int:
+        r = 0
+        for num in nums:
+            r ^= num
+        return r
 ```
 
 | Type  | Value    |
@@ -925,6 +1141,14 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def missingNumber(self, nums: List[int]) -> int:
+        n = len(nums)
+        expected_sum = n * (n + 1) // 2
+        actual_sum = sum(nums)
+        return expected_sum - actual_sum
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -971,6 +1195,20 @@ class Solution {
         return n<=0;
     }
 }
+```
+```python
+class Solution:
+    def canPlaceFlowers(self, flowerbed: List[int], n: int) -> bool:
+        length = len(flowerbed)
+        i = 0
+        while i < length:
+            if flowerbed[i] == 0:
+                if i == length - 1 or flowerbed[i] == flowerbed[i+1]:
+                    n -= 1
+                else:
+                    i += 1
+            i += 2
+        return n <= 0
 ```
 
 | Type  | Value    |
@@ -1021,6 +1259,19 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def productExceptSelf(self, nums: List[int]) -> List[int]:
+        n = len(nums)
+        result = [1] * n
+        for i in range(1, n):
+            result[i] = result[i-1] * nums[i-1]
+        right = 1
+        for i in range(n-1, -1, -1):
+            result[i] *= right
+            right *= nums[i]
+        return result
+```
 
 | Feature         | Value      |
 | --------------- | ---------- |
@@ -1060,6 +1311,16 @@ public class CoinChangeWays {
     }
 }
 
+```
+```python
+class CoinChangeWays:
+    def countWays(self, coins: List[int], amount: int) -> int:
+        dp = [0] * (amount + 1)
+        dp[0] = 1
+        for coin in coins:
+            for i in range(coin, amount + 1):
+                dp[i] += dp[i - coin]
+        return dp[amount]
 ```
 
 | Type  | Value              |
@@ -1102,6 +1363,18 @@ class Solution {
      return sell;
 }}
 ```
+```python
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        p = prices[0]
+        sell = 0
+        for price in prices:
+            if price < p:
+                p = price
+            elif price - p > sell:
+                sell = price - p
+        return sell
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -1137,6 +1410,13 @@ class Solution {
         return Math.min(uniqueTypes, canEat);
     }
 }
+```
+```python
+class Solution:
+    def distributeCandies(self, candyType: List[int]) -> int:
+        unique_types = len(set(candyType))
+        can_eat = len(candyType) // 2
+        return min(unique_types, can_eat)
 ```
 
 | Type  | Value    |
@@ -1184,6 +1464,18 @@ class Solution {
         return h.peek();
     }
 }
+```
+```python
+import heapq
+class Solution:
+    def findKthLargest(self, nums: List[int], k: int) -> int:
+        h = []
+        for num in nums:
+            if len(h) < k or num > h[0]:
+                heapq.heappush(h, num)
+            if len(h) > k:
+                heapq.heappop(h)
+        return h[0]
 ```
 
 | Type  | Value          |
@@ -1246,6 +1538,21 @@ class Solution {
         return mx;
     }
 }
+```
+```python
+class Solution:
+    def maxArea(self, height: List[int]) -> int:
+        left, right = 0, len(height) - 1
+        mx = 0
+        while left < right:
+            hi = min(height[left], height[right])
+            w = right - left
+            mx = max(mx, hi * w)
+            if height[left] < height[right]:
+                left += 1
+            else:
+                right -= 1
+        return mx
 ```
 
 | Type  | Value    |
@@ -1316,6 +1623,26 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        left, right = 0, len(nums) - 1
+        while left <= right:
+            mid = (left + right) // 2
+            if nums[mid] == target:
+                return mid
+            if nums[left] <= nums[mid]:
+                if nums[left] <= target < nums[mid]:
+                    right = mid - 1
+                else:
+                    left = mid + 1
+            else:
+                if nums[mid] < target <= nums[right]:
+                    left = mid + 1
+                else:
+                    right = mid - 1
+        return -1
+```
 
 | Type  | Value        |
 | ----- | ------------ |
@@ -1374,6 +1701,25 @@ class Solution {
         return res;
     }
 }
+```
+```python
+from collections import deque
+class Solution:
+    def levelOrder(self, root: 'Node') -> List[List[int]]:
+        res = []
+        if not root:
+            return res
+        queue = deque([root])
+        while queue:
+            level_size = len(queue)
+            level = []
+            for _ in range(level_size):
+                node = queue.popleft()
+                level.append(node.val)
+                for child in node.children:
+                    queue.append(child)
+            res.append(level)
+        return res
 ```
 
 | Type  | Value    |
@@ -1443,6 +1789,31 @@ class Solution {
     }
 }
 ```
+```python
+class Solution:
+    def trap(self, height: List[int]) -> int:
+        n = len(height)
+        if n == 0: return 0
+        left = [0] * n
+        right = [0] * n
+        
+        max_val = -1
+        for i in range(n):
+            if height[i] >= max_val:
+                max_val = height[i]
+            left[i] = max_val
+            
+        max_val = -1
+        for i in range(n - 1, -1, -1):
+            if height[i] >= max_val:
+                max_val = height[i]
+            right[i] = max_val
+            
+        total = 0
+        for i in range(n):
+            total += min(left[i], right[i]) - height[i]
+        return total
+```
 
 | Type  | Value    |
 | ----- | -------- |
@@ -1480,6 +1851,15 @@ public class Solution {
         return res;
     }
 }
+```
+```python
+class Solution:
+    def replaceWithIndex(self, arr: List[int]) -> List[int]:
+        n = len(arr)
+        res = [0] * n
+        for i in range(n):
+            res[arr[i]] = i
+        return res
 ```
 
 | Type  | Value    |
@@ -1526,6 +1906,19 @@ class Solution {
         return res;
     }
 }
+```
+```python
+class Solution:
+    def frequencyCount(self, arr: List[int]) -> List[List[int]]:
+        from collections import defaultdict
+        freq_map = defaultdict(int)
+        for num in arr:
+            freq_map[num] += 1
+            
+        res = []
+        for key, value in freq_map.items():
+            res.append([key, value])
+        return res
 ```
 
 | Type  | Value    |
@@ -1574,6 +1967,22 @@ class Solution {
         return ans;
     }
 }
+```
+```python
+class Solution:
+    def binarysearch(self, arr: List[int], t: int) -> int:
+        l, r = 0, len(arr) - 1
+        ans = -1
+        while l <= r:
+            m = l + (r - l) // 2
+            if arr[m] == t:
+                ans = m
+                r = m - 1
+            elif arr[m] < t:
+                l = m + 1
+            else:
+                r = m - 1
+        return ans
 ```
 
 | Type  | Value        |
@@ -1641,6 +2050,20 @@ class Solution {
     }
 }
 ````
+```python
+class Solution:
+    def rearrangeArray(self, nums: List[int]) -> List[int]:
+        arr = [0] * len(nums)
+        pos_idx, neg_idx = 0, 1
+        for n in nums:
+            if n > 0:
+                arr[pos_idx] = n
+                pos_idx += 2
+            else:
+                arr[neg_idx] = n
+                neg_idx += 2
+        return arr
+```
 
 | Type  | Value    |
 | ----- | -------- |
