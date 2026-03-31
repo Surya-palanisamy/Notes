@@ -611,3 +611,45 @@ td {
   color: #b91c1c !important;
   background-color: rgba(239, 68, 68, 0.12) !important;
 }
+
+/* Styling for tabbed code blocks */
+.code-tabs-wrapper {
+  background-color: var(--code-bg);
+  border: 1px solid var(--code-border);
+  @apply rounded-xl relative shadow-lg overflow-hidden flex flex-col;
+}
+.code-tab-header {
+  @apply flex flex-wrap border-b px-2 bg-neutral-900/40;
+  border-color: var(--code-border);
+}
+.light .code-tab-header {
+  @apply bg-neutral-100/60;
+}
+.code-tab-btn {
+  @apply px-5 py-2.5 text-[13px] font-medium transition-all border-b-2 mb-[-1px] outline-none font-mono tracking-wide;
+}
+.code-tab-btn[data-active="true"] {
+  @apply border-teal-400 text-teal-400 bg-teal-400/5;
+}
+.light .code-tab-btn[data-active="true"] {
+  @apply border-teal-600 text-teal-600 bg-teal-600/5;
+}
+.code-tab-btn[data-active="false"] {
+  @apply border-transparent text-neutral-400 hover:text-neutral-200 hover:border-neutral-700 hover:bg-white/5;
+}
+.light .code-tab-btn[data-active="false"] {
+  @apply text-neutral-500 hover:text-neutral-700 hover:border-neutral-300 hover:bg-black/5;
+}
+
+/* Hide Mac OS dots for tabbed pres and remove styling that interferes */
+.prose pre.has-tabs::before {
+  display: none !important;
+}
+.prose pre.has-tabs {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding-top: 1.25rem !important;
+  background-color: transparent !important;
+}

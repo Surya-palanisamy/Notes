@@ -60,7 +60,101 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
         wrapper.appendChild(button);
       });
     };
+
+    const groupCodeBlocks = () => {
+      const wrappers = Array.from(container.querySelectorAll(".code-block-wrapper"));
+      if (wrappers.length === 0) return;
+
+      let currentGroup: Element[] = [wrappers[0]];
+      const groups: Element[][] = [];
+
+      for (let i = 1; i < wrappers.length; i++) {
+        const prev = wrappers[i - 1];
+        const curr = wrappers[i];
+
+        let node = prev.nextSibling;
+        let isAdjacent = true;
+        while (node && node !== curr) {
+          if (node.nodeType !== Node.TEXT_NODE || (node.textContent && node.textContent.trim() !== '')) {
+            isAdjacent = false;
+            break;
+          }
+          node = node.nextSibling;
+        }
+
+        if (isAdjacent) {
+          currentGroup.push(curr);
+        } else {
+          groups.push(currentGroup);
+          currentGroup = [curr];
+        }
+      }
+      groups.push(currentGroup);
+
+      groups.forEach(group => {
+        if (group.length <= 1) return;
+
+        const tabsWrapper = document.createElement("div");
+        tabsWrapper.className = "code-tabs-wrapper my-5"; 
+        
+        const header = document.createElement("div");
+        header.className = "code-tab-header";
+        tabsWrapper.appendChild(header);
+
+        const contentArea = document.createElement("div");
+        contentArea.className = "code-tab-content relative";
+        tabsWrapper.appendChild(contentArea);
+
+        group[0].parentNode?.insertBefore(tabsWrapper, group[0]);
+
+        group.forEach((wrapper, index) => {
+          const w = wrapper as HTMLElement;
+          w.classList.remove("my-5"); 
+          w.classList.add("m-0"); 
+          
+          const pre = w.querySelector("pre");
+          pre?.classList.add("has-tabs");
+          
+          let lang = "Code";
+          const codeElement = w.querySelector("code");
+          if (codeElement && codeElement.className) {
+            const match = codeElement.className.match(/language-(\w+)/);
+            if (match) {
+              lang = match[1];
+              if (lang === 'java') lang = 'Java';
+              else if (lang === 'python') lang = 'Python';
+              else if (lang === 'cpp') lang = 'C++';
+              else if (lang === 'c') lang = 'C';
+              else if (lang === 'js' || lang === 'javascript') lang = 'JavaScript';
+              else lang = lang.charAt(0).toUpperCase() + lang.slice(1);
+            }
+          }
+
+          const btn = document.createElement("button");
+          btn.textContent = lang;
+          btn.className = "code-tab-btn";
+          btn.setAttribute("data-active", index === 0 ? "true" : "false");
+          header.appendChild(btn);
+
+          contentArea.appendChild(w);
+
+          if (index !== 0) {
+            w.style.display = "none";
+          }
+
+          btn.addEventListener("click", () => {
+            group.forEach(wr => (wr as HTMLElement).style.display = "none");
+            Array.from(header.children).forEach(b => b.setAttribute("data-active", "false"));
+            
+            w.style.display = "block";
+            btn.setAttribute("data-active", "true");
+          });
+        });
+      });
+    };
+
     addButtons();
+    groupCodeBlocks();
     container.addEventListener("click", handleClick);
     return () => {
       container.removeEventListener("click", handleClick);
