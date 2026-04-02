@@ -601,6 +601,17 @@ class Solution:
         return a if a <= max_int else ~(a ^ mask)
 ```
 
+| Type | Value |
+| --- | --- |
+| Time | **O(1)** |
+| Space | **O(1)** |
+
+- Approach: Use XOR to find sum without carry, and AND with left shift to find carry. Repeat until carry is 0.
+- Dry run (a=1, b=2):
+  - c = (1 & 2) << 1 = 0
+  - a = 1 ^ 2 = 3. b = 0.
+  - Return 3.
+
 ---
 
 ## Reverse Bits (leetcode 190)
@@ -786,3 +797,52 @@ class Solution:
   - mask - 1 = 7 (binary 111)
   - 7 ^ 5 = 111 ^ 101 = 010 (2)
   - Returns 2.
+
+---
+## Binary Number with Alternating Bits
+
+[693. Binary Number with Alternating Bits](https://leetcode.com/problems/binary-number-with-alternating-bits/)
+
+Given a positive integer, check whether it has alternating bits: namely, if two adjacent bits will always have different values.
+
+**Example 1:**
+
+**Input:** n = 5
+**Output:** true
+**Explanation:** The binary representation of 5 is: 101
+
+**Example 2:**
+
+**Input:** n = 7
+**Output:** false
+**Explanation:** The binary representation of 7 is: 111.
+
+**Example 3:**
+
+**Input:** n = 11
+**Output:** false
+**Explanation:** The binary representation of 11 is: 1011
+```java
+class Solution {
+    public boolean hasAlternatingBits(int n) {
+         int x = n ^ (n >> 1);
+        return (x & (x + 1)) == 0;
+    }
+}
+```
+```python
+class Solution:
+    def hasAlternatingBits(self, n: int) -> bool:
+        x = n ^ (n >> 1)
+        return (x & (x + 1)) == 0
+```
+
+| Type | Value |
+| --- | --- |
+| Time | **O(1)** |
+| Space | **O(1)** |
+
+- Approach: XOR the number with `n >> 1`. If the bits alternate, the result will be all 1s. Then `x & (x + 1)` will be 0.
+- Dry run (n = 5):
+  - 5 (101) ^ 2 (010) = 7 (111)
+  - 7 & 8 = 0 -> returns true.

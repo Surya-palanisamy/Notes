@@ -1178,3 +1178,271 @@ class Main:
   - i=3: print s.charAt(1) -> 'u'
   - i=4: print s.charAt(0) -> 's'
   - Result: ayrus
+---
+
+## Valid Palindrome II
+
+Given a string `s`, return `true` _if the_ `s` _can be palindrome after deleting **at most one** character from it_.
+
+**Example 1:**
+
+**Input:** s = "aba"
+**Output:** true
+
+**Example 2:**
+
+**Input:** s = "abca"
+**Output:** true
+**Explanation:** You could delete the character 'c'.
+
+**Example 3:**
+
+**Input:** s = "abc"
+**Output:** false
+
+```java
+class Solution {
+    public boolean validPalindrome(String s) {
+        int left = 0, right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return isPalindrome(s, left + 1, right) ||
+                        isPalindrome(s, left, right - 1);
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+    private static boolean isPalindrome(String s, int l, int r) {
+        while (l < r) {
+            if (s.charAt(l++) != s.charAt(r--)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+```
+
+---
+
+## Add Strings
+
+[415. Add Strings](https://leetcode.com/problems/add-strings/)
+
+Given two non-negative integers, `num1` and `num2` represented as string, return _the sum of_ `num1` _and_ `num2` _as a string_.
+
+You must solve the problem without using any built-in library for handling large integers (such as `BigInteger`). You must also not convert the inputs to integers directly.
+
+**Example 1:**
+
+**Input:** num1 = "11", num2 = "123"
+**Output:** "134"
+
+**Example 2:**
+
+**Input:** num1 = "456", num2 = "77"
+**Output:** "533"
+
+**Example 3:**
+
+**Input:** num1 = "0", num2 = "0"
+**Output:** "0"
+```java
+class Solution {
+    public String addStrings(String num1, String num2) {
+        StringBuilder result = new StringBuilder();
+        int i = num1.length() - 1;
+        int j = num2.length() - 1;
+        int carry = 0;
+        while (i >= 0 || j >= 0 || carry > 0) {
+            int d1 = (i >= 0) ? num1.charAt(i) - '0' : 0;
+            int d2 = (j >= 0) ? num2.charAt(j) - '0' : 0;
+            int sum = d1 + d2 + carry;
+            result.append(sum % 10);
+            carry = sum / 10;
+            i--;
+            j--;
+        }
+        return result.reverse().toString();
+    }
+}
+```
+```python
+class Solution:
+    def addStrings(self, num1: str, num2: str) -> str:
+        i, j = len(num1) - 1, len(num2) - 1
+        carry, res = 0, []
+        while i >= 0 or j >= 0 or carry:
+            d1 = int(num1[i]) if i >= 0 else 0
+            d2 = int(num2[j]) if j >= 0 else 0
+            total = d1 + d2 + carry
+            res.append(str(total % 10))
+            carry = total // 10
+            i, j = i - 1, j - 1
+        return "".join(res[::-1])
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(max(N, M))** |
+| Space | **O(max(N, M))** |
+
+- Approach: Simulate grade-school addition starting from least significant digit.
+- Dry run (num1="11", num2="123"):
+  - 1+3 -> 4, carry=0
+  - 1+2 -> 3, carry=0
+  - 0+1 -> 1, carry=0
+  - Result "134"
+---
+## Merge Strings Alternately
+
+[1768. Merge Strings Alternately](https://leetcode.com/problems/merge-strings-alternately/)
+
+You are given two strings `word1` and `word2`. Merge the strings by adding letters in alternating order, starting with `word1`. If a string is longer than the other, append the additional letters onto the end of the merged string.
+
+Return _the merged string._
+
+**Example 1:**
+
+**Input:** word1 = "abc", word2 = "pqr"
+**Output:** "apbqcr"
+**Explanation:** The merged string will be merged as so:
+word1:  a   b   c
+word2:    p   q   r
+merged: a p b q c r
+
+**Example 2:**
+
+**Input:** word1 = "ab", word2 = "pqrs"
+**Output:** "apbqrs"
+**Explanation:** Notice that as word2 is longer, "rs" is appended to the end.
+word1:  a   b 
+word2:    p   q   r   s
+merged: a p b q   r   s
+
+**Example 3:**
+
+**Input:** word1 = "abcd", word2 = "pq"
+**Output:** "apbqcd"
+**Explanation:** Notice that as word1 is longer, "cd" is appended to the end.
+word1:  a   b   c   d
+word2:    p   q 
+merged: a p b q c   d
+```java
+class Solution {
+
+    public String mergeAlternately(String w1, String w2) {
+        int i=0;
+        StringBuilder s=new StringBuilder();
+        while(i<w1.length() || i<w2.length()){
+                if(i<w1.length()){
+                    s.append(w1.charAt(i));
+                }
+                if(i<w2.length()){
+                    s.append(w2.charAt(i));
+                }
+                i++;
+        }
+        return s.toString();
+    }
+}
+```
+```python
+class Solution:
+    def mergeAlternately(self, word1: str, word2: str) -> str:
+        res = []
+        i, j = 0, 0
+        while i < len(word1) or j < len(word2):
+            if i < len(word1):
+                res.append(word1[i])
+                i += 1
+            if j < len(word2):
+                res.append(word2[j])
+                j += 1
+        return "".join(res)
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(N + M)** |
+| Space | **O(N + M)** |
+
+- Approach: Use loop for indices and append alternately.
+- Dry run (word1="abc", word2="pq"):
+  - a, p
+  - b, q
+  - c
+  - Result: "apbqc"
+
+---
+## Is Subsequence
+
+[392. Is Subsequence](https://leetcode.com/problems/is-subsequence/)
+
+Given two strings `s` and `t`, return `true` _if_ `s` _is a **subsequence** of_ `t`_, or_ `false` _otherwise_.
+
+A **subsequence** of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., `"ace"` is a subsequence of `"abcde"` while `"aec"` is not).
+
+**Example 1:**
+
+**Input:** s = "abc", t = "ahbgdc"
+**Output:** true
+
+**Example 2:**
+
+**Input:** s = "axc", t = "ahbgdc"
+**Output:** false
+```java
+class Solution {
+
+    public boolean isSubsequence(String s, String t) {
+
+        int i = 0, j = 0;
+
+  
+
+        while (i < s.length() && j < t.length()) {
+
+            if (s.charAt(i) == t.charAt(j)) {
+
+                i++;
+
+            }
+
+            j++;
+
+        }
+
+  
+
+        return i == s.length();
+
+    }
+
+}
+```
+```python
+class Solution:
+    def isSubsequence(self, s: str, t: str) -> bool:
+        i, j = 0, 0
+        while i < len(s) and j < len(t):
+            if s[i] == t[j]:
+                i += 1
+            j += 1
+        return i == len(s)
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(N)** |
+| Space | **O(1)** |
+
+- Approach: Two pointers tracking characters matched.
+- Dry run (s="abc", t="ahbgdc"):
+  - 'a' == 'a' -> i=1, j=1
+  - 'b' no -> j=2
+  - 'b' == 'b' -> i=2, j=3 
+  - 'c' no -> j=4
+  - 'c' == 'c' -> i=3, j=5 -> return true.

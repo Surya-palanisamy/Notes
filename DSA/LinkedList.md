@@ -803,3 +803,90 @@ class Solution:
   - Left list turns into [-10,-3], mid is -3 -> root.left=-3.
   - Right list turns into [5,9], mid is 9 -> root.right=9.
   - End result: [0,-3,9,-10,null,5].
+
+---
+[445. Add Two Numbers II](https://leetcode.com/problems/add-two-numbers-ii/)
+
+You are given two **non-empty** linked lists representing two non-negative integers. The most significant digit comes first and each of their nodes contains a single digit. Add the two numbers and return the sum as a linked list.
+
+You may assume the two numbers do not contain any leading zero, except the number 0 itself.
+
+**Example 1:**
+
+![](https://assets.leetcode.com/uploads/2021/04/09/sumii-linked-list.jpg)
+
+**Input:** l1 = [7,2,4,3], l2 = [5,6,4]
+**Output:** [7,8,0,7]
+
+**Example 2:**
+
+**Input:** l1 = [2,4,3], l2 = [5,6,4]
+**Output:** [8,0,7]
+
+**Example 3:**
+
+**Input:** l1 = [0], l2 = [0]
+**Output:** [0]
+
+```java
+import java.util.*;
+class Solution {
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        Stack<Integer> s1 = new Stack<>();
+        Stack<Integer> s2 = new Stack<>();
+        while (l1 != null) {
+            s1.push(l1.val);
+            l1 = l1.next;
+        }
+        while (l2 != null) {
+            s2.push(l2.val);
+            l2 = l2.next;
+        }
+        int carry = 0;
+        ListNode head = null;
+        while (!s1.isEmpty() || !s2.isEmpty() || carry != 0) {
+            int x = s1.isEmpty() ? 0 : s1.pop();
+            int y = s2.isEmpty() ? 0 : s2.pop();
+            int sum = x + y + carry;
+            carry = sum / 10;
+            ListNode node = new ListNode(sum % 10);
+            node.next = head;
+            head = node;
+        }
+        return head;
+    }
+}
+```
+```python
+class Solution:
+    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
+        s1, s2 = [], []
+        while l1:
+            s1.append(l1.val)
+            l1 = l1.next
+        while l2:
+            s2.append(l2.val)
+            l2 = l2.next
+        carry, head = 0, None
+        while s1 or s2 or carry:
+            total = (s1.pop() if s1 else 0) + (s2.pop() if s2 else 0) + carry
+            carry = total // 10
+            node = ListNode(total % 10)
+            node.next = head
+            head = node
+        return head
+```
+
+| Type | Value |
+| --- | --- |
+| Time | **O(m+n)** |
+| Space | **O(m+n)** |
+
+- Approach: Use two stacks to process the numbers starting from the least significant digit, appending digits as nodes to the head.
+- Dry run (l1=[7,2,4,3], l2=[5,6,4]):
+  - push to s1=[7,2,4,3], s2=[5,6,4]
+  - pop 3, 4 -> sum=7. head=[7]
+  - pop 4, 6 -> sum=10. carry=1. node=[0], head=[0,7]
+  - pop 2, 5 -> sum=8. head=[8,0,7]
+  - pop 7, 0 -> sum=7. head=[7,8,0,7]
+  - Result: [7,8,0,7]

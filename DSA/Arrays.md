@@ -416,6 +416,15 @@ class Solution:
         return len(nums) != len(set(nums))
 ```
 
+| Type | Value |
+| --- | --- |
+| Time | **O(n)** |
+| Space | **O(n)** |
+
+- Approach: Add all elements to a Set and verify if sizes change.
+- Dry run (nums=[1,2,3,1]):
+  - Set length is 3, nums length is 4. -> true.
+
 ---
 
 ## Search Insert Position (LeetCode 35)
@@ -1658,6 +1667,161 @@ class Solution:
   - left=4, right=4: mid=4 (val 0). Target 0 == 0. Return 4.
 
 ---
+## Search in Rotated Sorted Array II
+
+[81. Search in Rotated Sorted Array II](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/)
+There is an integer array `nums` sorted in non-decreasing order (not necessarily with **distinct** values).
+
+Before being passed to your function, `nums` is **rotated** at an unknown pivot index `k` (`0 <= k < nums.length`) such that the resulting array is `[nums[k], nums[k+1], ..., nums[n-1], nums[0], nums[1], ..., nums[k-1]]` (**0-indexed**). For example, `[0,1,2,4,4,4,5,6,6,7]` might be rotated at pivot index `5` and become `[4,5,6,6,7,0,1,2,4,4]`.
+
+Given the array `nums` **after** the rotation and an integer `target`, return `true` _if_ `target` _is in_ `nums`_, or_ `false` _if it is not in_ `nums`_._
+
+You must decrease the overall operation steps as much as possible.
+
+**Example 1:**
+
+**Input:** nums = [2,5,6,0,0,1,2], target = 0
+**Output:** true
+
+**Example 2:**
+
+**Input:** nums = [2,5,6,0,0,1,2], target = 3
+**Output:** false
+```java
+class Solution {
+
+    public boolean search(int[] nums, int target) {
+        int s = 0;
+        int e = nums.length - 1;
+        while (s <= e) {
+            int m = s + (e - s) / 2;
+            if (nums[m] == target)
+                return true;
+            if (nums[s] == nums[m] ==  && nums[m] == nums[e]) {
+                s++;
+                e--;
+                continue;
+            }
+            if (nums[s] <= nums[m]) {
+                if (nums[s] <= target && target < nums[m])
+                    e = m - 1;
+                else
+                    s = m + 1;
+            } else {
+                if (nums[m] < target && target <= nums[e])
+                    s = m + 1;
+                else
+                    e = m - 1;
+           }
+        }
+        return false;
+    }
+}
+```
+```python
+class Solution:
+    def search(self, nums: List[int], target: int) -> bool:
+        s, e = 0, len(nums) - 1
+        while s <= e:
+            m = s + (e - s) // 2
+            if nums[m] == target: return True
+            if nums[s] == nums[m] == nums[e]:
+                s += 1
+                e -= 1
+                continue
+            if nums[s] <= nums[m]:
+                if nums[s] <= target < nums[m]: e = m - 1
+                else: s = m + 1
+            else:
+                if nums[m] < target <= nums[e]: s = m + 1
+                else: e = m - 1
+        return False
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(log n)** avg, **O(n)** worst |
+| Space | **O(1)** |
+
+- Approach: Binary Search with a minor tweak to handle duplicates. Skip same elements at edges.
+- Dry run (nums = [2,5,6,0,0,1,2], target = 0):
+  - m=3 (val 0), target=0 -> returns true.
+```
+---
+## Find Minimum in Rotated Sorted Array
+
+[153. Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)
+
+Suppose an array of length `n` sorted in ascending order is **rotated** between `1` and `n` times. For example, the array `nums = [0,1,2,4,5,6,7]` might become:
+
+- `[4,5,6,7,0,1,2]` if it was rotated `4` times.
+- `[0,1,2,4,5,6,7]` if it was rotated `7` times.
+
+Notice that **rotating** an array `[a[0], a[1], a[2], ..., a[n-1]]` 1 time results in the array `[a[n-1], a[0], a[1], a[2], ..., a[n-2]]`.
+
+Given the sorted rotated array `nums` of **unique** elements, return _the minimum element of this array_.
+
+You must write an algorithm that runs in `O(log n) time`.
+
+**Example 1:**
+
+**Input:** nums = [3,4,5,1,2]
+**Output:** 1
+**Explanation:** The original array was [1,2,3,4,5] rotated 3 times.
+
+**Example 2:**
+
+**Input:** nums = [4,5,6,7,0,1,2]
+**Output:** 0
+**Explanation:** The original array was [0,1,2,4,5,6,7] and it was rotated 4 times.
+
+**Example 3:**
+
+**Input:** nums = [11,13,15,17]
+**Output:** 11
+**Explanation:** The original array was [11,13,15,17] and it was rotated 4 times.
+```java
+class Solution {
+    public int findMin(int[] nums) {
+        int s = 0;
+        int e = nums.length - 1;
+        while (s < e) {
+            int m = s + (e - s) / 2;
+            if (nums[m] <= nums[e]) {
+                e = m;
+            } else
+                s = m + 1;
+        }
+        return nums[s];
+    }
+}
+```
+```python
+class Solution:
+    def findMin(self, nums: List[int]) -> int:
+        s, e = 0, len(nums) - 1
+        while s < e:
+            m = s + (e - s) // 2
+            if nums[m] <= nums[e]:
+                e = m
+            else:
+                s = m + 1
+        return nums[s]
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(log n)** |
+| Space | **O(1)** |
+
+- Approach: Binary search focusing on the strictly increasing portion vs drop.
+- Dry run (nums=[3,4,5,1,2]):
+  - m=2 (5) > nums[e] (2) -> s=3
+  - m=3 (1) <= nums[e] (2) -> e=3
+  - s=e=3 -> returns nums[3] = 1.
+```
+
+---
 
 ## N-ary Tree Level Order Traversal (LeetCode 429)
 
@@ -1831,8 +1995,6 @@ class Solution:
 ---
 
 ## Replace with Index (GeeksforGeeks)
-
-[Replace every array element with its index](https://www.geeksforgeeks.org/)
 
 > You are given a list of N unique positive numbers ranging from 0 to (N -1). Write an algorithm to replace the value of each number with its corresponding index value in the list.
 
@@ -2080,3 +2242,611 @@ class Solution:
   - n=2 -> arr[4]=2, positiveIdx=6
   - n=-4 -> arr[5]=-4, negativeIdx=7
   - Result: [3,-2,1,-5,2,-4]
+---
+[1539. Kth Missing Positive Number](https://leetcode.com/problems/kth-missing-positive-number/)
+
+Given an array `arr` of positive integers sorted in a **strictly increasing order**, and an integer `k`.
+
+Return _the_ `kth` _**positive** integer that is **missing** from this array._
+
+**Example 1:**
+
+**Input:** arr = [2,3,4,7,11], k = 5
+**Output:** 9
+**Explanation:** The missing positive integers are [1,5,6,8,9,10,12,13,...]. The 5th missing positive integer is 9.
+
+**Example 2:**
+
+**Input:** arr = [1,2,3,4], k = 2
+**Output:** 6
+**Explanation:** The missing positive integers are [5,6,7,...]. The 2nd missing positive integer is 6.
+```java
+class Solution {
+
+    public int findKthPositive(int[] arr, int k) {
+        int start = 0;
+        int end = arr.length - 1;
+        while (start <= end) {
+            int mid = start + (end - start) / 2;
+            int missingNumbersTillNow = arr[mid] - (mid + 1);
+            if (missingNumbersTillNow < k) {
+                start = mid + 1;
+            } else {
+                end = mid - 1;
+            }
+        }
+        return k + start;
+    }
+}
+```
+
+## Best Time to Buy and Sell Stock II
+
+[122. Best Time to Buy and Sell Stock II](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/)
+
+Solved
+
+Medium
+
+Topics
+
+![premium lock icon](https://leetcode.com/_next/static/images/lock-a6627e2c7fa0ce8bc117c109fb4e567d.svg)Companies
+
+You are given an integer array `prices` where `prices[i]` is the price of a given stock on the `ith` day.
+
+On each day, you may decide to buy and/or sell the stock. You can only hold **at most one** share of the stock at any time. However, you can sell and buy the stock multiple times on the **same day**, ensuring you never hold more than one share of the stock.
+
+Find and return _the **maximum** profit you can achieve_.
+
+**Example 1:**
+
+**Input:** prices = [7,1,5,3,6,4]
+**Output:** 7
+**Explanation:** Buy on day 2 (price = 1) and sell on day 3 (price = 5), profit = 5-1 = 4.
+Then buy on day 4 (price = 3) and sell on day 5 (price = 6), profit = 6-3 = 3.
+Total profit is 4 + 3 = 7.
+
+**Example 2:**
+
+**Input:** prices = [1,2,3,4,5]
+**Output:** 4
+**Explanation:** Buy on day 1 (price = 1) and sell on day 5 (price = 5), profit = 5-1 = 4.
+Total profit is 4.
+
+**Example 3:**
+
+**Input:** prices = [7,6,4,3,1]
+**Output:** 0
+**Explanation:** There is no way to make a positive profit, so we never buy the stock to achieve the maximum profit of 0.
+```python
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        profit = 0
+        for i in range(1, len(prices)):
+            if prices[i] > prices[i - 1]:
+                profit += prices[i] - prices[i - 1]
+	     return profit
+```
+```java
+class Solution {
+    public int maxProfit(int[] prices) {
+        int profit = 0;
+        for (int i = 1; i < prices.length; i++) {
+            if (prices[i] > prices[i - 1]) {
+                profit += prices[i] - prices[i - 1];
+            }
+        }
+        return profit;
+    }
+}
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Add all local maximum profits when price increases.
+- Dry run (prices=[7,1,5,3,6,4]):
+  - i=2: 5 > 1 -> profit+=4
+  - i=4: 6 > 3 -> profit+=3
+  - Returns 7.
+
+---
+
+## Remove Duplicates from Sorted Array II
+
+[80. Remove Duplicates from Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/)
+
+
+Given an integer array `nums` sorted in **non-decreasing order**, remove some duplicates [**in-place**](https://en.wikipedia.org/wiki/In-place_algorithm) such that each unique element appears **at most twice**. The **relative order** of the elements should be kept the **same**.
+
+Since it is impossible to change the length of the array in some languages, you must instead have the result be placed in the **first part** of the array `nums`. More formally, if there are `k` elements after removing the duplicates, then the first `k` elements of `nums` should hold the final result. It does not matter what you leave beyond the first `k` elements.
+
+Return `k` _after placing the final result in the first_ `k` _slots of_ `nums`.
+
+Do **not** allocate extra space for another array. You must do this by **modifying the input array [in-place](https://en.wikipedia.org/wiki/In-place_algorithm)** with O(1) extra memory.
+
+**Custom Judge:**
+
+The judge will test your solution with the following code:
+
+int[] nums = [...]; // Input array
+int[] expectedNums = [...]; // The expected answer with correct length
+
+int k = removeDuplicates(nums); // Calls your implementation
+
+assert k == expectedNums.length;
+for (int i = 0; i < k; i++) {
+    assert nums[i] == expectedNums[i];
+}
+
+If all assertions pass, then your solution will be **accepted**.
+
+**Example 1:**
+
+**Input:** nums = [1,1,1,2,2,3]
+**Output:** 5, nums = [1,1,2,2,3,_]
+**Explanation:** Your function should return k = 5, with the first five elements of nums being 1, 1, 2, 2 and 3 respectively.
+It does not matter what you leave beyond the returned k (hence they are underscores).
+
+**Example 2:**
+
+**Input:** nums = [0,0,1,1,1,1,2,3,3]
+**Output:** 7, nums = [0,0,1,1,2,3,3,_,_]
+**Explanation:** Your function should return k = 7, with the first seven elements of nums being 0, 0, 1, 1, 2, 3 and 3 respectively.
+It does not matter what you leave beyond the returned k (hence they are underscores).
+```java
+class Solution {
+
+    public int removeDuplicates(int[] nums) {
+
+        int i = 0;
+
+        for (int num : nums) {
+
+            if (i < 2 || nums[i - 2] != num) {
+
+                nums[i] = num;
+
+                i++;
+
+            }
+
+        }
+
+        return i;
+
+    }
+
+}
+```
+```python
+class Solution:
+    def removeDuplicates(self, nums: List[int]) -> int:
+        i = 0
+        for num in nums:
+            if i < 2 or nums[i - 2] != num:
+                nums[i] = num
+                i += 1
+        return i
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Keep a placement pointer `i` checking if current `num` is different from `nums[i-2]`.
+- Dry run (nums=[1,1,1,2,2,3]):
+  - i=0, num=1 -> nums[0]=1, i=1
+  - i=1, num=1 -> nums[1]=1, i=2
+  - i=2, num=1 -> 1 == nums[0], skip
+  - i=2, num=2 -> nums[2]=2, i=3
+  - Returns new length.
+---
+## How Many Numbers Are Smaller Than the Current Number
+
+[1365. How Many Numbers Are Smaller Than the Current Number](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/)
+
+
+Given the array `nums`, for each `nums[i]` find out how many numbers in the array are smaller than it. That is, for each `nums[i]` you have to count the number of valid `j's` such that `j != i` **and** `nums[j] < nums[i]`.
+
+Return the answer in an array.
+
+**Example 1:**
+
+**Input:** nums = [8,1,2,2,3]
+**Output:** [4,0,1,1,3]
+**Explanation:** 
+For nums[0]=8 there exist four smaller numbers than it (1, 2, 2 and 3). 
+For nums[1]=1 does not exist any smaller number than it.
+For nums[2]=2 there exist one smaller number than it (1). 
+For nums[3]=2 there exist one smaller number than it (1). 
+For nums[4]=3 there exist three smaller numbers than it (1, 2 and 2).
+
+**Example 2:**
+
+**Input:** nums = [6,5,4,8]
+**Output:** [2,1,0,3]
+
+**Example 3:**
+
+**Input:** nums = [7,7,7,7]
+**Output:** [0,0,0,0]
+```java
+class Solution {
+
+    public int[] smallerNumbersThanCurrent(int[] nums) {
+
+        int[] count = new int[101];
+
+        for (int num : nums) {
+
+            count[num]++;
+
+        }
+
+        for (int i = 1; i < 101; i++) {
+
+            count[i] += count[i - 1];
+
+        }
+
+        int[] result = new int[nums.length];
+
+        for (int i = 0; i < nums.length; i++) {
+
+            if (nums[i] == 0) {
+
+                result[i] = 0;
+
+            } else {
+
+                result[i] = count[nums[i] - 1];
+
+            }
+
+        }
+
+        return result;
+
+    }
+
+}
+```
+```python
+class Solution:
+    def smallerNumbersThanCurrent(self, nums: List[int]) -> List[int]:
+        count = [0] * 101
+        for num in nums: count[num] += 1
+        for i in range(1, 101): count[i] += count[i-1]
+        return [count[num-1] if num > 0 else 0 for num in nums]
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** (fixed size array) |
+
+- Approach: Count sort. Maintain frequency of each element and precompute prefix sums.
+- Dry run (nums=[8,1,2,2,3]):
+  - freq counts and prefix computed.
+  - Return previous prefix sum for each num.
+## Check if Strings Can be Made Equal With Operations II
+
+[2840. Check if Strings Can be Made Equal With Operations II](https://leetcode.com/problems/check-if-strings-can-be-made-equal-with-operations-ii/)
+
+
+You are given two strings `s1` and `s2`, both of length `n`, consisting of **lowercase** English letters.
+
+You can apply the following operation on **any** of the two strings **any** number of times:
+
+- Choose any two indices `i` and `j` such that `i < j` and the difference `j - i` is **even**, then **swap** the two characters at those indices in the string.
+
+Return `true` _if you can make the strings_ `s1` _and_ `s2` _equal, and_ `false` _otherwise_.
+
+**Example 1:**
+
+**Input:** s1 = "abcdba", s2 = "cabdab"
+**Output:** true
+**Explanation:** We can apply the following operations on s1:
+- Choose the indices i = 0, j = 2. The resulting string is s1 = "cbadba".
+- Choose the indices i = 2, j = 4. The resulting string is s1 = "cbbdaa".
+- Choose the indices i = 1, j = 5. The resulting string is s1 = "cabdab" = s2.
+
+**Example 2:**
+
+**Input:** s1 = "abe", s2 = "bea"
+**Output:** false
+**Explanation:** It is not possible to make the two strings equal.
+```python
+class Solution:
+
+    def checkStrings(self, s1: str, s2: str) -> bool:
+
+        od = [0] * 26
+
+        ed = [0] * 26
+
+        for i in range( len(s1)):
+
+            if i % 2 == 1:
+
+                od[ord(s1[i]) - ord("a")] +=1
+
+                od[ord(s2[i]) - ord("a")] -= 1
+
+            else:
+
+                ed[ord(s1[i]) - ord("a")] += 1
+
+                ed[ord(s2[i]) - ord("a")] -= 1
+
+        return od == [0] * 26 and ed == [0] * 26
+```
+```java
+class Solution {
+    public boolean checkStrings(String s1, String s2) {
+        int[] odd = new int[26];
+        int[] even = new int[26];
+        for (int i = 0; i < s1.length(); i++) {
+            if (i % 2 == 1) {
+                odd[s1.charAt(i) - 'a']++;
+                odd[s2.charAt(i) - 'a']--;
+            } else {
+                even[s1.charAt(i) - 'a']++;
+                even[s2.charAt(i) - 'a']--;
+            }
+        }
+        for (int i = 0; i < 26; i++) {
+            if (odd[i] != 0 || even[i] != 0) return false;
+        }
+        return true;
+    }
+}
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Character counts at even and odd indices must match between both strings.
+- Dry run (s1="abe", s2="bea"):
+  - even={a:1,e:1}, {b:1,a:1} -> mismatch -> returns false.
+## Merge Intervals
+
+[56. Merge Intervals](https://leetcode.com/problems/merge-intervals/)
+
+
+Given an array of `intervals` where `intervals[i] = [starti, endi]`, merge all overlapping intervals, and return _an array of the non-overlapping intervals that cover all the intervals in the input_.
+
+**Example 1:**
+
+**Input:** intervals = [[1,3],[2,6],[8,10],[15,18]]
+**Output:** [[1,6],[8,10],[15,18]]
+**Explanation:** Since intervals [1,3] and [2,6] overlap, merge them into [1,6].
+
+**Example 2:**
+
+**Input:** intervals = [[1,4],[4,5]]
+**Output:** [[1,5]]
+**Explanation:** Intervals [1,4] and [4,5] are considered overlapping.
+
+**Example 3:**
+
+**Input:** intervals = [[4,7],[1,4]]
+**Output:** [[1,7]]
+**Explanation:** Intervals [1,4] and [4,7] are considered overlapping.
+```python
+class Solution:
+
+    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+
+        m=[]
+
+        intervals.sort()
+
+        for interval in intervals:
+
+            if not m or m[-1][1]<interval[0]:
+
+                m.append(interval)
+
+            else :
+
+                m[-1][1]=max(interval[1],m[-1][1])
+
+        return m
+ 
+```
+```java
+import java.util.*;
+
+class Solution {
+    public int[][] merge(int[][] intervals) {
+        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
+        List<int[]> merged = new ArrayList<>();
+        for (int[] interval : intervals) {
+            if (merged.isEmpty() || merged.get(merged.size() - 1)[1] < interval[0]) {
+                merged.add(interval);
+            } else {
+                merged.get(merged.size() - 1)[1] = Math.max(merged.get(merged.size() - 1)[1], interval[1]);
+            }
+        }
+        return merged.toArray(new int[merged.size()][]);
+    }
+}
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(n log n)** |
+| Space | **O(n)** |
+
+- Approach: Sort intervals by start time. Iteratively merge if end of last overlaps with current start.
+- Dry run (intervals=[[1,3],[2,6]]):
+  - [1,3] overlaps with [2,6] -> max(3,6)=6 -> [1,6].
+
+## Maximum Product Subarray
+
+[152. Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/)
+
+Given an integer array `nums`, find a subarray that has the largest product, and return _the product_.
+
+The test cases are generated so that the answer will fit in a **32-bit** integer.
+
+**Note** that the product of an array with a single element is the value of that element.
+
+**Example 1:**
+
+**Input:** nums = [2,3,-2,4]
+**Output:** 6
+**Explanation:** [2,3] has the largest product 6.
+
+**Example 2:**
+
+**Input:** nums = [-2,0,-1]
+**Output:** 0
+**Explanation:** The result cannot be 2, because [-2,-1] is not a subarray.
+
+```python
+class Solution:
+
+    def maxProduct(self, nums: List[int]) -> int:
+
+        pl=1
+
+        pr=1
+
+        r=float("-inf")
+
+        for i in range(len(nums)):
+
+            if pl==0 :
+
+                pl=1
+
+            pl*=nums[i]
+
+            if pr==0:
+
+                pr=1
+
+            pr*=nums[len(nums)-i-1]
+
+            r=max(r,pl,pr)
+
+        return r;
+```
+```java
+class Solution {
+    public int maxProduct(int[] nums) {
+        int pl = 1, pr = 1, r = Integer.MIN_VALUE;
+        int n = nums.length;
+        for (int i = 0; i < n; i++) {
+            if (pl == 0) pl = 1;
+            if (pr == 0) pr = 1;
+            pl *= nums[i];
+            pr *= nums[n - 1 - i];
+            r = Math.max(r, Math.max(pl, pr));
+        }
+        return r;
+    }
+}
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Prefix product and suffix product. Compare to max, reset product to 1 if we hit a zero.
+- Dry run (nums=[2,3,-2,4]):
+  - pl=[2,6,-12,-48], pr=[4,-8,-24,-48]. Max is 6. Returns 6.
+
+## Two Sum II - Input Array Is Sorted
+
+[167. Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
+
+
+Given a **1-indexed** array of integers `numbers` that is already **_sorted in non-decreasing order_**, find two numbers such that they add up to a specific `target` number. Let these two numbers be `numbers[index1]` and `numbers[index2]` where `1 <= index1 < index2 <= numbers.length`.
+
+Return _the indices of the two numbers_ `index1` _and_ `index2`_, **each incremented by one,** as an integer array_ `[index1, index2]` _of length 2._
+
+The tests are generated such that there is **exactly one solution**. You **may not** use the same element twice.
+
+Your solution must use only constant extra space.
+
+**Example 1:**
+
+**Input:** numbers = [2,7,11,15], target = 9
+**Output:** [1,2]
+**Explanation:** The sum of 2 and 7 is 9. Therefore, index1 = 1, index2 = 2. We return [1, 2].
+
+**Example 2:**
+
+**Input:** numbers = [2,3,4], target = 6
+**Output:** [1,3]
+**Explanation:** The sum of 2 and 4 is 6. Therefore index1 = 1, index2 = 3. We return [1, 3].
+
+**Example 3:**
+
+**Input:** numbers = [-1,0], target = -1
+**Output:** [1,2]
+**Explanation:** The sum of -1 and 0 is -1. Therefore index1 = 1, index2 = 2. We return [1, 2].
+```python
+class Solution:
+
+    def twoSum(self, numbers: List[int], target: int) -> List[int]:
+
+        left = 0
+
+        right = len(numbers) - 1
+
+  
+
+        while left < right:
+
+            s = numbers[left] + numbers[right]
+
+  
+
+            if s == target:
+
+                return [left + 1, right + 1]  
+
+            elif s < target:
+
+                left += 1
+
+            else:
+
+                right -= 1
+```
+```java
+class Solution {
+    public int[] twoSum(int[] numbers, int target) {
+        int l = 0, r = numbers.length - 1;
+        while (l < r) {
+            int sum = numbers[l] + numbers[r];
+            if (sum == target) return new int[]{l + 1, r + 1};
+            else if (sum < target) l++;
+            else r--;
+        }
+        return new int[]{};
+    }
+}
+```
+
+| Type  | Value |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Use two pointers at ends, increment left if sum is too small or right if too large.
+- Dry run (nums=[2,7,11,15], target=9):
+  - left=2, right=15 -> 17 > 9 -> r--
+  - left=2, right=11 -> 13 > 9 -> r--
+  - left=2, right=7 -> 9 == 9 -> return [1,2].
