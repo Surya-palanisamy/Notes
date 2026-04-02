@@ -5,7 +5,7 @@ export default function HomePage() {
   const manifest = getManifest();
   const categories = manifest.children;
   return (
-    <div className="page-enter max-w-6xl mx-auto lg:mx-0 px-3 sm:px-4 lg:px-6 py-8 sm:py-12 relative">
+    <div className="page-enter max-w-6xl mx-auto px-3 sm:px-4 lg:px-6 py-8 sm:py-12 relative">
       <style dangerouslySetInnerHTML={{ __html: `
         :root {
           --color-accent: #f87171 !important;
@@ -16,17 +16,17 @@ export default function HomePage() {
       `}} />
 
       {/* Hero */}
-      <div className="mb-10 sm:mb-14 relative z-10 text-center lg:text-left mt-8">
+      <div className="mb-10 sm:mb-14 relative z-10 text-center mt-8">
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-100 dark:text-neutral-100 light:text-black mb-4 sm:mb-6 tracking-tight">
           Welcome to <span className="text-accent">Nano Ink</span>
         </h1>
-        <p className="text-base sm:text-lg lg:text-lg text-neutral-400 dark:text-neutral-400 light:text-neutral-600 max-w-2xl mx-auto lg:mx-0">
+        <p className="text-base sm:text-lg lg:text-lg text-neutral-400 dark:text-neutral-400 light:text-neutral-600 max-w-2xl mx-auto">
           Your personal knowledge base for Computer Science
         </p>
       </div>
       {/* Categories Grid */}
       <section className="mb-12 sm:mb-16 relative z-10">
-        <h2 className="text-xs sm:text-sm font-semibold text-neutral-500 light:text-black uppercase tracking-wide mb-4 sm:mb-5">
+        <h2 className="text-center text-xs sm:text-sm font-semibold text-neutral-500 light:text-black uppercase tracking-wide mb-4 sm:mb-5">
           Browse Topics
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">

@@ -1,7 +1,5 @@
 import { Header } from "@/components/Header";
-import { Sidebar } from "@/components/Sidebar";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { getManifest } from "@/lib/manifest";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, JetBrains_Mono } from "next/font/google";
@@ -88,7 +86,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const manifest = getManifest();
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans`}>
@@ -96,8 +93,7 @@ export default function RootLayout({
           <div className="min-h-screen bg-dark-bg dark:bg-dark-bg light:bg-light-bg transition-colors">
             <Header />
             <div className="flex pt-[var(--header-height)]">
-              <Sidebar manifest={manifest} />
-              <main className="flex-1 w-full min-h-[calc(100vh-var(--header-height))] lg:ml-[var(--sidebar-width)] transition-all overflow-x-hidden">
+              <main className="flex-1 w-full min-h-[calc(100vh-var(--header-height))] transition-all overflow-x-hidden">
                 {children}
               </main>
             </div>

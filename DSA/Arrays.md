@@ -2850,3 +2850,31 @@ class Solution {
   - left=2, right=15 -> 17 > 9 -> r--
   - left=2, right=11 -> 13 > 9 -> r--
   - left=2, right=7 -> 9 == 9 -> return [1,2].
+
+---
+
+```java
+int maxProductSubset(int nums[], int n){
+    int prod = 1;
+    int negCount = 0;
+    int zeroCount = 0;
+    int maxNeg = Integer.MIN_VALUE;
+    for (int num : nums) {
+        if (num == 0) {
+            zeroCount++;
+            continue;
+        }
+        if (num < 0) {
+            negCount++;
+            maxNeg = Math.max(maxNeg, num);
+        }
+        prod *= num;
+    }
+    if (zeroCount === nums.length) return 0;
+    if (negCount % 2 != 0) {
+        if (negCount == 1 && zeroCount > 0) return 0;
+        prod /= maxNeg;
+    }
+    return prod;
+}
+```

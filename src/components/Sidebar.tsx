@@ -3,23 +3,25 @@ import { useState, useEffect, useRef } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ManifestRoot, ManifestNode } from "@/lib/manifest";
+import { type ManifestRoot, type ManifestNode, getAllEntries } from "@/lib/manifest";
+
 interface SidebarProps {
   manifest: ManifestRoot;
 }
+
 const MIN_SIDEBAR_WIDTH = 220;
 const MAX_SIDEBAR_WIDTH = 280;
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
+
 export function Sidebar({ manifest }: SidebarProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [collapsedFolders, setCollapsedFolders] = useState<Set<string>>(
-    new Set(),
-  );
   const [sidebarWidth, setSidebarWidth] = useState(280);
   const [isResizing, setIsResizing] = useState(false);
+  
   const resizeStartX = useRef(0);
   const resizeStartWidth = useRef(280);
   const pathname = usePathname();
+
   useEffect(() => {
     const savedWidth = Number(localStorage.getItem(SIDEBAR_WIDTH_KEY));
     if (!Number.isNaN(savedWidth) && savedWidth > 0) {
@@ -30,6 +32,7 @@ export function Sidebar({ manifest }: SidebarProps) {
       setSidebarWidth(clamped);
     }
   }, []);
+
   useEffect(() => {
     document.documentElement.style.setProperty(
       "--sidebar-width",
@@ -37,6 +40,7 @@ export function Sidebar({ manifest }: SidebarProps) {
     );
     localStorage.setItem(SIDEBAR_WIDTH_KEY, String(sidebarWidth));
   }, [sidebarWidth]);
+
   useEffect(() => {
     if (!isResizing) return;
     const previousCursor = document.body.style.cursor;
@@ -48,54 +52,12 @@ export function Sidebar({ manifest }: SidebarProps) {
       document.body.style.userSelect = previousUserSelect;
     };
   }, [isResizing]);
-  // Initialize collapsed state - collapse all by default
-  useEffect(() => {
-    const topLevelFolders = manifest.children.map((c) => c.name);
-    setCollapsedFolders(new Set(topLevelFolders));
-  }, [manifest]);
+
   // Close sidebar on route change (mobile)
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
-  useEffect(() => {
-    if (!pathname.startsWith("/docs/")) return;
-    const slug = decodeURIComponent(pathname.replace("/docs/", ""));
-    const targetPath = `${slug}.md`;
-    const findAncestorFolderIds = (root: ManifestRoot, path: string) => {
-      const walk = (
-        node: ManifestNode,
-        parentId: string,
-        ancestors: string[],
-      ): string[] | null => {
-        const nodeId = parentId ? `${parentId}/${node.name}` : node.name;
-        if (node.path && node.path === path) {
-          return ancestors;
-        }
-        if (node.children) {
-          const nextAncestors = [...ancestors, nodeId];
-          for (const child of node.children) {
-            const result = walk(child, nodeId, nextAncestors);
-            if (result) return result;
-          }
-        }
-        return null;
-      };
-      for (const child of root.children) {
-        const result = walk(child, "", []);
-        if (result) return result;
-      }
-      return [];
-    };
-    const openFolders = findAncestorFolderIds(manifest, targetPath);
-    if (openFolders.length === 0) return;
-    setCollapsedFolders((prev) => {
-      const next = new Set(prev);
-      openFolders.forEach((folderId) => {
-        next.delete(folderId);
-      });
-      return next;
-    });
-  }, [pathname, manifest]);
+
   // Handle swipe gestures for mobile
   useEffect(() => {
     let touchStartX = 0;
@@ -126,17 +88,7 @@ export function Sidebar({ manifest }: SidebarProps) {
       document.removeEventListener("touchend", handleTouchEnd);
     };
   }, [isOpen]);
-  const toggleFolder = (folderId: string) => {
-    setCollapsedFolders((prev) => {
-      const next = new Set(prev);
-      if (next.has(folderId)) {
-        next.delete(folderId);
-      } else {
-        next.add(folderId);
-      }
-      return next;
-    });
-  };
+
   const startResize = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
     resizeStartX.current = event.clientX;
@@ -159,61 +111,11 @@ export function Sidebar({ manifest }: SidebarProps) {
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("pointerup", handlePointerUp);
   };
-  const renderNode = (
-    node: ManifestNode,
-    depth = 0,
-    parentId = "",
-  ): React.ReactNode => {
-    const nodeId = parentId ? `${parentId}/${node.name}` : node.name;
-    const isFolder = !!node.children;
-    const isCollapsed = collapsedFolders.has(nodeId);
-    if (isFolder) {
-      return (
-        <div key={nodeId} className="flex flex-col">
-          <button
-            onClick={() => toggleFolder(nodeId)}
-            className="flex items-center gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm text-neutral-400 light:text-black hover:text-neutral-200 light:hover:text-black hover:bg-dark-panel-strong dark:hover:bg-dark-panel-strong light:hover:bg-light-panel-strong transition-colors"
-            style={{ paddingLeft: `${depth * 16 + 12}px` }}
-          >
-            <svg
-              className={`w-4 h-4 flex-shrink-0 transition-transform ${isCollapsed ? "" : "rotate-90"}`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-            <span className="font-medium truncate">{node.name}</span>
-          </button>
-          {!isCollapsed && (
-            <div className="flex flex-col">
-              {node.children?.map((child) =>
-                renderNode(child, depth + 1, nodeId),
-              )}
-            </div>
-          )}
-        </div>
-      );
-    }
-    // File node
-    const href = `/docs/${node.path?.replace(".md", "").split("/").join("/")}`;
-    const isActive = pathname === href;
-    return (
-      <Link
-        key={node.path}
-        href={href}
-        className={`block px-3 sm:px-4 py-2 text-xs sm:text-sm transition-colors truncate ${
-          isActive
-            ? "text-accent bg-accent-soft font-medium"
-            : "text-neutral-400 light:text-black hover:text-neutral-200 light:hover:text-black hover:bg-dark-panel-strong dark:hover:bg-dark-panel-strong light:hover:bg-light-panel-strong"
-        }`}
-        style={{ paddingLeft: `${depth * 16 + 28}px` }}
-        title={node.name}
-      >
-        {node.name}
-      </Link>
-    );
-  };
+
+  const currentRootTopic = pathname.startsWith("/docs/")
+    ? decodeURIComponent(pathname.split("/")[2] || "")
+    : "";
+
   return (
     <>
       {/* Mobile toggle button */}
@@ -267,7 +169,33 @@ export function Sidebar({ manifest }: SidebarProps) {
         </div>
         {/* Navigation */}
         <nav className="py-2">
-          {manifest.children.map((child) => renderNode(child))}
+          {(() => {
+            const activeRoots = manifest.children.filter(
+              (child) => !currentRootTopic || child.name === currentRootTopic
+            );
+            const allEntries = activeRoots.flatMap((root) =>
+              getAllEntries({ name: "temp", children: [root] })
+            );
+
+            return allEntries.map((entry) => {
+              const href = `/docs/${entry.path.replace(".md", "").split("/").join("/")}`;
+              const isActive = pathname === href;
+              return (
+                <Link
+                  key={entry.path}
+                  href={href}
+                  className={`block pl-8 pr-4 py-2.5 text-sm transition-colors truncate ${
+                    isActive
+                      ? "text-accent bg-accent-soft font-medium"
+                      : "text-neutral-400 light:text-black hover:text-neutral-200 light:hover:text-black hover:bg-dark-panel-strong dark:hover:bg-dark-panel-strong light:hover:bg-light-panel-strong"
+                  }`}
+                  title={entry.name}
+                >
+                  {entry.name}
+                </Link>
+              );
+            });
+          })()}
         </nav>
         {/* Footer */}
       </aside>
