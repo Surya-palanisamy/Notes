@@ -1,4 +1,3 @@
-
 ## Rotate Matrix 90° Clockwise (leetcode 48)
 
 [48. Rotate Image](https://leetcode.com/problems/rotate-image/)
@@ -49,6 +48,7 @@ public class Main {
     }
 }
 ```
+
 ```python
 class Solution:
     def rotate(self, matrix):
@@ -133,32 +133,33 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def spiralOrder(self, matrix):
         res = []
         top, bottom = 0, len(matrix) - 1
         left, right = 0, len(matrix[0]) - 1
-        
+
         while top <= bottom and left <= right:
             for i in range(left, right + 1):
                 res.append(matrix[top][i])
             top += 1
-            
+
             for i in range(top, bottom + 1):
                 res.append(matrix[i][right])
             right -= 1
-            
+
             if top <= bottom:
                 for i in range(right, left - 1, -1):
                     res.append(matrix[bottom][i])
                 bottom -= 1
-                
+
             if left <= right:
                 for i in range(bottom, top - 1, -1):
                     res.append(matrix[i][left])
                 left += 1
-                
+
         return res
 ```
 
@@ -232,19 +233,20 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def numSpecial(self, mat):
         m, n = len(mat), len(mat[0])
         r = [0] * m
         c = [0] * n
-        
+
         for i in range(m):
             for j in range(n):
                 if mat[i][j] == 1:
                     r[i] += 1
                     c[j] += 1
-                    
+
         cp = 0
         for i in range(m):
             for j in range(n):
@@ -341,28 +343,29 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def setZeroes(self, matrix):
         m, n = len(matrix), len(matrix[0])
         first_row = any(matrix[0][j] == 0 for j in range(n))
         first_col = any(matrix[i][0] == 0 for i in range(m))
-        
+
         for i in range(1, m):
             for j in range(1, n):
                 if matrix[i][j] == 0:
                     matrix[i][0] = 0
                     matrix[0][j] = 0
-                    
+
         for i in range(1, m):
             for j in range(1, n):
                 if matrix[i][0] == 0 or matrix[0][j] == 0:
                     matrix[i][j] = 0
-                    
+
         if first_row:
             for j in range(n):
                 matrix[0][j] = 0
-                
+
         if first_col:
             for i in range(m):
                 matrix[i][0] = 0
@@ -435,6 +438,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def flipAndInvertImage(self, image):
@@ -463,7 +467,6 @@ class Solution:
   - Result: [[1,0,0],[0,1,0],[1,1,1]]
 
 ---
-
 
 ## Number of Islands (LeetCode 200)
 
@@ -529,15 +532,16 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def numIslands(self, grid):
         if not grid:
             return 0
-            
+
         m, n = len(grid), len(grid[0])
         count = 0
-        
+
         def dfs(i, j):
             if i < 0 or j < 0 or i >= m or j >= n or grid[i][j] == '0':
                 return
@@ -546,13 +550,13 @@ class Solution:
             dfs(i - 1, j)
             dfs(i, j + 1)
             dfs(i, j - 1)
-            
+
         for i in range(m):
             for j in range(n):
                 if grid[i][j] == '1':
                     count += 1
                     dfs(i, j)
-                    
+
         return count
 ```
 
@@ -620,6 +624,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def findRotation(self, mat, target):
@@ -630,7 +635,7 @@ class Solution:
                     m[i][j], m[j][i] = m[j][i], m[i][j]
             for i in range(n):
                 m[i].reverse()
-                
+
         for _ in range(4):
             if mat == target:
                 return True
@@ -638,10 +643,10 @@ class Solution:
         return False
 ```
 
-| Type  | Value    |
-| ----- | -------- |
+| Type  | Value     |
+| ----- | --------- |
 | Time  | **O(n²)** |
-| Space | **O(1)** |
+| Space | **O(1)**  |
 
 - Approach: Check equality with target, then rotate `mat` 90 degrees clockwise up to 4 times. If it matches, return true.
 - Dry run (mat=[[0,1],[1,0]], target=[[1,0],[0,1]]):
@@ -666,9 +671,9 @@ class Solution {
         int n = A.length;
         int[][] C = new int[n][n];
 
-        for (int i = 0; i < n; i++) {          
-            for (int k = 0; k < n; k++) { 
-                for (int j = 0; j < n; j++) {    
+        for (int i = 0; i < n; i++) {
+            for (int k = 0; k < n; k++) {
+                for (int j = 0; j < n; j++) {
                     C[i][j] += A[i][k] * B[k][j];
                 }
             }
@@ -678,12 +683,13 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def multiply(self, A, B):
         n = len(A)
         C = [[0] * n for _ in range(n)]
-        
+
         for i in range(n):
             for k in range(n):
                 for j in range(n):
@@ -691,8 +697,8 @@ class Solution:
         return C
 ```
 
-| Type  | Value    |
-| ----- | -------- |
+| Type  | Value     |
+| ----- | --------- |
 | Time  | **O(n³)** |
 | Space | **O(n²)** |
 

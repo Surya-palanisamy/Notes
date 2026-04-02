@@ -1,4 +1,3 @@
-
 ## Valid Parentheses (LeetCode 20)
 
 [20. Valid Parentheses](https://leetcode.com/problems/valid-parentheses/)
@@ -34,6 +33,7 @@ public class Main {
     }
 }
 ```
+
 ```python
 class Solution:
     def isValid(self, s: str) -> bool:

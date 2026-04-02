@@ -1,4 +1,3 @@
-
 ## Depth of Binary Tree (leetcode 104)
 
 [104. Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
@@ -19,6 +18,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def maxDepth(self, root):
@@ -56,6 +56,7 @@ public void preOrder(Node root) {
     preOrder(root.right);
 }
 ```
+
 ```python
 class Solution:
     def preOrder(self, root):
@@ -111,6 +112,7 @@ class Solution {
      }
 }
 ```
+
 ```python
 class Solution:
     def inorderTraversal(self, root):
@@ -162,6 +164,7 @@ public void postOrder(Node root) {
     System.out.print(root.data + " ");
 }
 ```
+
 ```python
 class Solution:
     def postOrder(self, root):
@@ -211,6 +214,7 @@ public boolean search(Node root, int key) {
         return search(root.right, key);
 }
 ```
+
 ```python
 class Solution:
     def searchBST(self, root, val):
@@ -273,6 +277,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def isValidBST(self, root):
@@ -335,6 +340,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def invertTree(self, root):
@@ -396,6 +402,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def isSameTree(self, p, q):
@@ -456,6 +463,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def isSubtree(self, root, subRoot):
@@ -464,7 +472,7 @@ class Solution:
         if self.isSameTree(root, subRoot):
             return True
         return self.isSubtree(root.left, subRoot) or self.isSubtree(root.right, subRoot)
-        
+
     def isSameTree(self, a, b):
         if not a and not b:
             return True
@@ -486,7 +494,6 @@ class Solution:
   - Returns true.
 
 ---
-
 
 ## Binary Tree Level Order Traversal (LeetCode 102)
 
@@ -543,6 +550,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 from collections import deque
 class Solution:
@@ -550,7 +558,7 @@ class Solution:
         res = []
         if not root:
             return res
-            
+
         queue = deque([root])
         while queue:
             level_size = len(queue)
@@ -563,7 +571,7 @@ class Solution:
                 if node.right:
                     queue.append(node.right)
             res.append(level)
-            
+
         return res
 ```
 
@@ -623,12 +631,13 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def kthSmallest(self, root, k):
         self.count = 0
         self.result = 0
-        
+
         def inorder(node):
             if not node: return
             inorder(node.left)
@@ -637,7 +646,7 @@ class Solution:
                 self.result = node.val
                 return
             inorder(node.right)
-            
+
         inorder(root)
         return self.result
 ```
@@ -690,6 +699,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def sortedArrayToBST(self, nums):
@@ -700,13 +710,13 @@ class Solution:
             root.left = build(l, mid - 1)
             root.right = build(mid + 1, r)
             return root
-            
+
         return build(0, len(nums) - 1)
 ```
 
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(n)** |
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(n)**     |
 | Space | **O(log n)** |
 
 - Approach: Divide and conquer. Select the middle element as the root and recursively build the left and right subtrees from the left and right halves of the array.
@@ -734,7 +744,7 @@ A **path** in a binary tree is a sequence of nodes where each pair of adjacent
 
 The **path sum** of a path is the sum of the node's values in the path.
 
-Given the `root` of a binary tree, return _the maximum **path sum** of any **non-empty** path_.
+Given the `root` of a binary tree, return *the maximum **path sum** of any **non-empty** path*.
 
 **Example 1:**
 
@@ -772,29 +782,31 @@ class Solution {
 }
 
 ```
+
 ```python
 class Solution:
     def maxPathSum(self, root):
         self.max_sum = float('-inf')
-        
+
         def dfs(node):
             if not node:
                 return 0
-                
+
             left = max(0, dfs(node.left))
             right = max(0, dfs(node.right))
-            
+
             self.max_sum = max(self.max_sum, left + right + node.val)
             return node.val + max(left, right)
-            
+
         dfs(root)
         return self.max_sum
 ```
+
 ---
+
 [543. Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
 
-
-Given the `root` of a binary tree, return _the length of the **diameter** of the tree_.
+Given the `root` of a binary tree, return *the length of the **diameter** of the tree*.
 
 The **diameter** of a binary tree is the **length** of the longest path between any two nodes in a tree. This path may or may not pass through the `root`.
 
@@ -825,25 +837,26 @@ int dfs(TreeNode node) {
     if (node == null) return 0;
     int left = dfs(node.left);
     int right = dfs(node.right);
-    max = Math.max(max, left + right); 
-    return 1 + Math.max(left, right); 
+    max = Math.max(max, left + right);
+    return 1 + Math.max(left, right);
 }
 }
 ```
+
 ```python
 class Solution:
     def diameterOfBinaryTree(self, root):
         self.max_diam = 0
-        
+
         def dfs(node):
             if not node:
                 return 0
             left = dfs(node.left)
             right = dfs(node.right)
-            
+
             self.max_diam = max(self.max_diam, left + right)
             return 1 + max(left, right)
-            
+
         dfs(root)
         return self.max_diam
 ```

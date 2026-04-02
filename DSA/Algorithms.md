@@ -2,7 +2,6 @@
 
 ![Algorithm Comparison](https://storage.googleapis.com/images-article/TimeComplexityGrapg.jpg)
 
-
 # 📘 DSA Notes: Master’s Theorem & Recurrence Relations
 
 ---
@@ -52,9 +51,7 @@ T(n) = 2T(n/2) + n^0.5
 ```
 
 - n^(log₂2) = n
-    
 - f(n) < n
-    
 
 ✅ Answer:
 
@@ -83,7 +80,6 @@ T(n) = 2T(n/2) + n
 ```
 
 - n^(log₂2) = n
-    
 
 ✅ Answer:
 
@@ -112,9 +108,7 @@ T(n) = 2T(n/2) + n^2
 ```
 
 - n^(log₂2) = n
-    
 - f(n) > n
-    
 
 ✅ Answer:
 
@@ -127,7 +121,6 @@ T(n) = 2T(n/2) + n^2
 ## ⚠️ When Master’s Theorem Fails
 
 - Not in form `T(n/b)`
-    
 
 ### ❌ Examples
 
@@ -172,11 +165,11 @@ T(n) = Θ(n^2)
 
 ## ⚡ Quick Patterns (Must Remember)
 
-|Recurrence|Time Complexity|
-|---|---|
-|T(n) = T(n-1) + 1|O(n)|
-|T(n) = T(n-1) + n|O(n^2)|
-|T(n) = T(n-1) + n^2|O(n^3)|
+| Recurrence          | Time Complexity |
+| ------------------- | --------------- |
+| T(n) = T(n-1) + 1   | O(n)            |
+| T(n) = T(n-1) + n   | O(n^2)          |
+| T(n) = T(n-1) + n^2 | O(n^3)          |
 
 👉 General Pattern:
 
@@ -189,8 +182,8 @@ T(n) = T(n-1) + n^k → O(n^(k+1))
 ## 💡 Pro Tip
 
 - Master’s theorem = fast shortcut
-    
 - Recursion tree
+
 ## 1. Sorting Algorithms Comparison
 
 | Algorithm      | Best Case | Average Case | Worst Case | Space   | Stable |

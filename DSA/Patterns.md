@@ -1,4 +1,3 @@
-
 ## Right Triangle
 
 ```java
@@ -11,6 +10,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def printRightTriangle(self, n: int) -> None:
@@ -49,6 +49,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def printInvertedRightTriangle(self, n: int) -> None:
@@ -88,6 +89,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def printLeftTriangle(self, n: int) -> None:
@@ -129,6 +131,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def printPyramid(self, n: int) -> None:
@@ -170,6 +173,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def printInvertedPyramid(self, n: int) -> None:
@@ -216,6 +220,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def printDiamond(self, n: int) -> None:
@@ -269,6 +274,7 @@ class Main {
     }
 }
 ```
+
 ```python
 class Main:
     def main(self):
@@ -311,6 +317,7 @@ class Main {
     }
 }
 ```
+
 ```python
 class Main:
     def main(self):
@@ -357,6 +364,7 @@ class Main {
     }
 }
 ```
+
 ```python
 class Main:
     def main(self):
@@ -402,6 +410,7 @@ class Main {
     }
 }
 ```
+
 ```python
 class Main:
     def main(self):
@@ -449,6 +458,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def printPascalsTriangle(self, n: int) -> None:
@@ -463,10 +473,10 @@ class Solution:
 ```
 
 ```
-   1 
-  1 1 
- 1 2 1 
-1 3 3 1 
+   1
+  1 1
+ 1 2 1
+1 3 3 1
 ```
 
 | Type  | Value     |
@@ -493,6 +503,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def printHalfDiamond(self, n: int) -> None:
@@ -504,11 +515,11 @@ class Solution:
 ```
 
 ```
-* 
-* * 
-* * * 
-* * 
-* 
+*
+* *
+* * *
+* *
+*
 ```
 
 | Type  | Value     |
@@ -535,6 +546,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def printHollowSquare(self, n: int) -> None:
@@ -605,6 +617,7 @@ public class ButterflyPattern {
 }
 
 ```
+
 ```python
 class ButterflyPattern:
     def main(self):
@@ -617,7 +630,7 @@ class ButterflyPattern:
             for j in range(1, i + 1):
                 print("*", end="")
             print()
-            
+
         for i in range(n - 1, 0, -1):
             for j in range(1, i + 1):
                 print("*", end="")
@@ -665,6 +678,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def printFloydTriangle(self, n: int) -> None:
@@ -677,10 +691,10 @@ class Solution:
 ```
 
 ```
-1 
-2 3 
-4 5 6 
-7 8 9 10 
+1
+2 3
+4 5 6
+7 8 9 10
 ```
 
 | Type  | Value     |
@@ -705,6 +719,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def printRhombus(self, n: int) -> None:

@@ -1,9 +1,13 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ManifestRoot, type ManifestNode, getAllEntries } from "@/lib/manifest";
+import {
+  type ManifestRoot,
+  type ManifestNode,
+  getAllEntries,
+} from "@/lib/manifest";
 
 interface SidebarProps {
   manifest: ManifestRoot;
@@ -17,7 +21,7 @@ export function Sidebar({ manifest }: SidebarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState(280);
   const [isResizing, setIsResizing] = useState(false);
-  
+
   const resizeStartX = useRef(0);
   const resizeStartWidth = useRef(280);
   const pathname = usePathname();
@@ -170,31 +174,35 @@ export function Sidebar({ manifest }: SidebarProps) {
         {/* Navigation */}
         <nav className="py-2">
           {(() => {
-            const activeRoots = manifest.children.filter(
-              (child) => !currentRootTopic || child.name === currentRootTopic
-            );
-            const allEntries = activeRoots.flatMap((root) =>
-              getAllEntries({ name: "temp", children: [root] })
-            );
-
-            return allEntries.map((entry) => {
-              const href = `/docs/${entry.path.replace(".md", "").split("/").join("/")}`;
-              const isActive = pathname === href;
-              return (
-                <Link
-                  key={entry.path}
-                  href={href}
-                  className={`block pl-8 pr-4 py-2.5 text-sm transition-colors truncate ${
-                    isActive
-                      ? "text-accent bg-accent-soft font-medium"
-                      : "text-neutral-400 light:text-black hover:text-neutral-200 light:hover:text-black hover:bg-dark-panel-strong dark:hover:bg-dark-panel-strong light:hover:bg-light-panel-strong"
-                  }`}
-                  title={entry.name}
-                >
-                  {entry.name}
-                </Link>
+            const allEntries = useMemo(() => {
+              const activeRoots = manifest.children.filter(
+                (child) => !currentRootTopic || child.name === currentRootTopic,
               );
-            });
+              return activeRoots.flatMap((root) =>
+                getAllEntries({ name: "temp", children: [root] }),
+              );
+            }, [manifest.children, currentRootTopic]);
+
+            return allEntries.map(
+              (entry: { name: string; path: string; parentPath: string }) => {
+                const href = `/docs/${entry.path.replace(".md", "").split("/").join("/")}`;
+                const isActive = pathname === href;
+                return (
+                  <Link
+                    key={entry.path}
+                    href={href}
+                    className={`block pl-8 pr-4 py-2.5 text-sm transition-colors truncate ${
+                      isActive
+                        ? "text-accent bg-accent-soft font-medium"
+                        : "text-neutral-400 light:text-black hover:text-neutral-200 light:hover:text-black hover:bg-dark-panel-strong dark:hover:bg-dark-panel-strong light:hover:bg-light-panel-strong"
+                    }`}
+                    title={entry.name}
+                  >
+                    {entry.name}
+                  </Link>
+                );
+              },
+            );
           })()}
         </nav>
         {/* Footer */}

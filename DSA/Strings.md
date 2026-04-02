@@ -1,4 +1,3 @@
-
 ## Reverse String (LeetCode 344)
 
 [344. Reverse String](https://leetcode.com/problems/reverse-string/)
@@ -26,6 +25,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def reverseString(self, s):
@@ -70,6 +70,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def lengthOfLastWord(self, s: str) -> int:
@@ -133,6 +134,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
@@ -194,6 +196,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def longestSubstring(self, s: str) -> str:
@@ -265,6 +268,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def romanToInt(self, s: str) -> int:
@@ -357,6 +361,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def intToRoman(self, num: int) -> str:
@@ -413,6 +418,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
@@ -463,6 +469,7 @@ class Main {
     }
 }
 ```
+
 ```python
 class Main:
     def main(self):
@@ -470,7 +477,7 @@ class Main:
         freq = [0] * 26
         for char in s:
             freq[ord(char) - ord('A')] += 1
-            
+
         for i, count in enumerate(freq):
             if count > 0:
                 print(f"{chr(i + ord('A'))} {count}")
@@ -542,6 +549,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def isPalindrome(self, s: str) -> bool:
@@ -616,6 +624,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def validPalindrome(self, s: str) -> bool:
@@ -691,6 +700,7 @@ public class PalindromeFix {
     }
 }
 ```
+
 ```python
 class PalindromeFix:
     def makePalindrome(self, s: str) -> str:
@@ -701,7 +711,7 @@ class PalindromeFix:
                 i += 1
                 j -= 1
             return True
-            
+
         left, right = 0, len(s) - 1
         while left < right:
             if s[left] != s[right]:
@@ -755,6 +765,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def checkOnesSegment(self, s: str) -> bool:
@@ -813,31 +824,32 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def myAtoi(self, s: str) -> int:
         s = s.strip()
         if not s:
             return 0
-            
+
         sign = 1
         i = 0
         n = 0
-        
+
         if s[i] in ['+', '-']:
             if s[i] == '-':
                 sign = -1
             i += 1
-            
+
         while i < len(s) and s[i].isdigit():
             n = n * 10 + int(s[i])
             i += 1
-            
+
             if sign * n > 2**31 - 1:
                 return 2**31 - 1
             if sign * n < -2**31:
                 return -2**31
-                
+
         return sign * n
 ```
 
@@ -896,21 +908,22 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def countSubstrings(self, s: str) -> int:
         self.count = 0
-        
+
         def expand(left, right):
             while left >= 0 and right < len(s) and s[left] == s[right]:
                 self.count += 1
                 left -= 1
                 right += 1
-                
+
         for i in range(len(s)):
             expand(i, i)
             expand(i, i + 1)
-            
+
         return self.count
 ```
 
@@ -973,19 +986,20 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def wordBreak(self, s: str, wordDict: List[str]) -> bool:
         word_set = set(wordDict)
         dp = [False] * (len(s) + 1)
         dp[0] = True
-        
+
         for i in range(1, len(s) + 1):
             for j in range(i):
                 if dp[j] and s[j:i] in word_set:
                     dp[i] = True
                     break
-                    
+
         return dp[len(s)]
 ```
 
@@ -1055,6 +1069,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def isIsomorphic(self, s: str, t: str) -> bool:
@@ -1105,6 +1120,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def wordBreak(self, s: str, wordDict: List[str]) -> bool:
@@ -1155,6 +1171,7 @@ public class Main {
     }
 }
 ```
+
 ```python
 class Main:
     def main(self):
@@ -1178,11 +1195,12 @@ class Main:
   - i=3: print s.charAt(1) -> 'u'
   - i=4: print s.charAt(0) -> 's'
   - Result: ayrus
+
 ---
 
 ## Valid Palindrome II
 
-Given a string `s`, return `true` _if the_ `s` _can be palindrome after deleting **at most one** character from it_.
+Given a string `s`, return `true` *if the* `s` *can be palindrome after deleting **at most one** character from it*.
 
 **Example 1:**
 
@@ -1231,7 +1249,7 @@ class Solution {
 
 [415. Add Strings](https://leetcode.com/problems/add-strings/)
 
-Given two non-negative integers, `num1` and `num2` represented as string, return _the sum of_ `num1` _and_ `num2` _as a string_.
+Given two non-negative integers, `num1` and `num2` represented as string, return *the sum of* `num1` *and* `num2` *as a string*.
 
 You must solve the problem without using any built-in library for handling large integers (such as `BigInteger`). You must also not convert the inputs to integers directly.
 
@@ -1249,6 +1267,7 @@ You must solve the problem without using any built-in library for handling large
 
 **Input:** num1 = "0", num2 = "0"
 **Output:** "0"
+
 ```java
 class Solution {
     public String addStrings(String num1, String num2) {
@@ -1269,6 +1288,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def addStrings(self, num1: str, num2: str) -> str:
@@ -1284,8 +1304,8 @@ class Solution:
         return "".join(res[::-1])
 ```
 
-| Type  | Value |
-| ----- | -------- |
+| Type  | Value            |
+| ----- | ---------------- |
 | Time  | **O(max(N, M))** |
 | Space | **O(max(N, M))** |
 
@@ -1295,22 +1315,24 @@ class Solution:
   - 1+2 -> 3, carry=0
   - 0+1 -> 1, carry=0
   - Result "134"
+
 ---
+
 ## Merge Strings Alternately
 
 [1768. Merge Strings Alternately](https://leetcode.com/problems/merge-strings-alternately/)
 
 You are given two strings `word1` and `word2`. Merge the strings by adding letters in alternating order, starting with `word1`. If a string is longer than the other, append the additional letters onto the end of the merged string.
 
-Return _the merged string._
+Return *the merged string.*
 
 **Example 1:**
 
 **Input:** word1 = "abc", word2 = "pqr"
 **Output:** "apbqcr"
 **Explanation:** The merged string will be merged as so:
-word1:  a   b   c
-word2:    p   q   r
+word1: a b c
+word2: p q r
 merged: a p b q c r
 
 **Example 2:**
@@ -1318,18 +1340,19 @@ merged: a p b q c r
 **Input:** word1 = "ab", word2 = "pqrs"
 **Output:** "apbqrs"
 **Explanation:** Notice that as word2 is longer, "rs" is appended to the end.
-word1:  a   b 
-word2:    p   q   r   s
-merged: a p b q   r   s
+word1: a b
+word2: p q r s
+merged: a p b q r s
 
 **Example 3:**
 
 **Input:** word1 = "abcd", word2 = "pq"
 **Output:** "apbqcd"
 **Explanation:** Notice that as word1 is longer, "cd" is appended to the end.
-word1:  a   b   c   d
-word2:    p   q 
-merged: a p b q c   d
+word1: a b c d
+word2: p q
+merged: a p b q c d
+
 ```java
 class Solution {
 
@@ -1349,6 +1372,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def mergeAlternately(self, word1: str, word2: str) -> str:
@@ -1364,8 +1388,8 @@ class Solution:
         return "".join(res)
 ```
 
-| Type  | Value |
-| ----- | -------- |
+| Type  | Value        |
+| ----- | ------------ |
 | Time  | **O(N + M)** |
 | Space | **O(N + M)** |
 
@@ -1377,11 +1401,12 @@ class Solution:
   - Result: "apbqc"
 
 ---
+
 ## Is Subsequence
 
 [392. Is Subsequence](https://leetcode.com/problems/is-subsequence/)
 
-Given two strings `s` and `t`, return `true` _if_ `s` _is a **subsequence** of_ `t`_, or_ `false` _otherwise_.
+Given two strings `s` and `t`, return `true` *if* `s` *is a **subsequence** of* `t`*, or* `false` *otherwise*.
 
 A **subsequence** of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., `"ace"` is a subsequence of `"abcde"` while `"aec"` is not).
 
@@ -1394,35 +1419,24 @@ A **subsequence** of a string is a new string that is formed from the original
 
 **Input:** s = "axc", t = "ahbgdc"
 **Output:** false
+
 ```java
 class Solution {
 
     public boolean isSubsequence(String s, String t) {
 
         int i = 0, j = 0;
-
-  
-
         while (i < s.length() && j < t.length()) {
-
             if (s.charAt(i) == t.charAt(j)) {
-
                 i++;
-
             }
-
             j++;
-
         }
-
-  
-
         return i == s.length();
-
     }
-
 }
 ```
+
 ```python
 class Solution:
     def isSubsequence(self, s: str, t: str) -> bool:
@@ -1434,7 +1448,7 @@ class Solution:
         return i == len(s)
 ```
 
-| Type  | Value |
+| Type  | Value    |
 | ----- | -------- |
 | Time  | **O(N)** |
 | Space | **O(1)** |
@@ -1443,6 +1457,6 @@ class Solution:
 - Dry run (s="abc", t="ahbgdc"):
   - 'a' == 'a' -> i=1, j=1
   - 'b' no -> j=2
-  - 'b' == 'b' -> i=2, j=3 
+  - 'b' == 'b' -> i=2, j=3
   - 'c' no -> j=4
   - 'c' == 'c' -> i=3, j=5 -> return true.

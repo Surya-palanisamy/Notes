@@ -24,7 +24,6 @@ A comprehensive guide to DSA concepts for coding interviews and competitive prog
 | Math             | Mathematical concepts and number theory |
 | Patterns         | Star patterns and printing problems     |
 
-
 ### 🎯 Key Concepts
 
 ## Time Complexity Cheat Sheet

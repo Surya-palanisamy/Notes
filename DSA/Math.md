@@ -1,4 +1,3 @@
-
 ## Palindrome Number (LeetCode 9)
 
 [9. Palindrome Number](https://leetcode.com/problems/palindrome-number/)
@@ -26,6 +25,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def isPalindrome(self, x: int) -> bool:
@@ -82,6 +82,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def isHappy(self, n: int) -> bool:
@@ -92,7 +93,7 @@ class Solution:
                 total_sum += digit ** 2
                 num //= 10
             return total_sum
-            
+
         seen = set()
         while n != 1 and n not in seen:
             seen.add(n)
@@ -132,6 +133,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def addDigits(self, num: int) -> int:
@@ -177,6 +179,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def isUgly(self, n: int) -> bool:
@@ -202,8 +205,7 @@ class Solution:
 
 [7. Reverse Integer](https://leetcode.com/problems/reverse-integer/)
 
-
-Given a signed 32-bit integer `x`, return `x` *with its digits reversed*. If reversing `x` causes the value to go outside the signed 32-bit integer range `[-2^31, 2^31 - 1]`, then return `0`.
+Given a signed 32-bit integer `x`, return `x` _with its digits reversed_. If reversing `x` causes the value to go outside the signed 32-bit integer range `[-2^31, 2^31 - 1]`, then return `0`.
 
 **Assume the environment does not allow you to store 64-bit integers (signed or unsigned).**
 
@@ -239,6 +241,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def reverse(self, x: int) -> int:
@@ -249,17 +252,17 @@ class Solution:
             digit = x % 10
             rev = rev * 10 + digit
             x //= 10
-            
+
         rev *= sign
         if rev < -2**31 or rev > 2**31 - 1:
             return 0
         return rev
 ```
 
-| Type  | Value    |
-| ----- | -------- |
+| Type  | Value         |
+| ----- | ------------- |
 | Time  | **O(log(x))** |
-| Space | **O(1)** |
+| Space | **O(1)**      |
 
 - Approach: Repeatedly extract the last digit with `% 10` and build the reversed number. Check for overflow before appending the digit.
 - Dry run (x = 123):
@@ -307,33 +310,34 @@ class Solution {
         }
 
         return sum;
-    
+
     }
 }
 ```
+
 ```python
 class Solution:
     def prime_Sum(self, n: int) -> int:
         if n < 2:
             return 0
-            
+
         is_prime = [True] * (n + 1)
         is_prime[0] = is_prime[1] = False
-        
+
         i = 2
         while i * i <= n:
             if is_prime[i]:
                 for j in range(i * i, n + 1, i):
                     is_prime[j] = False
             i += 1
-            
+
         return sum(i for i in range(2, n + 1) if is_prime[i])
 ```
 
-| Type  | Value    |
-| ----- | -------- |
+| Type  | Value              |
+| ----- | ------------------ |
 | Time  | **O(n log log n)** |
-| Space | **O(n)** |
+| Space | **O(n)**           |
 
 - Approach: Use Sieve of Eratosthenes to find all primes up to n and sum them.
 - Dry run (n=10):
@@ -349,4 +353,4 @@ class Solution:
   - i=10: isPrime[10]=F → skip
   - sum = 2+3+5+7 = 17
 
---- 
+---

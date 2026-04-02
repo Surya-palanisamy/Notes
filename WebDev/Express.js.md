@@ -3,6 +3,7 @@
 ---
 
 ![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772292321/Express_vbewvf.png](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772292321/Express_vbewvf.png)
+
 ## 1. Hello World
 
 Create project, add package.json
@@ -40,6 +41,7 @@ node index.js
 ```
 
 ![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772292380/Web-browser_efex8a.png](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772292380/Web-browser_efex8a.png)
+
 ## 2. Express Generator CLI Help
 
 ```bash
@@ -72,6 +74,7 @@ DEBUG=myapp:* npm start
 > Features
 
 ![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772292321/Express-features_vcrtse.png](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772292321/Express-features_vcrtse.png)
+
 ## 3. express() Core Functions
 
 | Functions            |
@@ -731,7 +734,7 @@ Morgan provides several predefined formats:
 
 #### 22.API Folders structures for vercel
 
-````java
+```java
 Project_Folder/
 │
 ├── api/ # Serverless function endpoints
@@ -780,6 +783,6 @@ Project_Folder/
     }
   ]
 }
-````
+```
 
 ---

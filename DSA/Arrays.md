@@ -1,4 +1,4 @@
-## Equilibrium Point (GeeksforGeeks)
+﻿## Equilibrium Point (GeeksforGeeks)
 
 [Equilibrium Point](https://www.geeksforgeeks.org/equilibrium-index-of-an-array/)
 
@@ -44,18 +44,19 @@ class Main {
     }
 }
 ```
+
 ```python
 class Solution:
     def equilibriumPoint(self, arr):
         total = sum(arr)
         pref_sum = 0
-        
+
         for pivot, num in enumerate(arr):
             suff_sum = total - pref_sum - num
             if pref_sum == suff_sum:
                 return pivot
             pref_sum += num
-            
+
         return -1
 ```
 
@@ -104,6 +105,7 @@ class Solution {
 }
 
 ```
+
 ```python
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
@@ -189,16 +191,17 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def threeSum(self, nums: List[int]) -> List[List[int]]:
         res = []
         nums.sort()
-        
+
         for i, a in enumerate(nums):
             if i > 0 and a == nums[i - 1]:
                 continue
-                
+
             l, r = i + 1, len(nums) - 1
             while l < r:
                 threeSum = a + nums[l] + nums[r]
@@ -276,13 +279,14 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def findPairs(self, arr):
         res = []
         arr.sort()
         left, right = 0, len(arr) - 1
-        
+
         while left < right:
             current_sum = arr[left] + arr[right]
             if current_sum == 0:
@@ -342,6 +346,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def removeDuplicates(self, nums: List[int]) -> int:
@@ -410,15 +415,16 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def containsDuplicate(self, nums: List[int]) -> bool:
         return len(nums) != len(set(nums))
 ```
 
-| Type | Value |
-| --- | --- |
-| Time | **O(n)** |
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
 | Space | **O(n)** |
 
 - Approach: Add all elements to a Set and verify if sizes change.
@@ -459,6 +465,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def searchInsert(self, nums: List[int], target: int) -> int:
@@ -534,6 +541,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def plusOne(self, digits: List[int]) -> List[int]:
@@ -598,6 +606,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:
@@ -660,6 +669,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def moveZeroes(self, nums: List[int]) -> None:
@@ -715,6 +725,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def majorityElement(self, nums: List[int]) -> int:
@@ -774,6 +785,7 @@ public class Main {
     }
 }
 ```
+
 ```python
 class Main:
     def main(self):
@@ -782,7 +794,7 @@ class Main:
         if not input_data: return
         N = int(input_data[0])
         A = [int(x) for x in input_data[1:N+1]]
-        
+
         for i in range(N):
             count = 0
             if A[(i - 1 + N) % N] > A[i]:
@@ -843,6 +855,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def largestPerimeter(self, nums: List[int]) -> int:
@@ -894,6 +907,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def canJump(self, nums: List[int]) -> bool:
@@ -955,6 +969,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def maxSubArray(self, nums: List[int]) -> int:
@@ -1026,6 +1041,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def longestConsecutive(self, nums: List[int]) -> int:
@@ -1085,6 +1101,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def singleNumber(self, nums: List[int]) -> int:
@@ -1150,6 +1167,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def missingNumber(self, nums: List[int]) -> int:
@@ -1205,6 +1223,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def canPlaceFlowers(self, flowerbed: List[int], n: int) -> bool:
@@ -1268,6 +1287,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def productExceptSelf(self, nums: List[int]) -> List[int]:
@@ -1321,6 +1341,7 @@ public class CoinChangeWays {
 }
 
 ```
+
 ```python
 class CoinChangeWays:
     def countWays(self, coins: List[int], amount: int) -> int:
@@ -1372,6 +1393,7 @@ class Solution {
      return sell;
 }}
 ```
+
 ```python
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
@@ -1420,6 +1442,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def distributeCandies(self, candyType: List[int]) -> int:
@@ -1474,6 +1497,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 import heapq
 class Solution:
@@ -1548,6 +1572,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def maxArea(self, height: List[int]) -> int:
@@ -1632,6 +1657,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def search(self, nums: List[int], target: int) -> int:
@@ -1667,6 +1693,7 @@ class Solution:
   - left=4, right=4: mid=4 (val 0). Target 0 == 0. Return 4.
 
 ---
+
 ## Search in Rotated Sorted Array II
 
 [81. Search in Rotated Sorted Array II](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/)
@@ -1674,7 +1701,7 @@ There is an integer array `nums` sorted in non-decreasing order (not necessari
 
 Before being passed to your function, `nums` is **rotated** at an unknown pivot index `k` (`0 <= k < nums.length`) such that the resulting array is `[nums[k], nums[k+1], ..., nums[n-1], nums[0], nums[1], ..., nums[k-1]]` (**0-indexed**). For example, `[0,1,2,4,4,4,5,6,6,7]` might be rotated at pivot index `5` and become `[4,5,6,6,7,0,1,2,4,4]`.
 
-Given the array `nums` **after** the rotation and an integer `target`, return `true` _if_ `target` _is in_ `nums`_, or_ `false` _if it is not in_ `nums`_._
+Given the array `nums` **after** the rotation and an integer `target`, return `true` *if* `target` *is in* `nums`*, or* `false` *if it is not in* `nums`_._
 
 You must decrease the overall operation steps as much as possible.
 
@@ -1687,6 +1714,7 @@ You must decrease the overall operation steps as much as possible.
 
 **Input:** nums = [2,5,6,0,0,1,2], target = 3
 **Output:** false
+
 ```java
 class Solution {
 
@@ -1718,6 +1746,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def search(self, nums: List[int], target: int) -> bool:
@@ -1738,15 +1767,15 @@ class Solution:
         return False
 ```
 
-| Type  | Value |
-| ----- | -------- |
+| Type  | Value                            |
+| ----- | -------------------------------- |
 | Time  | **O(log n)** avg, **O(n)** worst |
-| Space | **O(1)** |
+| Space | **O(1)**                         |
 
 - Approach: Binary Search with a minor tweak to handle duplicates. Skip same elements at edges.
 - Dry run (nums = [2,5,6,0,0,1,2], target = 0):
   - m=3 (val 0), target=0 -> returns true.
-```
+
 ---
 ## Find Minimum in Rotated Sorted Array
 
@@ -1796,6 +1825,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def findMin(self, nums: List[int]) -> int:
@@ -1809,19 +1839,17 @@ class Solution:
         return nums[s]
 ```
 
-| Type  | Value |
-| ----- | -------- |
+| Type  | Value        |
+| ----- | ------------ |
 | Time  | **O(log n)** |
-| Space | **O(1)** |
+| Space | **O(1)**     |
 
 - Approach: Binary search focusing on the strictly increasing portion vs drop.
 - Dry run (nums=[3,4,5,1,2]):
   - m=2 (5) > nums[e] (2) -> s=3
   - m=3 (1) <= nums[e] (2) -> e=3
   - s=e=3 -> returns nums[3] = 1.
-```
 
----
 
 ## N-ary Tree Level Order Traversal (LeetCode 429)
 
@@ -1866,6 +1894,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 from collections import deque
 class Solution:
@@ -1953,6 +1982,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def trap(self, height: List[int]) -> int:
@@ -1960,19 +1990,19 @@ class Solution:
         if n == 0: return 0
         left = [0] * n
         right = [0] * n
-        
+
         max_val = -1
         for i in range(n):
             if height[i] >= max_val:
                 max_val = height[i]
             left[i] = max_val
-            
+
         max_val = -1
         for i in range(n - 1, -1, -1):
             if height[i] >= max_val:
                 max_val = height[i]
             right[i] = max_val
-            
+
         total = 0
         for i in range(n):
             total += min(left[i], right[i]) - height[i]
@@ -2014,6 +2044,7 @@ public class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def replaceWithIndex(self, arr: List[int]) -> List[int]:
@@ -2069,6 +2100,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def frequencyCount(self, arr: List[int]) -> List[List[int]]:
@@ -2076,7 +2108,7 @@ class Solution:
         freq_map = defaultdict(int)
         for num in arr:
             freq_map[num] += 1
-            
+
         res = []
         for key, value in freq_map.items():
             res.append([key, value])
@@ -2130,6 +2162,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def binarysearch(self, arr: List[int], t: int) -> int:
@@ -2159,7 +2192,6 @@ class Solution:
   - l=1, r=1. m=1. arr[1]=2 == 2 -> ans=1, r=0.
   - loops ends. Answer is 1.
 
-````
 
 ---
 
@@ -2211,7 +2243,8 @@ class Solution {
         return arr;
     }
 }
-````
+```
+
 ```python
 class Solution:
     def rearrangeArray(self, nums: List[int]) -> List[int]:
@@ -2242,12 +2275,14 @@ class Solution:
   - n=2 -> arr[4]=2, positiveIdx=6
   - n=-4 -> arr[5]=-4, negativeIdx=7
   - Result: [3,-2,1,-5,2,-4]
+
 ---
+
 [1539. Kth Missing Positive Number](https://leetcode.com/problems/kth-missing-positive-number/)
 
 Given an array `arr` of positive integers sorted in a **strictly increasing order**, and an integer `k`.
 
-Return _the_ `kth` _**positive** integer that is **missing** from this array._
+Return *the* `kth` **\*positive** integer that is **missing** from this array.\*
 
 **Example 1:**
 
@@ -2260,6 +2295,7 @@ Return _the_ `kth` _**positive** integer that is **missing** from this arr
 **Input:** arr = [1,2,3,4], k = 2
 **Output:** 6
 **Explanation:** The missing positive integers are [5,6,7,...]. The 2nd missing positive integer is 6.
+
 ```java
 class Solution {
 
@@ -2296,7 +2332,7 @@ You are given an integer array `prices` where `prices[i]` is the price of a 
 
 On each day, you may decide to buy and/or sell the stock. You can only hold **at most one** share of the stock at any time. However, you can sell and buy the stock multiple times on the **same day**, ensuring you never hold more than one share of the stock.
 
-Find and return _the **maximum** profit you can achieve_.
+Find and return *the **maximum** profit you can achieve*.
 
 **Example 1:**
 
@@ -2318,6 +2354,7 @@ Total profit is 4.
 **Input:** prices = [7,6,4,3,1]
 **Output:** 0
 **Explanation:** There is no way to make a positive profit, so we never buy the stock to achieve the maximum profit of 0.
+
 ```python
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
@@ -2327,6 +2364,7 @@ class Solution:
                 profit += prices[i] - prices[i - 1]
 	     return profit
 ```
+
 ```java
 class Solution {
     public int maxProfit(int[] prices) {
@@ -2341,7 +2379,7 @@ class Solution {
 }
 ```
 
-| Type  | Value |
+| Type  | Value    |
 | ----- | -------- |
 | Time  | **O(n)** |
 | Space | **O(1)** |
@@ -2358,12 +2396,11 @@ class Solution {
 
 [80. Remove Duplicates from Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/)
 
-
 Given an integer array `nums` sorted in **non-decreasing order**, remove some duplicates [**in-place**](https://en.wikipedia.org/wiki/In-place_algorithm) such that each unique element appears **at most twice**. The **relative order** of the elements should be kept the **same**.
 
 Since it is impossible to change the length of the array in some languages, you must instead have the result be placed in the **first part** of the array `nums`. More formally, if there are `k` elements after removing the duplicates, then the first `k` elements of `nums` should hold the final result. It does not matter what you leave beyond the first `k` elements.
 
-Return `k` _after placing the final result in the first_ `k` _slots of_ `nums`.
+Return `k` *after placing the final result in the first* `k` *slots of* `nums`.
 
 Do **not** allocate extra space for another array. You must do this by **modifying the input array [in-place](https://en.wikipedia.org/wiki/In-place_algorithm)** with O(1) extra memory.
 
@@ -2378,7 +2415,7 @@ int k = removeDuplicates(nums); // Calls your implementation
 
 assert k == expectedNums.length;
 for (int i = 0; i < k; i++) {
-    assert nums[i] == expectedNums[i];
+assert nums[i] == expectedNums[i];
 }
 
 If all assertions pass, then your solution will be **accepted**.
@@ -2396,6 +2433,7 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 **Output:** 7, nums = [0,0,1,1,2,3,3,_,_]
 **Explanation:** Your function should return k = 7, with the first seven elements of nums being 0, 0, 1, 1, 2, 3 and 3 respectively.
 It does not matter what you leave beyond the returned k (hence they are underscores).
+
 ```java
 class Solution {
 
@@ -2421,6 +2459,7 @@ class Solution {
 
 }
 ```
+
 ```python
 class Solution:
     def removeDuplicates(self, nums: List[int]) -> int:
@@ -2432,7 +2471,7 @@ class Solution:
         return i
 ```
 
-| Type  | Value |
+| Type  | Value    |
 | ----- | -------- |
 | Time  | **O(n)** |
 | Space | **O(1)** |
@@ -2444,11 +2483,12 @@ class Solution:
   - i=2, num=1 -> 1 == nums[0], skip
   - i=2, num=2 -> nums[2]=2, i=3
   - Returns new length.
+
 ---
+
 ## How Many Numbers Are Smaller Than the Current Number
 
 [1365. How Many Numbers Are Smaller Than the Current Number](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/)
-
 
 Given the array `nums`, for each `nums[i]` find out how many numbers in the array are smaller than it. That is, for each `nums[i]` you have to count the number of valid `j's` such that `j != i` **and** `nums[j] < nums[i]`.
 
@@ -2458,11 +2498,11 @@ Return the answer in an array.
 
 **Input:** nums = [8,1,2,2,3]
 **Output:** [4,0,1,1,3]
-**Explanation:** 
-For nums[0]=8 there exist four smaller numbers than it (1, 2, 2 and 3). 
+**Explanation:**
+For nums[0]=8 there exist four smaller numbers than it (1, 2, 2 and 3).
 For nums[1]=1 does not exist any smaller number than it.
-For nums[2]=2 there exist one smaller number than it (1). 
-For nums[3]=2 there exist one smaller number than it (1). 
+For nums[2]=2 there exist one smaller number than it (1).
+For nums[3]=2 there exist one smaller number than it (1).
 For nums[4]=3 there exist three smaller numbers than it (1, 2 and 2).
 
 **Example 2:**
@@ -2474,47 +2514,30 @@ For nums[4]=3 there exist three smaller numbers than it (1, 2 and 2).
 
 **Input:** nums = [7,7,7,7]
 **Output:** [0,0,0,0]
+
 ```java
 class Solution {
-
-    public int[] smallerNumbersThanCurrent(int[] nums) {
-
-        int[] count = new int[101];
-
-        for (int num : nums) {
-
-            count[num]++;
-
-        }
-
-        for (int i = 1; i < 101; i++) {
-
+    public int[] smallerNumbersThanCurrent(int[] nums) {
+        int[] count = new int[101];
+        for (int num : nums) {
+            count[num]++;
+        }
+        for (int i = 1; i < 101; i++) {
             count[i] += count[i - 1];
-
         }
-
         int[] result = new int[nums.length];
-
         for (int i = 0; i < nums.length; i++) {
-
             if (nums[i] == 0) {
-
                 result[i] = 0;
-
             } else {
-
                 result[i] = count[nums[i] - 1];
-
             }
-
         }
-
         return result;
-
     }
-
 }
 ```
+
 ```python
 class Solution:
     def smallerNumbersThanCurrent(self, nums: List[int]) -> List[int]:
@@ -2524,19 +2547,19 @@ class Solution:
         return [count[num-1] if num > 0 else 0 for num in nums]
 ```
 
-| Type  | Value |
-| ----- | -------- |
-| Time  | **O(n)** |
+| Type  | Value                       |
+| ----- | --------------------------- |
+| Time  | **O(n)**                    |
 | Space | **O(1)** (fixed size array) |
 
 - Approach: Count sort. Maintain frequency of each element and precompute prefix sums.
 - Dry run (nums=[8,1,2,2,3]):
   - freq counts and prefix computed.
   - Return previous prefix sum for each num.
+
 ## Check if Strings Can be Made Equal With Operations II
 
 [2840. Check if Strings Can be Made Equal With Operations II](https://leetcode.com/problems/check-if-strings-can-be-made-equal-with-operations-ii/)
-
 
 You are given two strings `s1` and `s2`, both of length `n`, consisting of **lowercase** English letters.
 
@@ -2544,13 +2567,14 @@ You can apply the following operation on **any** of the two strings **any** 
 
 - Choose any two indices `i` and `j` such that `i < j` and the difference `j - i` is **even**, then **swap** the two characters at those indices in the string.
 
-Return `true` _if you can make the strings_ `s1` _and_ `s2` _equal, and_ `false` _otherwise_.
+Return `true` *if you can make the strings* `s1` *and* `s2` *equal, and* `false` *otherwise*.
 
 **Example 1:**
 
 **Input:** s1 = "abcdba", s2 = "cabdab"
 **Output:** true
 **Explanation:** We can apply the following operations on s1:
+
 - Choose the indices i = 0, j = 2. The resulting string is s1 = "cbadba".
 - Choose the indices i = 2, j = 4. The resulting string is s1 = "cbbdaa".
 - Choose the indices i = 1, j = 5. The resulting string is s1 = "cabdab" = s2.
@@ -2560,31 +2584,22 @@ Return `true` _if you can make the strings_ `s1` _and_ `s2` _equal, and_ 
 **Input:** s1 = "abe", s2 = "bea"
 **Output:** false
 **Explanation:** It is not possible to make the two strings equal.
+
 ```python
 class Solution:
-
     def checkStrings(self, s1: str, s2: str) -> bool:
-
         od = [0] * 26
-
         ed = [0] * 26
-
         for i in range( len(s1)):
-
             if i % 2 == 1:
-
                 od[ord(s1[i]) - ord("a")] +=1
-
                 od[ord(s2[i]) - ord("a")] -= 1
-
             else:
-
                 ed[ord(s1[i]) - ord("a")] += 1
-
                 ed[ord(s2[i]) - ord("a")] -= 1
-
         return od == [0] * 26 and ed == [0] * 26
 ```
+
 ```java
 class Solution {
     public boolean checkStrings(String s1, String s2) {
@@ -2607,7 +2622,7 @@ class Solution {
 }
 ```
 
-| Type  | Value |
+| Type  | Value    |
 | ----- | -------- |
 | Time  | **O(n)** |
 | Space | **O(1)** |
@@ -2615,12 +2630,12 @@ class Solution {
 - Approach: Character counts at even and odd indices must match between both strings.
 - Dry run (s1="abe", s2="bea"):
   - even={a:1,e:1}, {b:1,a:1} -> mismatch -> returns false.
+
 ## Merge Intervals
 
 [56. Merge Intervals](https://leetcode.com/problems/merge-intervals/)
 
-
-Given an array of `intervals` where `intervals[i] = [starti, endi]`, merge all overlapping intervals, and return _an array of the non-overlapping intervals that cover all the intervals in the input_.
+Given an array of `intervals` where `intervals[i] = [starti, endi]`, merge all overlapping intervals, and return *an array of the non-overlapping intervals that cover all the intervals in the input*.
 
 **Example 1:**
 
@@ -2639,28 +2654,22 @@ Given an array of `intervals` where `intervals[i] = [starti, endi]`, merge a
 **Input:** intervals = [[4,7],[1,4]]
 **Output:** [[1,7]]
 **Explanation:** Intervals [1,4] and [4,7] are considered overlapping.
+
 ```python
 class Solution:
 
     def merge(self, intervals: List[List[int]]) -> List[List[int]]:
-
         m=[]
-
         intervals.sort()
-
         for interval in intervals:
-
             if not m or m[-1][1]<interval[0]:
-
                 m.append(interval)
-
             else :
-
                 m[-1][1]=max(interval[1],m[-1][1])
-
         return m
  
 ```
+
 ```java
 import java.util.*;
 
@@ -2680,10 +2689,10 @@ class Solution {
 }
 ```
 
-| Type  | Value |
-| ----- | -------- |
+| Type  | Value          |
+| ----- | -------------- |
 | Time  | **O(n log n)** |
-| Space | **O(n)** |
+| Space | **O(n)**       |
 
 - Approach: Sort intervals by start time. Iteratively merge if end of last overlaps with current start.
 - Dry run (intervals=[[1,3],[2,6]]):
@@ -2693,7 +2702,7 @@ class Solution {
 
 [152. Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/)
 
-Given an integer array `nums`, find a subarray that has the largest product, and return _the product_.
+Given an integer array `nums`, find a subarray that has the largest product, and return *the product*.
 
 The test cases are generated so that the answer will fit in a **32-bit** integer.
 
@@ -2711,35 +2720,6 @@ The test cases are generated so that the answer will fit in a **32-bit** integ
 **Output:** 0
 **Explanation:** The result cannot be 2, because [-2,-1] is not a subarray.
 
-```python
-class Solution:
-
-    def maxProduct(self, nums: List[int]) -> int:
-
-        pl=1
-
-        pr=1
-
-        r=float("-inf")
-
-        for i in range(len(nums)):
-
-            if pl==0 :
-
-                pl=1
-
-            pl*=nums[i]
-
-            if pr==0:
-
-                pr=1
-
-            pr*=nums[len(nums)-i-1]
-
-            r=max(r,pl,pr)
-
-        return r;
-```
 ```java
 class Solution {
     public int maxProduct(int[] nums) {
@@ -2757,7 +2737,24 @@ class Solution {
 }
 ```
 
-| Type  | Value |
+```python
+class Solution:
+    def maxProduct(self, nums: List[int]) -> int:
+        pl=1
+        pr=1
+        r=float("-inf")
+        for i in range(len(nums)):
+            if pl==0 :
+                pl=1
+            pl*=nums[i]
+            if pr==0:
+                pr=1
+            pr*=nums[len(nums)-i-1]
+            r=max(r,pl,pr)
+        return r
+```
+
+| Type  | Value    |
 | ----- | -------- |
 | Time  | **O(n)** |
 | Space | **O(1)** |
@@ -2770,10 +2767,9 @@ class Solution {
 
 [167. Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
 
+Given a **1-indexed** array of integers `numbers` that is already ***sorted in non-decreasing order***, find two numbers such that they add up to a specific `target` number. Let these two numbers be `numbers[index1]` and `numbers[index2]` where `1 <= index1 < index2 <= numbers.length`.
 
-Given a **1-indexed** array of integers `numbers` that is already **_sorted in non-decreasing order_**, find two numbers such that they add up to a specific `target` number. Let these two numbers be `numbers[index1]` and `numbers[index2]` where `1 <= index1 < index2 <= numbers.length`.
-
-Return _the indices of the two numbers_ `index1` _and_ `index2`_, **each incremented by one,** as an integer array_ `[index1, index2]` _of length 2._
+Return *the indices of the two numbers* `index1` *and* `index2`*, **each incremented by one,** as an integer array* `[index1, index2]` *of length 2.*
 
 The tests are generated such that there is **exactly one solution**. You **may not** use the same element twice.
 
@@ -2796,35 +2792,7 @@ Your solution must use only constant extra space.
 **Input:** numbers = [-1,0], target = -1
 **Output:** [1,2]
 **Explanation:** The sum of -1 and 0 is -1. Therefore index1 = 1, index2 = 2. We return [1, 2].
-```python
-class Solution:
 
-    def twoSum(self, numbers: List[int], target: int) -> List[int]:
-
-        left = 0
-
-        right = len(numbers) - 1
-
-  
-
-        while left < right:
-
-            s = numbers[left] + numbers[right]
-
-  
-
-            if s == target:
-
-                return [left + 1, right + 1]  
-
-            elif s < target:
-
-                left += 1
-
-            else:
-
-                right -= 1
-```
 ```java
 class Solution {
     public int[] twoSum(int[] numbers, int target) {
@@ -2840,7 +2808,22 @@ class Solution {
 }
 ```
 
-| Type  | Value |
+```python
+class Solution:
+    def twoSum(self, numbers: List[int], target: int) -> List[int]:
+        left = 0
+        right = len(numbers) - 1
+        while left < right:
+            s = numbers[left] + numbers[right]
+            if s == target:
+                return [left + 1, right + 1]  
+            elif s < target:
+                left += 1
+            else:
+                right -= 1
+```
+
+| Type  | Value    |
 | ----- | -------- |
 | Time  | **O(n)** |
 | Space | **O(1)** |
@@ -2853,28 +2836,75 @@ class Solution {
 
 ---
 
+## Maximum Product Subset of an Array
+
+[Maximum Product Subset of an Array](https://www.geeksforgeeks.org/maximum-product-subset-of-an-array/)
+
+> Given an array `nums` with `N` integers. Find the maximum product possible by multiplying any subset of the array.
+
+**Example 1:**
+
+**Input:** nums = [-1, -1, -2, 4, 3]
+**Output:** 24
+**Explanation:** Maximum product will be ( -1 _ -2 _ 4 \* 3 ) = 24
+
 ```java
-int maxProductSubset(int nums[], int n){
-    int prod = 1;
-    int negCount = 0;
-    int zeroCount = 0;
-    int maxNeg = Integer.MIN_VALUE;
-    for (int num : nums) {
-        if (num == 0) {
-            zeroCount++;
-            continue;
+class Solution {
+    int maxProductSubset(int nums[], int n) {
+        int prod = 1;
+        int negCount = 0;
+        int zeroCount = 0;
+        int maxNeg = Integer.MIN_VALUE;
+        for (int num : nums) {
+            if (num == 0) {
+                zeroCount++;
+                continue;
+            }
+            if (num < 0) {
+                negCount++;
+                maxNeg = Math.max(maxNeg, num);
+            }
+            prod *= num;
         }
-        if (num < 0) {
-            negCount++;
-            maxNeg = Math.max(maxNeg, num);
+        if (zeroCount == nums.length) return 0;
+        if (negCount % 2 != 0) {
+            if (negCount == 1 && zeroCount > 0) return 0;
+            prod /= maxNeg;
         }
-        prod *= num;
+        return prod;
     }
-    if (zeroCount === nums.length) return 0;
-    if (negCount % 2 != 0) {
-        if (negCount == 1 && zeroCount > 0) return 0;
-        prod /= maxNeg;
-    }
-    return prod;
 }
 ```
+
+```python
+class Solution:
+    def maxProductSubset(self, nums: List[int]) -> int:
+        if len(nums) == 1: return nums[0]
+        prod = 1
+        neg_count = 0
+        zero_count = 0
+        max_neg = float('-inf')
+        for num in nums:
+            if num == 0:
+                zero_count += 1
+                continue
+            if num < 0:
+                neg_count += 1
+                max_neg = max(max_neg, num)
+            prod *= num
+        if zero_count == len(nums): return 0
+        if neg_count % 2 != 0:
+            if neg_count == 1 and zero_count > 0:
+                return 0
+            prod //= max_neg
+        return prod
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Loop through to count zeros and negatives and keep tracking the max negative. Multiply all non-zero elements. If odd number of negatives, divide product by max negative.
+- Dry run (nums=[-1, -1, -2, 4, 3]):
+  - Max neg is -1. Product of all non-zeros is -24. Odd negatives (3). Divide by max neg (-1) to get 24.

@@ -3,6 +3,8 @@ import path from "path";
 import { marked } from "marked";
 import type { Renderer } from "marked";
 import hljs from "highlight.js";
+import { cache } from "react";
+
 // Configure marked with highlight.js
 marked.setOptions({
   gfm: true,
@@ -44,7 +46,7 @@ renderer.code = function (code: string, language: string | undefined) {
   return `<pre><code class="hljs language-${lang}">${highlighted}</code></pre>`;
 };
 marked.use({ renderer });
-export async function getMarkdownContent(filePath: string): Promise<{
+export const getMarkdownContent = cache(async function getMarkdownContent(filePath: string): Promise<{
   content: string;
   title: string;
   headings: { id: string; text: string; level: number }[];
@@ -128,8 +130,8 @@ export async function getMarkdownContent(filePath: string): Promise<{
       headings: [],
     };
   }
-}
-export function getAllMarkdownPaths(): string[] {
+});
+export const getAllMarkdownPaths = cache(function getAllMarkdownPaths(): string[] {
   const paths: string[] = [];
   function scanDir(dir: string, basePath = "") {
     const items = fs.readdirSync(dir);
@@ -151,4 +153,4 @@ export function getAllMarkdownPaths(): string[] {
   }
   scanDir(process.cwd());
   return paths;
-}
+});

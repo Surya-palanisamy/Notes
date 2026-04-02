@@ -10,13 +10,7 @@ const COPY_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16
 const CHECK_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
 export function MarkdownContent({ content }: MarkdownContentProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
     const container = containerRef.current;
     if (!container) return;
     const handleClick = (event: MouseEvent) => {
@@ -27,7 +21,9 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
       ) as HTMLButtonElement | null;
       if (!button || !container.contains(button)) return;
       const wrapper = button.closest(".code-block-wrapper");
-      const pre = wrapper ? wrapper.querySelector("pre") : button.closest("pre");
+      const pre = wrapper
+        ? wrapper.querySelector("pre")
+        : button.closest("pre");
       const code = pre?.querySelector("code");
       const text = code?.textContent ?? "";
       navigator.clipboard
@@ -62,7 +58,9 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
     };
 
     const groupCodeBlocks = () => {
-      const wrappers = Array.from(container.querySelectorAll(".code-block-wrapper"));
+      const wrappers = Array.from(
+        container.querySelectorAll(".code-block-wrapper"),
+      );
       if (wrappers.length === 0) return;
 
       let currentGroup: Element[] = [wrappers[0]];
@@ -75,7 +73,10 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
         let node = prev.nextSibling;
         let isAdjacent = true;
         while (node && node !== curr) {
-          if (node.nodeType !== Node.TEXT_NODE || (node.textContent && node.textContent.trim() !== '')) {
+          if (
+            node.nodeType !== Node.TEXT_NODE ||
+            (node.textContent && node.textContent.trim() !== "")
+          ) {
             isAdjacent = false;
             break;
           }
@@ -91,12 +92,12 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
       }
       groups.push(currentGroup);
 
-      groups.forEach(group => {
+      groups.forEach((group) => {
         if (group.length <= 1) return;
 
         const tabsWrapper = document.createElement("div");
-        tabsWrapper.className = "code-tabs-wrapper my-5"; 
-        
+        tabsWrapper.className = "code-tabs-wrapper my-5";
+
         const header = document.createElement("div");
         header.className = "code-tab-header";
         tabsWrapper.appendChild(header);
@@ -109,23 +110,24 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
 
         group.forEach((wrapper, index) => {
           const w = wrapper as HTMLElement;
-          w.classList.remove("my-5"); 
-          w.classList.add("m-0"); 
-          
+          w.classList.remove("my-5");
+          w.classList.add("m-0");
+
           const pre = w.querySelector("pre");
           pre?.classList.add("has-tabs");
-          
+
           let lang = "Code";
           const codeElement = w.querySelector("code");
           if (codeElement && codeElement.className) {
             const match = codeElement.className.match(/language-(\w+)/);
             if (match) {
               lang = match[1];
-              if (lang === 'java') lang = 'Java';
-              else if (lang === 'python') lang = 'Python';
-              else if (lang === 'cpp') lang = 'C++';
-              else if (lang === 'c') lang = 'C';
-              else if (lang === 'js' || lang === 'javascript') lang = 'JavaScript';
+              if (lang === "java") lang = "Java";
+              else if (lang === "python") lang = "Python";
+              else if (lang === "cpp") lang = "C++";
+              else if (lang === "c") lang = "C";
+              else if (lang === "js" || lang === "javascript")
+                lang = "JavaScript";
               else lang = lang.charAt(0).toUpperCase() + lang.slice(1);
             }
           }
@@ -143,9 +145,11 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
           }
 
           btn.addEventListener("click", () => {
-            group.forEach(wr => (wr as HTMLElement).style.display = "none");
-            Array.from(header.children).forEach(b => b.setAttribute("data-active", "false"));
-            
+            group.forEach((wr) => ((wr as HTMLElement).style.display = "none"));
+            Array.from(header.children).forEach((b) =>
+              b.setAttribute("data-active", "false"),
+            );
+
             w.style.display = "block";
             btn.setAttribute("data-active", "true");
           });
@@ -159,11 +163,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
     return () => {
       container.removeEventListener("click", handleClick);
     };
-  }, [content, mounted]);
-
-  if (!mounted) {
-    return <div className="prose prose-sm sm:prose md:prose-base max-w-none" dangerouslySetInnerHTML={{ __html: content }} />;
-  }
+  }, [content]);
 
   return (
     <div

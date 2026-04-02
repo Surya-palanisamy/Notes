@@ -18,6 +18,7 @@ if ((n & 1) == 0) System.out.println("Even");
 else System.out.println("Odd");
 
 ```
+
 ```python
 n = 13
 if (n & 1) == 0:
@@ -54,6 +55,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def addDigits(self, n: int) -> int:
@@ -85,6 +87,7 @@ int n = 7;
 int result = n << 1;
 System.out.println(result);
 ```
+
 ```python
 n = 7
 result = n << 1
@@ -115,6 +118,7 @@ int n = 14;
 int result = n >> 1;
 System.out.println(result);
 ```
+
 ```python
 n = 14
 result = n >> 1
@@ -150,6 +154,7 @@ if (n > 0 && (n & (n - 1)) == 0)
 else
     System.out.println("Not power of 2");
 ```
+
 ```python
 n = 16
 if n > 0 and (n & (n - 1)) == 0:
@@ -186,6 +191,7 @@ while (n != 0) {
 }
 System.out.println(count);
 ```
+
 ```python
 n = 15
 count = 0
@@ -220,6 +226,7 @@ for (int i = 0; i <= n; i++) {
     System.out.println("2^" + i + " = " + (1 << i));
 }
 ```
+
 ```python
 n = 5
 for i in range(n + 1):
@@ -250,6 +257,7 @@ int n = 10, k = 2;
 n = n | (1 << k);
 System.out.println(n);
 ```
+
 ```python
 n = 10
 k = 2
@@ -282,6 +290,7 @@ int n = 14, k = 1;
 n = n & ~(1 << k);
 System.out.println(n);
 ```
+
 ```python
 n = 14
 k = 1
@@ -289,7 +298,7 @@ n = n & ~(1 << k)
 print(n)
 ```
 
-````
+
 | Type  | Value    |
 | ----- | -------- |
 | Time  | **O(1)** |
@@ -315,7 +324,8 @@ int n = 12, k = 2;
 n = n ^ (1 << k);
 System.out.println(n);
 
-````
+```
+
 ```python
 n = 12
 k = 2
@@ -352,6 +362,7 @@ while ((n & 1) == 0 && n != 0) {
 System.out.println(count);
 
 ```
+
 ```python
 n = 40
 count = 0
@@ -395,6 +406,7 @@ public int[] countBits(int n) {
 }
 
 ```
+
 ```python
 class Solution:
     def countBits(self, n: int) -> List[int]:
@@ -464,6 +476,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def minOperations(self, s: str) -> int:
@@ -526,6 +539,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def addBinary(self, a: str, b: str) -> str:
@@ -589,6 +603,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def getSum(self, a: int, b: int) -> int:
@@ -601,9 +616,9 @@ class Solution:
         return a if a <= max_int else ~(a ^ mask)
 ```
 
-| Type | Value |
-| --- | --- |
-| Time | **O(1)** |
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(1)** |
 | Space | **O(1)** |
 
 - Approach: Use XOR to find sum without carry, and AND with left shift to find carry. Repeat until carry is 0.
@@ -660,6 +675,7 @@ public class Solution {
 
 }
 ```
+
 ```python
 class Solution:
     def reverseBits(self, n: int) -> int:
@@ -712,6 +728,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def isPowerOfFour(self, n: int) -> bool:
@@ -774,6 +791,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def bitwiseComplement(self, n: int) -> int:
@@ -799,6 +817,7 @@ class Solution:
   - Returns 2.
 
 ---
+
 ## Binary Number with Alternating Bits
 
 [693. Binary Number with Alternating Bits](https://leetcode.com/problems/binary-number-with-alternating-bits/)
@@ -822,6 +841,7 @@ Given a positive integer, check whether it has alternating bits: namely, if two 
 **Input:** n = 11
 **Output:** false
 **Explanation:** The binary representation of 11 is: 1011
+
 ```java
 class Solution {
     public boolean hasAlternatingBits(int n) {
@@ -830,6 +850,7 @@ class Solution {
     }
 }
 ```
+
 ```python
 class Solution:
     def hasAlternatingBits(self, n: int) -> bool:
@@ -837,9 +858,9 @@ class Solution:
         return (x & (x + 1)) == 0
 ```
 
-| Type | Value |
-| --- | --- |
-| Time | **O(1)** |
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(1)** |
 | Space | **O(1)** |
 
 - Approach: XOR the number with `n >> 1`. If the bits alternate, the result will be all 1s. Then `x & (x + 1)` will be 0.
