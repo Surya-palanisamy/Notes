@@ -1460,3 +1460,218 @@ class Solution:
   - 'b' == 'b' -> i=2, j=3
   - 'c' no -> j=4
   - 'c' == 'c' -> i=3, j=5 -> return true.
+---
+## First Letter to Appear Twice (LeetCode 2351)
+
+[2351. First Letter to Appear Twice](https://leetcode.com/problems/first-letter-to-appear-twice/)
+
+> Given a string `s` consisting of lowercase English letters, return the first letter to appear twice.
+
+**Example 1:**
+**Input:** s = "abccbaacz"
+**Output:** "c"
+
+**Example 2:**
+**Input:** s = "abcdd"
+**Output:** "d"
+
+```java
+import java.util.*;
+class Solution {
+    public char repeatedCharacter(String s) {
+        HashSet<Character> seen = new HashSet<>();
+        for (char c : s.toCharArray()) {
+            if (seen.contains(c)) return c;
+            seen.add(c);
+        }
+        return 'a';
+    }
+}
+```
+
+```python
+class Solution:
+    def repeatedCharacter(self, s: str) -> str:
+        seen = set()
+        for c in s:
+            if c in seen:
+                return c
+            seen.add(c)
+        return 'a'
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Use a HashSet to track seen characters. Return the first one that is already in the set. Space is O(1) as there are at most 26 lowercase English letters.
+- Dry run (s="abccbaacz"):
+  - 'a' -> seen={'a'}
+  - 'b' -> seen={'a','b'}
+  - 'c' -> seen={'a','b','c'}
+  - 'c' -> in seen! Return 'c'
+
+---
+
+## Lexicographically Smallest Palindrome (LeetCode 2697)
+
+[2697. Lexicographically Smallest Palindrome](https://leetcode.com/problems/lexicographically-smallest-palindrome/)
+
+> You are given a string `s` consisting of lowercase English letters. Make `s` a palindrome with the minimum number of operations. If there are multiple palindromes that can be made using the minimum operations, make the lexicographically smallest one. Return the resulting palindrome string.
+
+**Example 1:**
+**Input:** s = "egcfe"
+**Output:** "efcfe"
+
+**Example 2:**
+**Input:** s = "abcd"
+**Output:** "abba"
+
+```java
+class Solution {
+    public String makeSmallestPalindrome(String s) {
+        char[] c = s.toCharArray();
+        int l = 0, r = c.length - 1;
+        while (l < r) {
+            if (c[l] != c[r]) {
+                char minChar = (char) Math.min(c[l], c[r]);
+                c[l] = minChar;
+                c[r] = minChar;
+            }
+            l++;
+            r--;
+        }
+        return new String(c);
+    }
+}
+```
+
+```python
+class Solution:
+    def makeSmallestPalindrome(self, s: str) -> str:
+        chars = list(s)
+        left, right = 0, len(chars) - 1
+        while left < right:
+            if chars[left] != chars[right]:
+                min_char = min(chars[left], chars[right])
+                chars[left] = chars[right] = min_char
+            left += 1
+            right -= 1
+        return "".join(chars)
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(n)** |
+
+- Approach: Two pointers approach. When `s[l] != s[r]`, replace both with the lexicographically smaller character to achieve the minimum number of operations towards the lexicographically smallest palindrome.
+- Dry run (s="egcfe"):
+  - l=0, r=4: 'e' == 'e'
+  - l=1, r=3: 'g' != 'f', replace both with 'f'
+  - Result: "efcfe"
+
+## Excel Sheet Column Title (LeetCode 168)
+
+[168. Excel Sheet Column Title](https://leetcode.com/problems/excel-sheet-column-title/)
+
+> Given an integer `columnNumber`, return its corresponding column title as it appears in an Excel sheet.
+
+**Example 1:**
+**Input:** columnNumber = 1
+**Output:** "A"
+
+**Example 2:**
+**Input:** columnNumber = 28
+**Output:** "AB"
+
+**Example 3:**
+**Input:** columnNumber = 701
+**Output:** "ZY"
+
+```java
+class Solution {
+    public String convertToTitle(int columnNumber) {
+        StringBuilder sb = new StringBuilder();
+        while (columnNumber > 0) {
+            columnNumber--;
+            int rem = columnNumber % 26;
+            char ch = (char) ('A' + rem);
+            sb.append(ch);
+            columnNumber /= 26;
+        }
+        return sb.reverse().toString();
+    }
+}
+```
+
+```python
+class Solution:
+    def convertToTitle(self, columnNumber: int) -> str:
+        res = []
+        while columnNumber > 0:
+            columnNumber -= 1
+            rem = columnNumber % 26
+            res.append(chr(ord('A') + rem))
+            columnNumber //= 26
+        return "".join(res[::-1])
+```
+
+| Type  | Value         |
+| ----- | ------------- |
+| Time  | **O(log n)**  |
+| Space | **O(1)**      |
+
+- Approach: Repeatedly subtract 1 (since Excel columns are 1-indexed, not 0-indexed), then modulo by 26 to find the character from 'A' to 'Z', and integer divide by 26.
+- Dry run (columnNumber = 28):
+  - n=27, rem=1 ('B'), append 'B', n=1
+  - n=0, rem=0 ('A'), append 'A', n=0
+  - Reverse "BA" -> "AB"
+
+## Excel Sheet Column Number (LeetCode 171)
+
+[171. Excel Sheet Column Number](https://leetcode.com/problems/excel-sheet-column-number/)
+
+> Given a string `columnTitle` that represents the column title as appears in an Excel sheet, return its corresponding column number.
+
+**Example 1:**
+**Input:** columnTitle = "AB"
+**Output:** 28
+
+**Example 2:**
+**Input:** columnTitle = "ZY"
+**Output:** 701
+
+```java
+class Solution {
+    public int titleToNumber(String columnTitle) {
+        int result = 0;
+        for (int i = 0; i < columnTitle.length(); i++) {
+            result = result * 26 + (columnTitle.charAt(i) - 'A' + 1);
+        }
+        return result;
+    }
+}
+```
+
+```python
+class Solution:
+    def titleToNumber(self, columnTitle: str) -> int:
+        r = 0
+        for i in columnTitle:
+            r = r * 26 + (ord(i) - ord('A') + 1)
+        return r
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Iterate through the string from left to right. Just like converting from base 10 (or binary base 2) to decimal, here we convert from a base 26 system to decimal. At each character, multiply the current result by 26 and add the current character's integer value (`'A'` -> 1).
+- Dry run (columnTitle="AB"):
+  - char 'A' -> val=1 -> result = 0*26 + 1 = 1
+  - char 'B' -> val=2 -> result = 1*26 + 2 = 28
+  - Result: 28
+

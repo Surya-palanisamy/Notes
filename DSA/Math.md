@@ -354,3 +354,119 @@ class Solution:
   - sum = 2+3+5+7 = 17
 
 ---
+---
+
+## Factorial Trailing Zeroes (LeetCode 172)
+
+[172. Factorial Trailing Zeroes](https://leetcode.com/problems/factorial-trailing-zeroes/)
+
+> Given an integer `n`, return the number of trailing zeroes in `n!`.
+> Note that `n! = n * (n - 1) * (n - 2) * ... * 3 * 2 * 1`.
+
+**Example 1:**
+**Input:** n = 3
+**Output:** 0
+**Explanation:** 3! = 6, no trailing zero.
+
+**Example 2:**
+**Input:** n = 5
+**Output:** 1
+**Explanation:** 5! = 120, one trailing zero.
+
+**Example 3:**
+**Input:** n = 0
+**Output:** 0
+
+```java
+class Solution {
+    public int trailingZeroes(int n) {
+        int count = 0;
+        while (n >= 5) {
+            n /= 5;
+            count += n;
+        }
+        return count;
+    }
+}
+```
+
+```python
+class Solution:
+    def trailingZeroes(self, n: int) -> int:
+        c = 0
+        while n >= 5:
+            n //= 5
+            c += n
+        return c
+```
+
+| Type  | Value         |
+| ----- | ------------- |
+| Time  | **O(log n)**  |
+| Space | **O(1)**      |
+
+- Approach: A trailing zero is created by multiplying 10, which is `2 * 5`. In a factorial, there are always more 2s than 5s, so we just count the number of 5 factors in all numbers from 1 to `n`.
+- Dry run (n=125):
+  - n = 125/5 = 25, count += 25
+  - n = 25/5 = 5, count += 5
+  - n = 5/5 = 1, count += 1
+  - Total count = 31
+
+---
+
+## Pascal's Triangle II (LeetCode 119)
+
+[119. Pascal's Triangle II](https://leetcode.com/problems/pascals-triangle-ii/)
+
+> Given an integer `rowIndex`, return the `rowIndex`th (0-indexed) row of the Pascal's triangle.
+> In Pascal's triangle, each number is the sum of the two numbers directly above it.
+
+**Example 1:**
+**Input:** rowIndex = 3
+**Output:** [1,3,3,1]
+
+**Example 2:**
+**Input:** rowIndex = 0
+**Output:** [1]
+
+**Example 3:**
+**Input:** rowIndex = 1
+**Output:** [1,1]
+
+```java
+import java.util.*;
+class Solution {
+    public List<Integer> getRow(int rowIndex) {
+        List<Integer> row = new ArrayList<>();
+        long val = 1;
+        for (int i = 0; i <= rowIndex; i++) {
+            row.add((int) val);
+            val = val * (rowIndex - i) / (i + 1);
+        }
+        return row;
+    }
+}
+```
+
+```python
+class Solution:
+    def getRow(self, rowIndex: int) -> List[int]:
+        row = [1]
+        for i in range(1, rowIndex + 1):
+            val = row[i - 1] * (rowIndex - i + 1) // i
+            row.append(val)
+        return row
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(n)** |
+
+- Approach: The element at row `n` and column `k` is given by `nCk = n! / (k! * (n-k)!)`. We can iteratively calculate `nC(k)` from `nC(k-1)` by multiplying by `(n - k + 1) / k`.
+- Dry run (rowIndex=3):
+  - i=0: add 1
+  - i=1: 1 * (3-1+1) / 1 = 3, add 3
+  - i=2: 3 * (3-2+1) / 2 = 3, add 3
+  - i=3: 3 * (3-3+1) / 3 = 1, add 1
+  - Result: [1, 3, 3, 1]

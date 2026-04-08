@@ -199,12 +199,12 @@ class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
         ListNode slow = head;
         ListNode fast = head;
-        for (int i = 0; i <= n; i++) {
-            if (fast == null) return head.next;
+        for (int i = 0; i < n; i++) {
+
             fast = fast.next;
         }
         if (fast == null) return head.next;
-        while (fast != null) {
+        while (fast.next != null) {
             slow = slow.next;
             fast = fast.next;
         }
@@ -217,20 +217,21 @@ class Solution {
 ```python
 class Solution:
     def removeNthFromEnd(self, head, n: int):
-        dummy = ListNode(0, head)
-        slow = fast = dummy
-
-        for _ in range(n + 1):
-            if not fast:
-                return dummy.next
+        slow = head
+        fast = head
+        # Move fast n steps ahead
+        for _ in range(n):
             fast = fast.next
-
-        while fast:
+        # Edge case: remove first node
+        if fast is None:
+            return head.next
+        # Move both pointers
+        while fast.next:
             slow = slow.next
             fast = fast.next
-
+        # Delete node
         slow.next = slow.next.next
-        return dummy.next
+        return head
 ```
 
 | Type  | Value    |
@@ -903,3 +904,90 @@ class Solution:
   - pop 2, 5 -> sum=8. head=[8,0,7]
   - pop 7, 0 -> sum=7. head=[7,8,0,7]
   - Result: [7,8,0,7]
+
+---
+
+## Rotate List (LeetCode 61)
+
+[61. Rotate List](https://leetcode.com/problems/rotate-list/)
+
+> Given the `head` of a linked list, rotate the list to the right by `k` places.
+
+**Example 1:**
+
+![](https://assets.leetcode.com/uploads/2020/11/13/rotate1.jpg)
+
+**Input:** head = [1,2,3,4,5], k = 2
+**Output:** [4,5,1,2,3]
+
+**Example 2:**
+
+![](https://assets.leetcode.com/uploads/2020/11/13/roate2.jpg)
+
+**Input:** head = [0,1,2], k = 4
+**Output:** [2,0,1]
+
+```java
+class Solution {
+    public ListNode rotateRight(ListNode head, int k) {
+        if (head == null || head.next == null) return head;
+        int n = 1;
+        ListNode temp = head;
+        while (temp.next != null) {
+            temp = temp.next;
+            n++;
+        }
+        k = k % n;
+        if (k < 1) return head;
+        temp.next = head;
+        int s = n - k;
+        for (int i = 0; i < s; i++) {
+            temp = temp.next;
+        }
+        ListNode newnode = temp.next;
+        temp.next = null;
+        return newnode;
+    }
+}
+```
+
+```python
+class Solution:
+    def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
+        if not head or not head.next:
+            return head
+        
+        n = 1
+        curr = head
+        while curr.next:
+            curr = curr.next
+            n += 1
+            
+        k %= n
+        if k == 0:
+            return head
+            
+        curr.next = head
+        steps_to_new_tail = n - k
+        for _ in range(steps_to_new_tail):
+            curr = curr.next
+            
+        new_head = curr.next
+        curr.next = None
+        return new_head
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: First, find the length `n` of the list and connect the tail to the head to form a cycle. Then, calculate effective rotations `k = k % n`. Finally, move `n - k` steps from the head to find the new tail, break the cycle, and return the new head.
+- Dry run (head=[1,2,3,4,5], k=2):
+  - n=5, link 5 to 1 (5.next = 1)
+  - k = 2 % 5 = 2. Steps to new tail = 5 - 2 = 3.
+  - move curr 3 times: curr=1 -> 2 -> 3 -> 4.
+  - new_head = curr.next = 5.
+  - curr.next = null (4.next = null).
+  - List becomes: 5 -> 1 -> 2 -> 3 -> 4.
+

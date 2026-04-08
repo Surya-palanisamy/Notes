@@ -1,4 +1,4 @@
-﻿## Equilibrium Point (GeeksforGeeks)
+## Equilibrium Point (GeeksforGeeks)
 
 [Equilibrium Point](https://www.geeksforgeeks.org/equilibrium-index-of-an-array/)
 
@@ -2908,3 +2908,434 @@ class Solution:
 - Approach: Loop through to count zeros and negatives and keep tracking the max negative. Multiply all non-zero elements. If odd number of negatives, divide product by max negative.
 - Dry run (nums=[-1, -1, -2, 4, 3]):
   - Max neg is -1. Product of all non-zeros is -24. Odd negatives (3). Divide by max neg (-1) to get 24.
+
+---
+
+## Check if Array Is Sorted and Rotated (LeetCode 1752)
+
+[1752. Check if Array Is Sorted and Rotated](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/)
+
+> Given an array `nums`, return `true` if the array was originally sorted in non-decreasing order, then rotated some number of positions (including zero). Otherwise, return `false`.
+> There may be duplicates in the original array.
+
+**Example 1:**
+**Input:** nums = [3,4,5,1,2]
+**Output:** true
+
+**Example 2:**
+**Input:** nums = [2,1,3,4]
+**Output:** false
+
+**Example 3:**
+**Input:** nums = [1,2,3]
+**Output:** true
+
+```java
+class Solution {
+    public boolean check(int[] nums) {
+        int count = 0;
+        int n = nums.length;
+        for (int i = 0; i < n; i++) {
+            if (nums[i] > nums[(i + 1) % n]) {
+                count++;
+            }
+        }
+        return count <= 1;
+    }
+}
+```
+
+```python
+class Solution:
+    def check(self, nums: List[int]) -> bool:
+        count = 0
+        n = len(nums)
+        for i in range(n):
+            if nums[i] > nums[(i + 1) % n]:
+                count += 1
+        return count <= 1
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: A sorted and rotated array can have at most one "drop" (a point where current element is greater than the next). We count the drops (including from the last element to the first). If we have 0 or 1 drop, it is valid.
+- Dry run (nums=[3,4,5,1,2]):
+  - 3 > 4 false
+  - 4 > 5 false
+  - 5 > 1 true (count=1)
+  - 1 > 2 false
+  - 2 > 3 false (last element compared with first)
+  - count <= 1, returns true.
+
+---
+
+## Find First and Last Position of Element in Sorted Array (LeetCode 34)
+
+[34. Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/)
+
+> Given an array of integers `nums` sorted in non-decreasing order, find the starting and ending position of a given `target` value.
+> If `target` is not found in the array, return `[-1, -1]`.
+> You must write an algorithm with `O(log n)` runtime complexity.
+
+**Example 1:**
+**Input:** nums = [5,7,7,8,8,10], target = 8
+**Output:** [3,4]
+
+**Example 2:**
+**Input:** nums = [5,7,7,8,8,10], target = 6
+**Output:** [-1,-1]
+
+**Example 3:**
+**Input:** nums = [], target = 0
+**Output:** [-1,-1]
+
+```java
+class Solution {
+    public int[] searchRange(int[] nums, int target) {
+        return new int[]{find(nums, target, true), find(nums, target, false)};
+    }
+
+    private int find(int[] nums, int target, boolean isFirst) {
+        int left = 0, right = nums.length - 1;
+        int ans = -1;
+
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            if (nums[mid] == target) {
+                ans = mid;
+                if (isFirst) {
+                    right = mid - 1; 
+                } else {
+                    left = mid + 1;  
+                }
+            } else if (nums[mid] < target) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+
+        return ans;
+    }
+}
+```
+
+```python
+class Solution:
+    def searchRange(self, nums: List[int], target: int) -> List[int]:
+        def find(is_first):
+            left, right = 0, len(nums) - 1
+            ans = -1
+            while left <= right:
+                mid = (left + right) // 2
+                if nums[mid] == target:
+                    ans = mid
+                    if is_first:
+                        right = mid - 1
+                    else:
+                        left = mid + 1
+                elif nums[mid] < target:
+                    left = mid + 1
+                else:
+                    right = mid - 1
+            return ans
+        
+        return [find(True), find(False)]
+```
+
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(log n)** |
+| Space | **O(1)**     |
+
+- Approach: Perform two separate binary searches. One to find the first occurrence (when target is found, update answer and search left) and one to find the last occurrence (when target is found, update answer and search right).
+- Dry run (nums=[5,7,7,8,8,10], target=8):
+  - First target binary search: target 8 found at index 4 -> ans=4, go left. Found at index 3 -> ans=3, go left. Finish at 3.
+  - Second target binary search: target 8 found at index 3 -> ans=3, go right. Found at index 4 -> ans=4, go right. Finish at 4.
+  - Return [3,4].
+
+---
+## House Robber (LeetCode 198)
+
+[198. House Robber](https://leetcode.com/problems/house-robber/)
+
+> You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, the only constraint stopping you from robbing each of them is that adjacent houses have security systems connected and it will automatically contact the police if two adjacent houses were broken into on the same night.
+> Given an integer array `nums` representing the amount of money of each house, return the maximum amount of money you can rob tonight without alerting the police.
+
+**Example 1:**
+**Input:** nums = [1,2,3,1]
+**Output:** 4
+
+**Example 2:**
+**Input:** nums = [2,7,9,3,1]
+**Output:** 12
+
+```java
+class Solution {
+    public int rob(int[] nums) {
+        int prevRob = 0;
+        int maxRob = 0;
+        for (int curVal : nums) {
+            int temp = Math.max(maxRob, prevRob + curVal);
+            prevRob = maxRob;
+            maxRob = temp;
+        }
+        return maxRob;
+    }
+}
+```
+
+```python
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+        prev_rob = max_rob = 0
+        for cur_val in nums:
+            temp = max(max_rob, prev_rob + cur_val)
+            prev_rob = max_rob
+            max_rob = temp
+        return max_rob
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Dynamic Programming. For each house, we decide to either rob it (adding its value to the maximum amount robbed prior to the previous house) or not rob it (keeping the maximum amount robbed up to the previous house).
+- Dry run (nums=[1,2,3,1]):
+  - 1 -> temp=max(0, 0+1)=1, prev=0, max=1
+  - 2 -> temp=max(1, 0+2)=2, prev=1, max=2
+  - 3 -> temp=max(2, 1+3)=4, prev=2, max=4
+  - 1 -> temp=max(4, 2+1)=4, prev=4, max=4
+  - Result: 4
+
+## House Robber II (LeetCode 213)
+
+[213. House Robber II](https://leetcode.com/problems/house-robber-ii/)
+
+> You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed. All houses at this place are arranged in a circle. That means the first house is the neighbor of the last one. Meanwhile, adjacent houses have a security system connected, and it will automatically contact the police if two adjacent houses were broken into on the same night.
+> Given an integer array `nums` representing the amount of money of each house, return the maximum amount of money you can rob tonight without alerting the police.
+
+**Example 1:**
+**Input:** nums = [2,3,2]
+**Output:** 3
+
+**Example 2:**
+**Input:** nums = [1,2,3,1]
+**Output:** 4
+
+**Example 3:**
+**Input:** nums = [1,2,3]
+**Output:** 3
+
+```java
+class Solution {
+    public int rob(int[] nums) {
+        if (nums.length == 1) return nums[0];
+        return Math.max(robber(nums, 0, nums.length - 2), robber(nums, 1, nums.length - 1));
+    }
+    public int robber(int n[], int s, int e) {
+        int prev_rob = 0;
+        int max_rob = 0;
+        int temp = 0;
+        for (int i = s; i <= e; i++){
+            temp = Math.max(max_rob, prev_rob + n[i]);
+            prev_rob = max_rob;
+            max_rob = temp;
+        }
+        return max_rob;
+    }
+}
+```
+
+```python
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+        if len(nums) == 1:
+            return nums[0]
+            
+        def robber(s, e):
+            prev_rob = max_rob = 0
+            for i in range(s, e + 1):
+                temp = max(max_rob, prev_rob + nums[i])
+                prev_rob = max_rob
+                max_rob = temp
+            return max_rob
+            
+        return max(robber(0, len(nums) - 2), robber(1, len(nums) - 1))
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Since the houses are in a circle, we can't rob both the first and the last house. Thus, we solve the basic House Robber problem twice: once from house 0 to n-2, and once from house 1 to n-1. We return the maximum of these two results.
+- Dry run (nums=[2,3,2]):
+  - robber(0, 1) -> input [2,3] -> max=3
+  - robber(1, 2) -> input [3,2] -> max=3
+  - max(3, 3) = 3
+
+---
+## Gas Station (LeetCode 134)
+
+[134. Gas Station](https://leetcode.com/problems/gas-station/)
+
+> There are `n` gas stations along a circular route, where the amount of gas at the `ith` station is `gas[i]`.
+> You have a car with an unlimited gas tank and it costs `cost[i]` of gas to travel from the `ith` station to its next `(i + 1)th` station.
+> Return the starting gas station's index if you can travel around the circuit once in the clockwise direction, otherwise return `-1`.
+
+**Example 1:**
+**Input:** gas = [1,2,3,4,5], cost = [3,4,5,1,2]
+**Output:** 3
+
+**Example 2:**
+**Input:** gas = [2,3,4], cost = [3,4,3]
+**Output:** -1
+
+```java
+class Solution {
+    public int canCompleteCircuit(int[] gas, int[] cost) {
+        int totalGas = 0, totalCost = 0;
+        int n = gas.length;
+        for(int i = 0; i < n; i++){
+            totalGas += gas[i];
+            totalCost += cost[i];
+        }
+        if(totalGas < totalCost) return -1;
+        
+        int currGas = 0, startInd = 0;
+        for(int i = 0; i < n; i++){
+            currGas += gas[i] - cost[i];
+            if(currGas < 0){
+                startInd = i + 1;
+                currGas = 0;
+            }
+        }
+        return startInd;
+    }
+}
+```
+
+```python
+class Solution:
+    def canCompleteCircuit(self, gas: List[int], cost: List[int]) -> int:
+        if sum(gas) < sum(cost):
+            return -1
+            
+        curr_gas = 0
+        start_idx = 0
+        for i in range(len(gas)):
+            curr_gas += gas[i] - cost[i]
+            if curr_gas < 0:
+                start_idx = i + 1
+                curr_gas = 0
+                
+        return start_idx
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: First, check if total gas generated is at least total gas consumed. If not, impossibility is guaranteed. If enough gas exists overall, we can maintain the running tally of gas. Every time the running tally goes below 0, it means we can't start at any station up to this point. So we set the next station as the potential starting index and reset the tally.
+- Dry run (gas=[1,2,3,4,5], cost=[3,4,5,1,2]):
+  - Total Gas 15 >= Total Cost 15 -> valid solution exists.
+  - index 0: 1 - 3 = -2 < 0 -> start=1, curr=0.
+  - index 1: 2 - 4 = -2 < 0 -> start=2, curr=0.
+  - index 2: 3 - 5 = -2 < 0 -> start=3, curr=0.
+  - index 3: 4 - 1 = 3 -> curr=3.
+  - index 4: curr=3 + 5 - 2 = 6 -> curr=6.
+  - Returns start index 3.
+
+---
+
+## Koko Eating Bananas (LeetCode 875)
+
+[875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/)
+
+> Koko loves to eat bananas. There are `n` piles of bananas, the `ith` pile has `piles[i]` bananas. The guards have gone and will come back in `h` hours.
+> Koko can decide her bananas-per-hour eating speed of `k`. Each hour, she chooses some pile of bananas and eats `k` bananas from that pile. If the pile has less than `k` bananas, she eats all of them instead and will not eat any more bananas during this hour.
+> Return the minimum integer `k` such that she can eat all the bananas within `h` hours.
+
+**Example 1:**
+**Input:** piles = [3,6,7,11], h = 8
+**Output:** 4
+
+**Example 2:**
+**Input:** piles = [30,11,23,4,20], h = 5
+**Output:** 30
+
+**Example 3:**
+**Input:** piles = [30,11,23,4,20], h = 6
+**Output:** 23
+
+```java
+class Solution {
+    public boolean canEat(int[] piles, int k, int h) {
+        long hours = 0;
+        for (int pile : piles) {
+            hours += (pile + k - 1) / k;
+        }
+        return hours <= h;
+    }
+
+    public int minEatingSpeed(int[] piles, int h) {
+        int left = 1;
+        int right = 0;
+        for (int pile : piles) {
+            right = Math.max(right, pile);
+        }
+
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+            if (canEat(piles, mid, h)) {
+                right = mid;
+            } else {
+                left = mid + 1;
+            }
+        }
+        return left;
+    }
+}
+```
+
+```python
+import math
+class Solution:
+    def canEat(self, piles: List[int], k: int, h: int) -> bool:
+        hours = 0
+        for pile in piles:
+            hours += math.ceil(pile / k)
+        return hours <= h
+
+    def minEatingSpeed(self, piles: List[int], h: int) -> int:
+        left, right = 1, max(piles)
+        
+        while left < right:
+            mid = (left + right) // 2
+            if self.canEat(piles, mid, h):
+                right = mid
+            else:
+                left = mid + 1
+        return left
+```
+
+| Type  | Value          |
+| ----- | -------------- |
+| Time  | **O(n log m)** |
+| Space | **O(1)**       |
+
+- Approach: Binary search on the answer space. The minimum possible speed is 1, and the maximum is the maximum pile size (since she can only eat one pile per hour max). For each candidate speed `mid`, we calculate if it's possible to eat all piles within `h` hours. If yes, we search left (try slower). If no, we search right (go faster).
+- Dry run (piles=[3,6,7,11], h=8):
+  - l=1, r=11. mid=6. Hours: CEIL(3/6)+CEIL(6/6)+CEIL(7/6)+CEIL(11/6)=1+1+2+2=6 <= 8 -> right=6.
+  - l=1, r=6. mid=3. Hours: CEIL(3/3)+CEIL(6/3)+CEIL(7/3)+CEIL(11/3)=1+2+3+4=10 > 8 -> left=4.
+  - l=4, r=6. mid=5. Hours: CEIL(3/5)+CEIL(6/5)+CEIL(7/5)+CEIL(11/5)=1+2+2+3=8 <= 8 -> right=5.
+  - l=4, r=5. mid=4. Hours: CEIL(3/4)+CEIL(6/4)+CEIL(7/4)+CEIL(11/4)=1+2+2+3=8 <= 8 -> right=4.
+  - loop ends, return 4.
+
+---

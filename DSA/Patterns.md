@@ -20,6 +20,8 @@ class Solution:
             print()
 ```
 
+Output:
+
 ```
 *
 * *
@@ -58,6 +60,8 @@ class Solution:
                 print("* ", end="")
             print()
 ```
+
+Output:
 
 ```
 * * * * *
@@ -101,6 +105,8 @@ class Solution:
             print()
 ```
 
+Output:
+
 ```
         *
       * *
@@ -143,6 +149,8 @@ class Solution:
             print()
 ```
 
+Output:
+
 ```
     *
    ***
@@ -184,6 +192,8 @@ class Solution:
                 print("*", end="")
             print()
 ```
+
+Output:
 
 ```
 *********
@@ -238,6 +248,8 @@ class Solution:
             print()
 ```
 
+Output:
+
 ```
     *
    ***
@@ -285,6 +297,8 @@ class Main:
             print()
 ```
 
+Output:
+
 ```
 0
 1 0
@@ -330,6 +344,8 @@ class Main:
                     print("  ", end="")
             print()
 ```
+
+Output:
 
 ```
 *       *
@@ -378,6 +394,8 @@ class Main:
             print()
 ```
 
+Output:
+
 ```
 1
   2
@@ -423,6 +441,8 @@ class Main:
                     print("  ", end="")
             print()
 ```
+
+Output:
 
 ```
 1       1
@@ -472,6 +492,8 @@ class Solution:
             print()
 ```
 
+Output:
+
 ```
    1
   1 1
@@ -514,6 +536,8 @@ class Solution:
             print()
 ```
 
+Output:
+
 ```
 *
 * *
@@ -530,7 +554,6 @@ class Solution:
 - Dry run (n=3): i=1 → 1 star. i=2 → 2 stars. i=3 → 3 stars. i=4 → 2 stars. i=5 → 1 star.
 
 ---
-
 ## Hollow Square
 
 ```java
@@ -559,6 +582,8 @@ class Solution:
             print()
 ```
 
+Output:
+
 ```
 * * * * *
 *       *
@@ -575,7 +600,6 @@ class Solution:
 - Dry run (n=3): (1,1) (1,2) (1,3) → stars. (2,1) (2,3) → stars. (3,1) (3,2) (3,3) → stars. Rest spaces.
 
 ---
-
 ## Butterfly Pattern
 
 ```java
@@ -641,6 +665,8 @@ class ButterflyPattern:
             print()
 ```
 
+Output:
+
 ```
 *        *
 **      **
@@ -690,6 +716,8 @@ class Solution:
             print()
 ```
 
+Output:
+
 ```
 1
 2 3
@@ -730,6 +758,8 @@ class Solution:
                 print("* ", end="")
             print()
 ```
+
+Output:
 
 ```
     * * * * *

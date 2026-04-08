@@ -30,20 +30,6 @@
               "icon": "lucide-file",
               "title": "Arrays"
             }
-          },
-          {
-            "id": "5a51979d6d0093c8",
-            "type": "leaf",
-            "state": {
-              "type": "webviewer",
-              "state": {
-                "url": "https://www.geeksforgeeks.org/",
-                "title": "GeeksforGeeks | Your All-in-One Learning Portal",
-                "mode": "webview"
-              },
-              "icon": "globe-2",
-              "title": "GeeksforGeeks | Your All-in-One Learning Portal"
-            }
           }
         ]
       }
@@ -217,14 +203,15 @@
   },
   "active": "1005f46b815121ad",
   "lastOpenFiles": [
+    "DSA/Math.md",
     "DSA/Strings.md",
     "DSA/Arrays.md",
     "DSA/LinkedList.md",
+    "DSA/Patterns.md",
     "DSA/BitManipulation.md",
     "DSA/Trees.md",
     "DSA/found_links.txt",
     "DSA/Blind75.md",
-    "DSA/Math.md",
     "DSA/Algorithms.md",
     "DSA/DSA_Questions.md",
     "DSA/Matrix.md",
