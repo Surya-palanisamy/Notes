@@ -28,3 +28,5 @@ bun.lock
 bun.lockb
 bun*
 package-lock.json
+*.py
+.obsidian

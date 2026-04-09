@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "DSA/LinkedList.md",
+                "file": "DSA/DynamicProgramming.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,7 +28,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "LinkedList"
+              "title": "DynamicProgramming"
             }
           }
         ]
@@ -203,10 +203,14 @@
   },
   "active": "1005f46b815121ad",
   "lastOpenFiles": [
+    "DSA/LinkedList.md",
+    "DSA/update_blind75_safe.py",
+    "DSA/check_mapping.py",
+    "DSA/update_blind75.py",
+    "DSA/DynamicProgramming.md",
     "DSA/Arrays.md",
     "DSA/Math.md",
     "DSA/Strings.md",
-    "DSA/LinkedList.md",
     "DSA/Patterns.md",
     "DSA/BitManipulation.md",
     "DSA/Trees.md",
@@ -230,8 +234,6 @@
     "Database/SQL/DBMS.md",
     "Database/NoSQL/MongoDB.md",
     "DevOps/Docker.md",
-    "DevOps/README.md",
-    "DevOps/Terraform-vs-Ansible-vs-Kubernetes.md",
     "images/Pasted image 20260209220007.png",
     "images/Algorithm.png",
     "images/Pasted image 20260126152149.png",
@@ -246,9 +248,6 @@
     "astro/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-window.js",
     "astro/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-window.d.ts",
     "astro/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-item.js",
-    "astro/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-item.d.ts",
-    "astro/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/perf.js",
-    "astro/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/perf.d.ts",
     "Untitled.canvas",
     "Untitled 1.canvas"
   ]
