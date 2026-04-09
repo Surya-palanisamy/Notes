@@ -17,12 +17,19 @@ A comprehensive guide to DSA concepts for coding interviews and competitive prog
 
 ## Algorithms and Techniques
 
-| File             | Description                             |
-| :--------------- | :-------------------------------------- |
-| Algorithms       | Sorting, searching, and core algorithms |
-| Bit Manipulation | Bitwise operations and tricks           |
-| Math             | Mathematical concepts and number theory |
-| Patterns         | Star patterns and printing problems     |
+| File                | Description                             |
+| :------------------ | :-------------------------------------- |
+| Algorithms          | Sorting, searching, and core algorithms |
+| Bit Manipulation    | Bitwise operations and tricks           |
+| Dynamic Programming | DP problems and techniques              |
+| Math                | Mathematical concepts and number theory |
+| Patterns            | Star patterns and printing problems     |
+
+### 🏆 Interview Prep
+
+| File    | Description                                   |
+| :------ | :-------------------------------------------- |
+| Blind75 | Top 75 LeetCode problems for coding interviews |
 
 ### 🎯 Key Concepts
 
