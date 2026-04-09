@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "DSA/Arrays.md",
+                "file": "DSA/LinkedList.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,7 +28,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Arrays"
+              "title": "LinkedList"
             }
           }
         ]
@@ -203,9 +203,9 @@
   },
   "active": "1005f46b815121ad",
   "lastOpenFiles": [
+    "DSA/Arrays.md",
     "DSA/Math.md",
     "DSA/Strings.md",
-    "DSA/Arrays.md",
     "DSA/LinkedList.md",
     "DSA/Patterns.md",
     "DSA/BitManipulation.md",

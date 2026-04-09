@@ -508,19 +508,22 @@ class Solution:
 
 ```java
 class Solution {
-
     public ListNode removeElements(ListNode head, int val) {
-        ListNode dummy = new ListNode(-1);
-        dummy.next = head;
-        ListNode curr = dummy;
-        while (curr.next != null) {
+
+        while (head != null && head.val == val) {
+            head = head.next;
+        }
+        ListNode curr = head;
+
+        while (curr != null && curr.next != null) {
             if (curr.next.val == val) {
                 curr.next = curr.next.next;
             } else {
                 curr = curr.next;
             }
         }
-        return dummy.next;
+
+        return head;
     }
 }
 ```
@@ -528,17 +531,17 @@ class Solution {
 ```python
 class Solution:
     def removeElements(self, head, val: int):
-        dummy = ListNode(-1)
-        dummy.next = head
-        curr = dummy
+        if head and head.val==val:
+	        head=hea.next
+        curr = head
 
-        while curr.next:
+        while curr and curr.next:
             if curr.next.val == val:
                 curr.next = curr.next.next
             else:
                 curr = curr.next
 
-        return dummy.next
+        return head
 ```
 
 | Type  | Value    |
