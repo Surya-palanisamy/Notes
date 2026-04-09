@@ -509,12 +509,10 @@ class Solution:
 ```java
 class Solution {
     public ListNode removeElements(ListNode head, int val) {
-
         while (head != null && head.val == val) {
             head = head.next;
         }
         ListNode curr = head;
-
         while (curr != null && curr.next != null) {
             if (curr.next.val == val) {
                 curr.next = curr.next.next;
@@ -522,7 +520,6 @@ class Solution {
                 curr = curr.next;
             }
         }
-
         return head;
     }
 }
@@ -534,13 +531,11 @@ class Solution:
         if head and head.val==val:
 	        head=hea.next
         curr = head
-
         while curr and curr.next:
             if curr.next.val == val:
                 curr.next = curr.next.next
             else:
                 curr = curr.next
-
         return head
 ```
 
@@ -582,7 +577,6 @@ class Solution:
 
 ```java
 class Solution {
-
     public ListNode deleteDuplicates(ListNode head) {
         ListNode curr = head;
         while (curr != null && curr.next != null) {
@@ -658,17 +652,14 @@ class Solution {
     public void reorderList(ListNode head) {
         if (head == null || head.next == null)
             return;
-
         ListNode slow = head, fast = head;
         while (fast.next != null && fast.next.next != null) {
             slow = slow.next;
             fast = fast.next.next;
         }
-
         ListNode second = slow.next;
         slow.next = null;
         ListNode prev = null;
-
         while (second != null) {
             ListNode next = second.next;
             second.next = prev;
@@ -680,10 +671,8 @@ class Solution {
         while (second != null) {
             ListNode fNext = first.next;
             ListNode sNext = second.next;
-
             first.next = second;
             second.next = fNext;
-
             first = fNext;
             second = sNext;
         }
@@ -993,4 +982,47 @@ class Solution:
   - new_head = curr.next = 5.
   - curr.next = null (4.next = null).
   - List becomes: 5 -> 1 -> 2 -> 3 -> 4.
+---
+## Palindrome Linked List (LeetCode 234)
+[234. Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/)
+
+> Given the `head` of a singly linked list, return `true` _if it is a_ _palindrome_ _or_ `false` _otherwise_.
+**Example 1:**
+![](https://assets.leetcode.com/uploads/2021/03/03/pal1linked-list.jpg)
+
+**Input:** head = [1,2,2,1]
+**Output:** true
+
+**Example 2:**
+
+![](https://assets.leetcode.com/uploads/2021/03/03/pal2linked-list.jpg)
+**Input:** head = [1,2]
+**Output:** false
+
+```java
+class Solution {
+    public boolean isPalindrome(ListNode head) {
+        if (head == null || head.next == null) return true;
+        ListNode slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        ListNode prev = null;
+        while (slow != null) {
+            ListNode next = slow.next;
+            slow.next = prev;
+            prev = slow;
+            slow = next;
+        }
+        ListNode left = head, right = prev;
+        while (right != null) {
+            if (left.val != right.val) return false;
+            left = left.next;
+            right = right.next;
+        }
+        return true;
+    }
+}
+```
 

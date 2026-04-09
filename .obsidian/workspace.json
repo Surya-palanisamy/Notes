@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "DSA/LinkedList.md",
+                "file": "DSA/DynamicProgramming.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,7 +28,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "LinkedList"
+              "title": "DynamicProgramming"
             }
           }
         ]
@@ -203,10 +203,11 @@
   },
   "active": "1005f46b815121ad",
   "lastOpenFiles": [
+    "DSA/update_blind75.py",
+    "DSA/LinkedList.md",
     "DSA/Arrays.md",
     "DSA/Math.md",
     "DSA/Strings.md",
-    "DSA/LinkedList.md",
     "DSA/Patterns.md",
     "DSA/BitManipulation.md",
     "DSA/Trees.md",
@@ -231,7 +232,6 @@
     "Database/NoSQL/MongoDB.md",
     "DevOps/Docker.md",
     "DevOps/README.md",
-    "DevOps/Terraform-vs-Ansible-vs-Kubernetes.md",
     "images/Pasted image 20260209220007.png",
     "images/Algorithm.png",
     "images/Pasted image 20260126152149.png",
