@@ -7,6 +7,10 @@
 - Creates an encrypted tunnel between client and server
 - **Handshake**: Before sending data, client and server agree on a secret code (keys) so that even if someone intercepts the data, it looks like gibberish
 
+1. Confidentiality (encryption)  
+2. Integrity (no tampering)  
+3. Authentication (server identity)
+
 ---
 
 ## 2. Public Key vs Private Key
@@ -22,7 +26,21 @@
 | If Leaked?     | Usually okay                           | Severe security risk                 |
 
 ---
+## TLS verions
 
+| Feature      | TLS 1.2 | TLS 1.3             |
+| ------------ | ------- | ------------------- |
+| Handshake    | Slow    | Faster              |
+| Key exchange | RSA/DH  | Only secure (ECDHE) |
+| Round trips  | 2 RTT   | 1 RTT               |
+| Security     | Good    | Strong              |
+
+| Feature         | RSA        | ECDHE         |
+| --------------- | ---------- | ------------- |
+| Key exchange    | Direct     | Shared secret |
+| Forward secrecy | ❌ No       | ✔️ Yes        |
+| Speed           | Slower     | Faster        |
+| Modern usage    | Deprecated | Preferred     |
 ### Simple Understanding
 
 - **Public Key = Lock**  
@@ -30,13 +48,28 @@
 - **Private Key = Key**  
   Only you can unlock (decrypt) and access it.
 
+![hi](https://images.openai.com/static-rsc-4/TuNZOjBr7I5RBYMl9yuD9DQJJFbPhRmng20uM_j1Zd5Sekg95PtArnxjDNPwhrBOCHvf6VehbQcESikUFQkSFusuExhjnABdL3vuATycGfnFjF00DvWD13_Sb00mLd8BP4vaV37lVpvvfhaPkypZEQauZf3t3JSYAFkqvN9jFqU?purpose=inline)
 ---
 
 ### Encryption Flow
 
 **Sender:** Encrypts with **Public Key**  
 **Receiver:** Decrypts with **Private Key**
+### TCP 3-Way Handshake
 
+1. **SYN** → Client → Server
+2. **SYN-ACK** → Server → Client
+3. **ACK** → Client → Server
+
+✔️ Connection established
+### TLS Handshake Flow
+
+1. Client Hello
+2. Server Hello
+3. Certificate
+4. Key Exchange (ECDHE )
+5. Session key created
+6. Secure channel starts
 ---
 
 ### Digital Signature Flow

@@ -132,8 +132,29 @@ Examples:
 | Works Offline?                | Yes                                | No                            | Yes                                |
 
 ---
+## 8. HTTP versions
+| HTTP     | Transport  |
+| -------- | ---------- |
+| HTTP/1.1 | TCP        |
+| HTTP/2   | TCP        |
+| HTTP/3   | UDP (QUIC) |
+ TLS Support:
+ 
+ |HTTP Version|TLS|
+|-------|-------------|
+|HTTP/1.1|TLS 1.2 / 1.3|
+|HTTP/2|Mostly TLS 1.2+|
+|HTTP/3|TLS 1.3 ONLY|
 
-## 8. What Happens When You Type google.com in Browser?
+
+| Feature      | TCP       | QUIC     |
+| ------------ | --------- | -------- |
+| Transport    | TCP       | UDP      |
+| Handshake    | TCP + TLS | Combined |
+| Speed        | Slower    | Faster ⚡ |
+| Multiplexing | Limited   | Advanced |
+| HOL Blocking | Yes       | No       |
+## 9. What Happens When You Type google.com in Browser?
 
 1. **DNS Resolution** — Domain resolves to IP
 2. **TCP Connection** — Browser connects to server
@@ -144,7 +165,7 @@ Examples:
 
 ---
 
-## 9. WebSocket
+## 10. WebSocket
 
 Allows **real-time two-way communication**.
 Unlike HTTP which is request-response only, WebSocket keeps a persistent connection.
