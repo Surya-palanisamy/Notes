@@ -1,7 +1,4 @@
-
-### Core Concepts:
-
-- What is a network? (Devices + communication)
+ # What is a network? (Devices + communication)
 - Types:
   - LAN, WAN, MAN
 - Topologies:

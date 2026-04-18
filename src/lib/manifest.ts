@@ -74,7 +74,7 @@ export function getManifest(): ManifestRoot {
           },
           {
             name: "Wifi Vs Bluetooth",
-            path: "ComputerNetworks/WIFI VS Bluetooth.md",
+            path: "ComputerNetworks/WifiVsBluetooth.md",
           },
         ],
       },
