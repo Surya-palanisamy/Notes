@@ -15,8 +15,18 @@ export function getManifest(): ManifestRoot {
       {
         name: "ComputerNetworks",
         children: [
-          { name: "README", path: "ComputerNetworks/README.md" },
-          { name: "DNS", path: "ComputerNetworks/DNS.md" },
+          {
+            name: "README",
+            path: "ComputerNetworks/README.md" 
+          },
+          { 
+            name: "All",
+            path: "ComputerNetworks/All.md" 
+          },
+          { 
+            name: "DNS",
+            path: "ComputerNetworks/DNS.md" 
+          },
           {
             name: "Email-Protocols",
             path: "ComputerNetworks/Email-Protocols.md",
@@ -25,9 +35,17 @@ export function getManifest(): ManifestRoot {
             name: "Encryption-SSL-TLS",
             path: "ComputerNetworks/Encryption-SSL-TLS.md",
           },
-          { name: "FTP", path: "ComputerNetworks/FTP.md" },
-          { name: "HTTP-and-Web", path: "ComputerNetworks/HTTP-and-Web.md" },
-          { name: "IP-Addressing", path: "ComputerNetworks/IP-Addressing.md" },
+          { name: "FTP",
+            path: "ComputerNetworks/FTP.md"
+          },
+          {
+            name: "HTTP-and-Web", 
+            path: "ComputerNetworks/HTTP-and-Web.md"
+          },
+          { 
+            name: "IP-Addressing", 
+            path: "ComputerNetworks/IP-Addressing.md" 
+          },
           {
             name: "Network-Security",
             path: "ComputerNetworks/Network-Security.md",
@@ -36,12 +54,27 @@ export function getManifest(): ManifestRoot {
             name: "Network-Services",
             path: "ComputerNetworks/Network-Services.md",
           },
-          { name: "OSI-TCP-Model", path: "ComputerNetworks/OSI-TCP-Model.md" },
-          { name: "Quick-QA", path: "ComputerNetworks/Quick-QA.md" },
-          { name: "Routing", path: "ComputerNetworks/Routing.md" },
+          { 
+            name: "OSI-TCP-Model", 
+            path: "ComputerNetworks/OSI-TCP-Model.md"
+
+           },
+          { 
+            name: "Quick-QA", 
+            path: "ComputerNetworks/Quick-QA.md" 
+          },
+          { 
+            name: "Routing", 
+            path: "ComputerNetworks/Routing.md" 
+
+          },
           {
             name: "Transport-Protocols",
             path: "ComputerNetworks/Transport-Protocols.md",
+          },
+          {
+            name: "Wifi Vs Bluetooth",
+            path: "ComputerNetworks/WIFI VS Bluetooth.md",
           },
         ],
       },
