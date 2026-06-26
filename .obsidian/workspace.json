@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "7e2d1b5ce583a591",
+        "id": "469425129c364fc3",
         "type": "tabs",
         "children": [
           {
-            "id": "4f55ce9838274c69",
+            "id": "5d57e1a5f2835912",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "ComputerNetworks/All.md",
+                "file": "DSA/DynamicProgramming.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,7 +28,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "All"
+              "title": "DynamicProgramming"
             }
           }
         ]
@@ -181,8 +181,8 @@
             "state": {
               "type": "calendar",
               "state": {},
-              "icon": "calendar-with-checkmark",
-              "title": "Calendar"
+              "icon": "lucide-ghost",
+              "title": "calendar"
             }
           }
         ]
@@ -203,6 +203,10 @@
       "bases:Create new base": false
     }
   },
-  "active": "4f55ce9838274c69",
-  "lastOpenFiles": []
+  "active": "5d57e1a5f2835912",
+  "lastOpenFiles": [
+    "DSA/BitManipulation.md",
+    "DSA/Arrays.md",
+    "ComputerNetworks/All.md"
+  ]
 }

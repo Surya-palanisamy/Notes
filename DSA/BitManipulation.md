@@ -867,3 +867,33 @@ class Solution:
 - Dry run (n = 5):
   - 5 (101) ^ 2 (010) = 7 (111)
   - 7 & 8 = 0 -> returns true.
+---
+To convert **binary to integer** in Java.
+```java
+public class Main {
+    public static void main(String[] args) {
+        String binary = "11100";
+        int num = 0;
+        for (int i = 0; i < binary.length(); i++) {
+            num = num * 2 + (binary.charAt(i) - '0');
+        }
+        System.out.println(num);
+    }
+}
+```
+---
+to convert integer to Binary in Java.
+```java
+public class Main {
+    public static void main(String[] args) {
+        int n = 28;
+        String binary = "";
+        while (n > 0) {
+            binary = (n % 2) + binary;
+            n = n / 2;
+        }
+        System.out.println(binary);
+    }
+}
+```
+

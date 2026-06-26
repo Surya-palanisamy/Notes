@@ -3387,3 +3387,103 @@ class Solution:
     }
 }
 ```
+Problem Statement
+
+A city has **N houses** located at different positions on a straight line.
+
+You need to install **radio transmitters** so that every house is covered.
+
+- A transmitter can be installed **only at the location of a house**.
+- A transmitter covers all houses within **R units** to its left and right.
+- Find the **minimum number of transmitters** required to cover all houses.
+
+### Input Format
+
+```
+Nx1 x2 x3 ... xNR
+```
+
+- `N` → Number of houses
+- `x1, x2, ... xN` → Positions of the houses
+- `R` → Coverage range of each transmitter
+
+### Output Format
+
+Print a single integer representing the **minimum number of transmitters** needed.
+
+### Example
+
+**Input**
+
+```
+51 2 3 5 91
+```
+
+**Output**
+
+```
+3
+```
+
+### Explanation
+
+- Place the first transmitter at house `2` → covers `1, 2, 3`
+- Place the second transmitter at house `5` → covers `4, 5, 6`
+- Place the third transmitter at house `9` → covers `8, 9, 10`
+
+Minimum transmitters = **3**.
+
+---
+
+### What your code does
+
+1. Sorts the house positions.
+2. Starts from the leftmost uncovered house.
+3. Moves to the farthest house within range `R`.
+4. Places a transmitter there.
+5. Skips all houses covered by that transmitter.
+6. Repeats until all houses are covered.
+
+**Time Complexity:** `O(N log N)` (because of sorting)  
+**Space Complexity:** `O(1)` (excluding the input array).
+
+Give code
+
+Here's the Python code for the **Hackerland Radio Transmitters** problem:
+
+```python
+n = int(input())
+a = list(map(int, input().split()))
+r = int(input())
+
+a.sort()
+
+i = 0
+count = 0
+
+while i < n:
+    # Leftmost uncovered house
+    start = a[i]
+    # Move to the farthest house within range r
+    while i < n and a[i] <= start + r:
+        i += 1
+    # Place transmitter at the previous house
+    transmitter = a[i - 1]
+    # Skip all houses covered by this transmitter
+    while i < n and a[i] <= transmitter + r:
+        i += 1
+    count += 1
+print(count)
+```
+```
+51 2 3 5 91
+```
+
+### Sample Output
+
+```
+3
+```
+
+This greedy solution is optimal and runs in **O(N log N)** time due to sorting.
+
