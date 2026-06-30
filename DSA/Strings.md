@@ -1675,3 +1675,108 @@ class Solution:
   - char 'B' -> val=2 -> result = 1*26 + 2 = 28
   - Result: 28
 
+---
+## .Find Words That Can Be Formed by Characters
+
+[1160. Find Words That Can Be Formed by Characters](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/)
+
+You are given an array of strings `words` and a string `chars`.
+
+A string is **good** if it can be formed by characters from `chars` (each character can only be used once for **each** word in `words`).
+
+Return _the sum of lengths of all good strings in words_.
+
+**Example 1:**
+
+**Input:** words = ["cat","bt","hat","tree"], chars = "atach"
+**Output:** 6
+**Explanation:** The strings that can be formed are "cat" and "hat" so the answer is 3 + 3 = 6.
+
+**Example 2:**
+
+**Input:** words = ["hello","world","leetcode"], chars = "welldonehoneyr"
+**Output:** 10
+**Explanation:** The strings that can be formed are "hello" and "world" so the answer is 5 + 5 = 10.
+
+```java
+class Solution {
+        int f[] = new int[26];
+    public int countCharacters(String[] words, String chars) {
+        for (char c : chars.toCharArray()) {
+            f[c - 'a']++;
+        }
+        int r=0;
+        for(String w:words){
+            if(poss(w)) r+=w.length();
+        }
+        return r;
+
+    }
+    public boolean poss(String r) {
+        int temp[] = f.clone();
+        for (char c : r.toCharArray()) {
+            if (temp[c - 'a'] == 0)
+               return false;
+            temp[c - 'a']--;
+        }
+        return true;
+    }
+}
+```
+---
+
+## Rearrange Characters to Make Target String
+
+[2287. Rearrange Characters to Make Target String](https://leetcode.com/problems/rearrange-characters-to-make-target-string/)
+
+You are given two **0-indexed** strings `s` and `target`. You can take some letters from `s` and rearrange them to form new strings.
+
+Return _the **maximum** number of copies of_ `target` _that can be formed by taking letters from_ `s` _and rearranging them._
+
+**Example 1:**
+
+**Input:** s = "ilovecodingonleetcode", target = "code"
+**Output:** 2
+**Explanation:**
+For the first copy of "code", take the letters at indices 4, 5, 6, and 7.
+For the second copy of "code", take the letters at indices 17, 18, 19, and 20.
+The strings that are formed are "ecod" and "code" which can both be rearranged into "code".
+We can make at most two copies of "code", so we return 2.
+
+**Example 2:**
+
+**Input:** s = "abcba", target = "abc"
+**Output:** 1
+**Explanation:**
+We can make one copy of "abc" by taking the letters at indices 0, 1, and 2.
+We can make at most one copy of "abc", so we return 1.
+Note that while there is an extra 'a' and 'b' at indices 3 and 4, we cannot reuse the letter 'c' at index 2, so we cannot make a second copy of "abc".
+
+**Example 3:**
+
+**Input:** s = "abbaccaddaeea", target = "aaaaa"
+**Output:** 1
+**Explanation:**
+We can make one copy of "aaaaa" by taking the letters at indices 0, 3, 6, 9, and 12.
+We can make at most one copy of "aaaaa", so we return 1.
+
+```java
+class Solution {
+    public int rearrangeCharacters(String s, String target) {
+        int[] sf=new int[26];
+        int[] tf=new int[26];
+        int count=Integer.MAX_VALUE;
+        for(char c:s.toCharArray()){
+            sf[c-'a']++;
+        }
+        for(char c:target.toCharArray()){
+            tf[c-'a']++;
+        }
+        for(char c:target.toCharArray()){
+            count=Math.min(count,(sf[c-'a']/tf[c-'a']));
+        }
+        return count;
+    }
+}
+```
+---

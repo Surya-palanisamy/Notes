@@ -1,19 +1,19 @@
 {
   "main": {
-    "id": "cac5035a9708d524",
+    "id": "1c2e8ea88215b5e5",
     "type": "split",
     "children": [
       {
-        "id": "469425129c364fc3",
+        "id": "69111dfab1f12ad7",
         "type": "tabs",
         "children": [
           {
-            "id": "5d57e1a5f2835912",
+            "id": "33267366f8e93ea6",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "DSA/DynamicProgramming.md",
+                "file": "DSA/Arrays.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,7 +28,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "DynamicProgramming"
+              "title": "Arrays"
             }
           }
         ]
@@ -37,15 +37,15 @@
     "direction": "vertical"
   },
   "left": {
-    "id": "85247409af556ca6",
+    "id": "bf46526e4806e670",
     "type": "split",
     "children": [
       {
-        "id": "3e9e7bcc7a572380",
+        "id": "2bed4be55ef5413e",
         "type": "tabs",
         "children": [
           {
-            "id": "7408d86c8918be38",
+            "id": "684e36bdc9a3a438",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
@@ -58,7 +58,7 @@
             }
           },
           {
-            "id": "f1e69e40ad56a095",
+            "id": "0f9833c37dd3a5af",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -75,7 +75,7 @@
             }
           },
           {
-            "id": "3cafbe2c6fcd67e3",
+            "id": "c771379f7501f1ce",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
@@ -91,20 +91,20 @@
     "width": 300
   },
   "right": {
-    "id": "12bd3e833310b2ee",
+    "id": "b7e87c01515dc9e8",
     "type": "split",
     "children": [
       {
-        "id": "05099ca6176c00d4",
+        "id": "86890c69596d74c3",
         "type": "tabs",
         "children": [
           {
-            "id": "7998609b4f04a4b1",
+            "id": "5a98b08816eadcf2",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
-                "file": "ComputerNetworks/All.md",
+                "file": "DSA/Arrays.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -114,25 +114,25 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for All"
+              "title": "Backlinks for Arrays"
             }
           },
           {
-            "id": "eb4b4a0b9af8d523",
+            "id": "265d67f25dd6297a",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "ComputerNetworks/All.md",
+                "file": "DSA/Arrays.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from All"
+              "title": "Outgoing links from Arrays"
             }
           },
           {
-            "id": "19ae25c3ca31993c",
+            "id": "4c163e9013ebb82e",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -147,7 +147,7 @@
             }
           },
           {
-            "id": "9334e865c57ed428",
+            "id": "19e028190ec59789",
             "type": "leaf",
             "state": {
               "type": "all-properties",
@@ -161,28 +161,18 @@
             }
           },
           {
-            "id": "0698755ab98ef69a",
+            "id": "8108c9c0ffad327f",
             "type": "leaf",
             "state": {
               "type": "outline",
               "state": {
-                "file": "ComputerNetworks/All.md",
+                "file": "DSA/Arrays.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of All"
-            }
-          },
-          {
-            "id": "b3f3b467ea48d8a9",
-            "type": "leaf",
-            "state": {
-              "type": "calendar",
-              "state": {},
-              "icon": "lucide-ghost",
-              "title": "calendar"
+              "title": "Outline of Arrays"
             }
           }
         ]
@@ -203,10 +193,6 @@
       "bases:Create new base": false
     }
   },
-  "active": "5d57e1a5f2835912",
-  "lastOpenFiles": [
-    "DSA/BitManipulation.md",
-    "DSA/Arrays.md",
-    "ComputerNetworks/All.md"
-  ]
+  "active": "33267366f8e93ea6",
+  "lastOpenFiles": []
 }
