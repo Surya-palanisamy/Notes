@@ -203,34 +203,34 @@ class Solution:
 
 ```java
 class Solution {
-    public int numSpecial(int[][] mat) {
-        int m = mat.length;
-        int n = mat[0].length;
-       
-        int[] r = new int[m];
-        int[] c = new int[n];
-       
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (mat[i][j] == 1) {
-                    r[i]++;
-                    c[j]++;
-                }
-            }
-        }
-       
-        int cp = 0;
-       
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (mat[i][j] == 1 && r[i] == 1 && c[j] == 1) {
-                    cp++;
-                }
-            }
-        }
-       
-        return cp;
-    }
+    public int numSpecial(int[][] mat) {
+        int m = mat.length;
+        int n = mat[0].length;
+       
+        int[] r = new int[m];
+        int[] c = new int[n];
+       
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (mat[i][j] == 1) {
+                    r[i]++;
+                    c[j]++;
+                }
+            }
+        }
+       
+        int cp = 0;
+       
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (mat[i][j] == 1 && r[i] == 1 && c[j] == 1) {
+                    cp++;
+                }
+            }
+        }
+       
+        return cp;
+    }
 }
 ```
 
@@ -276,9 +276,9 @@ class Solution:
 
 [73. Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/)
 
-Given an `m x n` integer matrix `matrix`, if an element is `0`, set its entire row and column to `0`'s.
+Given an `m x n` integer matrix `matrix`, if an element is `0`, set its entire row and column to `0`'s.
 
-You must do it [in place](https://en.wikipedia.org/wiki/In-place_algorithm).
+You must do it [in place](https://en.wikipedia.org/wiki/In-place_algorithm).
 
 **Example 1:**
 
@@ -389,15 +389,15 @@ class Solution:
 
 [832. Flipping an Image](https://leetcode.com/problems/flipping-an-image/)
 
-> Given an `n x n` binary matrix `image`, flip the image **horizontally**, then invert it, and return *the resulting image*.
+> Given an `n x n` binary matrix `image`, flip the image **horizontally**, then invert it, and return *the resulting image*.
 
 > To flip an image horizontally means that each row of the image is reversed.
 
-- For example, flipping `[1,1,0]` horizontally results in `[0,1,1]`.
+- For example, flipping `[1,1,0]` horizontally results in `[0,1,1]`.
 
-> To invert an image means that each `0` is replaced by `1`, and each `1` is replaced by `0`.
+> To invert an image means that each `0` is replaced by `1`, and each `1` is replaced by `0`.
 
-- For example, inverting `[0,1,1]` results in `[1,0,0]`.
+- For example, inverting `[0,1,1]` results in `[1,0,0]`.
 
 **Example 1:**
 
@@ -472,9 +472,9 @@ class Solution:
 
 [200. Number of Islands](https://leetcode.com/problems/number-of-islands/)
 
-> Given an `m x n` 2D binary grid `grid` which represents a map of `'1'`s (land) and `'0'`s (water), return *the number of islands*.
+> Given an `m x n` 2D binary grid `grid` which represents a map of `'1'`s (land) and `'0'`s (water), return *the number of islands*.
 
-> An **island** is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are all surrounded by water.
+> An **island** is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are all surrounded by water.
 
 **Example 1:**
 
@@ -499,37 +499,37 @@ class Solution:
 ```java
 class Solution {
 
-    public int numIslands(char[][] grid) {
+    public int numIslands(char[][] grid) {
 
-        int m = grid.length;
-        int n = grid[0].length;
-        int count = 0;
-       
-        for(int i = 0; i < m; i++) {
-            for(int j = 0; j < n; j++) {
-           
-                if(grid[i][j] == '1') {
-                    count++;
-                    dfs(grid, i, j);
-                }
-            }
-        }
-        return count;
-    }
-    private void dfs(char[][] grid, int i, int j) {
-        int m = grid.length;
-        int n = grid[0].length;
-       
-        if(i < 0 || j < 0 || i >= m || j >= n || grid[i][j] == '0')
-            return;
-           
-        grid[i][j] = '0';
-        dfs(grid, i+1, j);
-       
-        dfs(grid, i-1, j);
-        dfs(grid, i, j+1);
-        dfs(grid, i, j-1);
-    }
+        int m = grid.length;
+        int n = grid[0].length;
+        int count = 0;
+       
+        for(int i = 0; i < m; i++) {
+            for(int j = 0; j < n; j++) {
+           
+                if(grid[i][j] == '1') {
+                    count++;
+                    dfs(grid, i, j);
+                }
+            }
+        }
+        return count;
+    }
+    private void dfs(char[][] grid, int i, int j) {
+        int m = grid.length;
+        int n = grid[0].length;
+       
+        if(i < 0 || j < 0 || i >= m || j >= n || grid[i][j] == '0')
+            return;
+           
+        grid[i][j] = '0';
+        dfs(grid, i+1, j);
+       
+        dfs(grid, i-1, j);
+        dfs(grid, i, j+1);
+        dfs(grid, i, j-1);
+    }
 }
 ```
 
@@ -655,16 +655,17 @@ class Solution:
 
 ---
 
+## Search a 2D Matrix (LeetCode 74)
+
 [74. Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/)
 
-You are given an `m x n` integer matrix `matrix` with the following two properties:
-
-- Each row is sorted in non-decreasing order.
-- The first integer of each row is greater than the last integer of the previous row.
-
-Given an integer `target`, return `true` _if_ `target` _is in_ `matrix` _or_ `false` _otherwise_.
-
-You must write a solution in `O(log(m * n))` time complexity.
+> You are given an `m x n` integer matrix `matrix` with the following two properties:
+> - Each row is sorted in non-decreasing order.
+> - The first integer of each row is greater than the last integer of the previous row.
+> 
+> Given an integer `target`, return `true` if `target` is in `matrix` or `false` otherwise.
+> 
+> You must write a solution in `O(log(m * n))` time complexity.
 
 **Example 1:**
 
@@ -680,26 +681,55 @@ You must write a solution in `O(log(m * n))` time complexity.
 **Input:** matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 13
 **Output:** false
 
-```python
-
-class Solution:
-
-    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
-        row = len(matrix)
-        col = len(matrix[0])
-        left = 0
-        right = row * col - 1
-        while left <= right:
-            mid = left + (right - left) // 2
-            curr = matrix[mid // col][mid % col]
-            if curr == target:
-                return True
-            elif curr < target:
-                left = mid + 1
-            else:
-                right = mid - 1
-        return False
+```java
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        int m = matrix.length;
+        int n = matrix[0].length;
+        int left = 0, right = m * n - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            int curr = matrix[mid / n][mid % n];
+            if (curr == target) return true;
+            else if (curr < target) left = mid + 1;
+            else right = mid - 1;
+        }
+        return false;
+    }
+}
 ```
+
+```python
+class Solution:
+    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
+        row = len(matrix)
+        col = len(matrix[0])
+        left = 0
+        right = row * col - 1
+        while left <= right:
+            mid = left + (right - left) // 2
+            curr = matrix[mid // col][mid % col]
+            if curr == target:
+                return True
+            elif curr < target:
+                left = mid + 1
+            else:
+                right = mid - 1
+        return False
+```
+
+| Type  | Value           |
+| ----- | --------------- |
+| Time  | **O(log(m*n))** |
+| Space | **O(1)**        |
+
+- Approach: Treat the 2D matrix as a sorted 1D array. A cell index `mid` in a virtual 1D array of size `m * n` corresponds to `matrix[mid / n][mid % n]` in 2D. Perform standard binary search.
+- Dry run (matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3):
+  - row=3, col=4, left=0, right=11.
+  - mid=5. curr = matrix[5 // 4][5 % 4] = matrix[1][1] = 11. 11 > 3 -> right = 4.
+  - left=0, right=4. mid=2. curr = matrix[2 // 4][2 % 4] = matrix[0][2] = 5. 5 > 3 -> right = 1.
+  - left=0, right=1. mid=0. curr = matrix[0][0] = 1. 1 < 3 -> left = 1.
+  - left=1, right=1. mid=1. curr = matrix[0][1] = 3. 3 == 3 -> returns True.
 ---
 ## Matrix Multiplication (GeeksforGeeks)
 

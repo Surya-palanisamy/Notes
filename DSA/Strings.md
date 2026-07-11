@@ -93,7 +93,7 @@ class Solution:
 
 [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
 
-> Given a string `s`, find the length of the **longest** **substring** without duplicate characters.
+> Given a string `s`, find the length of the **longest** **substring** without duplicate characters.
 > **Example 1:**
 
 **Input:** s = "abcabcbb"
@@ -115,23 +115,23 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 
 ```java
 class Solution {
-    public int lengthOfLongestSubstring(String s) {
-        int l = 0, r = 0;
-        int n = s.length() ;
-        int m = 0;
-        HashSet<Character> set = new HashSet<>();
-        while (r < n) {
-            char c = s.charAt(r);
-            while (set.contains(c)) {
-                set.remove(s.charAt(l));
-                l++;
-            }
-            set.add(c);
-            m = Math.max(m, r - l + 1);
-            r++;
-        }
-        return m;
-    }
+    public int lengthOfLongestSubstring(String s) {
+        int l = 0, r = 0;
+        int n = s.length() ;
+        int m = 0;
+        HashSet<Character> set = new HashSet<>();
+        while (r < n) {
+            char c = s.charAt(r);
+            while (set.contains(c)) {
+                set.remove(s.charAt(l));
+                l++;
+            }
+            set.add(c);
+            m = Math.max(m, r - l + 1);
+            r++;
+        }
+        return m;
+    }
 }
 ```
 
@@ -315,15 +315,15 @@ class Solution:
 | D      | 500   |
 | M      | 1000  |
 
-> Roman numerals are formed by appending the conversions of decimal place values from highest to lowest. Converting a decimal place value into a Roman numeral has the following rules:
+> Roman numerals are formed by appending the conversions of decimal place values from highest to lowest. Converting a decimal place value into a Roman numeral has the following rules:
 
 > Given an integer, convert it to a Roman numeral.
 
 **Example 1:**
 
-**Input:** num = 58
+**Input:** num = 58
 
-**Output:** "LVIII"
+**Output:** "LVIII"
 
 **Explanation:**
 
@@ -332,9 +332,9 @@ class Solution:
 
 **Example 3:**
 
-**Input:** num = 1994
+**Input:** num = 1994
 
-**Output:** "MCMXCIV"
+**Output:** "MCMXCIV"
 
 **Explanation:**
 
@@ -346,19 +346,19 @@ class Solution:
 ```java
 class Solution {
 
-    public String intToRoman(int num) {
-        int[] values = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
-        String[] symbols = {"M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"};
-        StringBuilder result = new StringBuilder();
+    public String intToRoman(int num) {
+        int[] values = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+        String[] symbols = {"M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"};
+        StringBuilder result = new StringBuilder();
 
-        for (int i = 0; i < values.length; i++) {
-            while (num >= values[i]) {
-                result.append(symbols[i]);
-                num -= values[i];
-            }
-        }
-        return result.toString();
-    }
+        for (int i = 0; i < values.length; i++) {
+            while (num >= values[i]) {
+                result.append(symbols[i]);
+                num -= values[i];
+            }
+        }
+        return result.toString();
+    }
 }
 ```
 
@@ -443,7 +443,7 @@ class Solution:
 
 ---
 
-## Frequency of Character (uppercase)
+## Frequency of Character (uppercase) (GeeksforGeeks)
 
 [GeeksforGeeks](https://www.geeksforgeeks.org/print-characters-frequencies-order-occurrence/)
 
@@ -503,9 +503,9 @@ class Main:
 
 [125. Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
 
-> A phrase is a **palindrome** if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
+> A phrase is a **palindrome** if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
 
-> Given a string `s`, return `true` *if it is a **palindrome**, or* `false` *otherwise*.
+> Given a string `s`, return `true` *if it is a **palindrome**, or* `false` *otherwise*.
 
 **Example 1:**
 
@@ -529,24 +529,24 @@ Since an empty string reads the same forward and backward, it is a palindrome.
 ```java
 class Solution {
 
-    public boolean isPalindrome(String s) {
-        int l = 0, r = s.length() - 1;
-        while (l < r) {
-            while (l < r && !Character.isLetterOrDigit(s.charAt(l))) {
-                l++;
-            }
-            while (l < r && !Character.isLetterOrDigit(s.charAt(r))) {
-                r--;
-            }
-            if (Character.toLowerCase(s.charAt(l)) !=
-                Character.toLowerCase(s.charAt(r))) {
-                return false;
-            }
-            l++;
-            r--;
-        }
-        return true;
-    }
+    public boolean isPalindrome(String s) {
+        int l = 0, r = s.length() - 1;
+        while (l < r) {
+            while (l < r && !Character.isLetterOrDigit(s.charAt(l))) {
+                l++;
+            }
+            while (l < r && !Character.isLetterOrDigit(s.charAt(r))) {
+                r--;
+            }
+            if (Character.toLowerCase(s.charAt(l)) !=
+                Character.toLowerCase(s.charAt(r))) {
+                return false;
+            }
+            l++;
+            r--;
+        }
+        return true;
+    }
 }
 ```
 
@@ -582,7 +582,7 @@ class Solution:
 
 [680. Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/)
 
-> Given a string `s`, return `true` *if the* `s` *can be palindrome after deleting **at most one** character from it*.
+> Given a string `s`, return `true` *if the* `s` *can be palindrome after deleting **at most one** character from it*.
 
 **Example 1:**
 
@@ -602,26 +602,26 @@ class Solution:
 
 ```java
 class Solution {
-    public boolean validPalindrome(String s) {
-        int left = 0, right = s.length() - 1;
-        while (left < right) {
-            if (s.charAt(left) != s.charAt(right)) {
-                return isPalindrome(s, left + 1, right) ||
-                        isPalindrome(s, left, right - 1);
-            }
-            left++;
-            right--;
-        }
-        return true;
-    }
-    private static boolean isPalindrome(String s, int l, int r) {
-        while (l < r) {
-            if (s.charAt(l++) != s.charAt(r--)) {
-                return false;
-            }
-        }
-        return true;
-    }
+    public boolean validPalindrome(String s) {
+        int left = 0, right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return isPalindrome(s, left + 1, right) ||
+                        isPalindrome(s, left, right - 1);
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+    private static boolean isPalindrome(String s, int l, int r) {
+        while (l < r) {
+            if (s.charAt(l++) != s.charAt(r--)) {
+                return false;
+            }
+        }
+        return true;
+    }
 }
 ```
 
@@ -742,7 +742,7 @@ class PalindromeFix:
 
 [1784. Check if Binary String Has at Most One Segment of Ones](https://leetcode.com/problems/check-if-binary-string-has-at-most-one-segment-of-ones/)
 
-> Given a binary string `s` **​​​​​without leading zeros**, return `true`​​​ *if* `s` \*contains **at most one contiguous segment of ones\***. Otherwise, return `false`.
+> Given a binary string `s` **​​​​​without leading zeros**, return `true`​​​ *if* `s` \*contains **at most one contiguous segment of ones\***. Otherwise, return `false`.
 
 **Example 1:**
 
@@ -757,12 +757,12 @@ class PalindromeFix:
 
 ```java
 class Solution {
-    public boolean checkOnesSegment(String s) {
-      if(s.contains("01")){
-         return false;
-      }
-      return true;
-    }
+    public boolean checkOnesSegment(String s) {
+      if(s.contains("01")){
+         return false;
+      }
+      return true;
+    }
 }
 ```
 
@@ -788,40 +788,40 @@ class Solution:
 
 [8. String to Integer (atoi)](https://leetcode.com/problems/string-to-integer-atoi/)
 
-Implement the `myAtoi(string s)` function, which converts a string to a 32-bit signed integer.
+Implement the `myAtoi(string s)` function, which converts a string to a 32-bit signed integer.
 
-The algorithm for `myAtoi(string s)` is as follows:
+The algorithm for `myAtoi(string s)` is as follows:
 
 1. **Whitespace**: Ignore any leading whitespace (`" "`).
-2. **Signedness**: Determine the sign by checking if the next character is `'-'` or `'+'`, assuming positivity if neither present.
-3. **Conversion**: Read the integer by skipping leading zeros until a non-digit character is encountered or the end of the string is reached. If no digits were read, then the result is 0.
-4. **Rounding**: If the integer is out of the 32-bit signed integer range `[-231, 231 - 1]`, then round the integer to remain in the range. Specifically, integers less than `-231` should be rounded to `-231`, and integers greater than `231 - 1` should be rounded to `231 - 1`.
+2. **Signedness**: Determine the sign by checking if the next character is `'-'` or `'+'`, assuming positivity if neither present.
+3. **Conversion**: Read the integer by skipping leading zeros until a non-digit character is encountered or the end of the string is reached. If no digits were read, then the result is 0.
+4. **Rounding**: If the integer is out of the 32-bit signed integer range `[-231, 231 - 1]`, then round the integer to remain in the range. Specifically, integers less than `-231` should be rounded to `-231`, and integers greater than `231 - 1` should be rounded to `231 - 1`.
 
 Return the integer as the final result.
 
 ```java
 class Solution {
-    public int myAtoi(String s) {
-        s = s.trim();
-        int sign = 1;
-        int i = 0;
-        long n = 0;
-        if (s.isEmpty())
-            return 0;
-        if (s.charAt(i) == '+' || s.charAt(i) == '-') {
-            sign = (s.charAt(i) == '-' ? -1 : 1);
-            i++;
-        }
-        while (i < s.length() && Character.isDigit(s.charAt(i))) {
-            n = n * 10 + (s.charAt(i) - '0');
-            i++;
-            if (sign * n > Integer.MAX_VALUE)
-                return Integer.MAX_VALUE;
-            if (sign * n < Integer.MIN_VALUE)
-                return Integer.MIN_VALUE;
-        }
-        return (int) (sign * n);
-    }
+    public int myAtoi(String s) {
+        s = s.trim();
+        int sign = 1;
+        int i = 0;
+        long n = 0;
+        if (s.isEmpty())
+            return 0;
+        if (s.charAt(i) == '+' || s.charAt(i) == '-') {
+            sign = (s.charAt(i) == '-' ? -1 : 1);
+            i++;
+        }
+        while (i < s.length() && Character.isDigit(s.charAt(i))) {
+            n = n * 10 + (s.charAt(i) - '0');
+            i++;
+            if (sign * n > Integer.MAX_VALUE)
+                return Integer.MAX_VALUE;
+            if (sign * n < Integer.MIN_VALUE)
+                return Integer.MIN_VALUE;
+        }
+        return (int) (sign * n);
+    }
 }
 ```
 
@@ -872,9 +872,9 @@ class Solution:
 
 [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/)
 
-> Given a string `s`, return *the number of **palindromic substrings** in it*.
-> A string is a **palindrome** when it reads the same backward as forward.
-> A **substring** is a contiguous sequence of characters within the string.
+> Given a string `s`, return *the number of **palindromic substrings** in it*.
+> A string is a **palindrome** when it reads the same backward as forward.
+> A **substring** is a contiguous sequence of characters within the string.
 
 **Example 1:**
 
@@ -890,22 +890,22 @@ class Solution:
 
 ```java
 class Solution {
-    int count = 0;
-    public int countSubstrings(String s) {
-        for (int i = 0; i < s.length(); i++) {
-            expand(s, i, i);
-            expand(s, i, i + 1);
-        }
-        return count;
-    }
+    int count = 0;
+    public int countSubstrings(String s) {
+        for (int i = 0; i < s.length(); i++) {
+            expand(s, i, i);
+            expand(s, i, i + 1);
+        }
+        return count;
+    }
 
-    public void expand(String s, int l, int r) {
-        while (l >= 0 && r < s.length() && s.charAt(l) == s.charAt(r)) {
-            count++;
-            l--;
-            r++;
-        }
-    }
+    public void expand(String s, int l, int r) {
+        while (l >= 0 && r < s.length() && s.charAt(l) == s.charAt(r)) {
+            count++;
+            l--;
+            r++;
+        }
+    }
 }
 ```
 
@@ -1198,60 +1198,13 @@ class Main:
 
 ---
 
-## Valid Palindrome II
-
-Given a string `s`, return `true` *if the* `s` *can be palindrome after deleting **at most one** character from it*.
-
-**Example 1:**
-
-**Input:** s = "aba"
-**Output:** true
-
-**Example 2:**
-
-**Input:** s = "abca"
-**Output:** true
-**Explanation:** You could delete the character 'c'.
-
-**Example 3:**
-
-**Input:** s = "abc"
-**Output:** false
-
-```java
-class Solution {
-    public boolean validPalindrome(String s) {
-        int left = 0, right = s.length() - 1;
-        while (left < right) {
-            if (s.charAt(left) != s.charAt(right)) {
-                return isPalindrome(s, left + 1, right) ||
-                        isPalindrome(s, left, right - 1);
-            }
-            left++;
-            right--;
-        }
-        return true;
-    }
-    private static boolean isPalindrome(String s, int l, int r) {
-        while (l < r) {
-            if (s.charAt(l++) != s.charAt(r--)) {
-                return false;
-            }
-        }
-        return true;
-    }
-}
-```
-
----
-
-## Add Strings
+## Add Strings (LeetCode 415)
 
 [415. Add Strings](https://leetcode.com/problems/add-strings/)
 
-Given two non-negative integers, `num1` and `num2` represented as string, return *the sum of* `num1` *and* `num2` *as a string*.
+Given two non-negative integers, `num1` and `num2` represented as string, return *the sum of* `num1` *and* `num2` *as a string*.
 
-You must solve the problem without using any built-in library for handling large integers (such as `BigInteger`). You must also not convert the inputs to integers directly.
+You must solve the problem without using any built-in library for handling large integers (such as `BigInteger`). You must also not convert the inputs to integers directly.
 
 **Example 1:**
 
@@ -1270,22 +1223,22 @@ You must solve the problem without using any built-in library for handling large
 
 ```java
 class Solution {
-    public String addStrings(String num1, String num2) {
-        StringBuilder result = new StringBuilder();
-        int i = num1.length() - 1;
-        int j = num2.length() - 1;
-        int carry = 0;
-        while (i >= 0 || j >= 0 || carry > 0) {
-            int d1 = (i >= 0) ? num1.charAt(i) - '0' : 0;
-            int d2 = (j >= 0) ? num2.charAt(j) - '0' : 0;
-            int sum = d1 + d2 + carry;
-            result.append(sum % 10);
-            carry = sum / 10;
-            i--;
-            j--;
-        }
-        return result.reverse().toString();
-    }
+    public String addStrings(String num1, String num2) {
+        StringBuilder result = new StringBuilder();
+        int i = num1.length() - 1;
+        int j = num2.length() - 1;
+        int carry = 0;
+        while (i >= 0 || j >= 0 || carry > 0) {
+            int d1 = (i >= 0) ? num1.charAt(i) - '0' : 0;
+            int d2 = (j >= 0) ? num2.charAt(j) - '0' : 0;
+            int sum = d1 + d2 + carry;
+            result.append(sum % 10);
+            carry = sum / 10;
+            i--;
+            j--;
+        }
+        return result.reverse().toString();
+    }
 }
 ```
 
@@ -1318,19 +1271,19 @@ class Solution:
 
 ---
 
-## Merge Strings Alternately
+## Merge Strings Alternately (LeetCode 1768)
 
 [1768. Merge Strings Alternately](https://leetcode.com/problems/merge-strings-alternately/)
 
-You are given two strings `word1` and `word2`. Merge the strings by adding letters in alternating order, starting with `word1`. If a string is longer than the other, append the additional letters onto the end of the merged string.
+You are given two strings `word1` and `word2`. Merge the strings by adding letters in alternating order, starting with `word1`. If a string is longer than the other, append the additional letters onto the end of the merged string.
 
-Return *the merged string.*
+Return *the merged string.*
 
 **Example 1:**
 
 **Input:** word1 = "abc", word2 = "pqr"
 **Output:** "apbqcr"
-**Explanation:** The merged string will be merged as so:
+**Explanation:** The merged string will be merged as so:
 word1: a b c
 word2: p q r
 merged: a p b q c r
@@ -1339,7 +1292,7 @@ merged: a p b q c r
 
 **Input:** word1 = "ab", word2 = "pqrs"
 **Output:** "apbqrs"
-**Explanation:** Notice that as word2 is longer, "rs" is appended to the end.
+**Explanation:** Notice that as word2 is longer, "rs" is appended to the end.
 word1: a b
 word2: p q r s
 merged: a p b q r s
@@ -1348,7 +1301,7 @@ merged: a p b q r s
 
 **Input:** word1 = "abcd", word2 = "pq"
 **Output:** "apbqcd"
-**Explanation:** Notice that as word1 is longer, "cd" is appended to the end.
+**Explanation:** Notice that as word1 is longer, "cd" is appended to the end.
 word1: a b c d
 word2: p q
 merged: a p b q c d
@@ -1356,20 +1309,20 @@ merged: a p b q c d
 ```java
 class Solution {
 
-    public String mergeAlternately(String w1, String w2) {
-        int i=0;
-        StringBuilder s=new StringBuilder();
-        while(i<w1.length() || i<w2.length()){
-                if(i<w1.length()){
-                    s.append(w1.charAt(i));
-                }
-                if(i<w2.length()){
-                    s.append(w2.charAt(i));
-                }
-                i++;
-        }
-        return s.toString();
-    }
+    public String mergeAlternately(String w1, String w2) {
+        int i=0;
+        StringBuilder s=new StringBuilder();
+        while(i<w1.length() || i<w2.length()){
+                if(i<w1.length()){
+                    s.append(w1.charAt(i));
+                }
+                if(i<w2.length()){
+                    s.append(w2.charAt(i));
+                }
+                i++;
+        }
+        return s.toString();
+    }
 }
 ```
 
@@ -1402,13 +1355,13 @@ class Solution:
 
 ---
 
-## Is Subsequence
+## Is Subsequence (LeetCode 392)
 
 [392. Is Subsequence](https://leetcode.com/problems/is-subsequence/)
 
-Given two strings `s` and `t`, return `true` *if* `s` *is a **subsequence** of* `t`*, or* `false` *otherwise*.
+Given two strings `s` and `t`, return `true` *if* `s` *is a **subsequence** of* `t`*, or* `false` *otherwise*.
 
-A **subsequence** of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., `"ace"` is a subsequence of `"abcde"` while `"aec"` is not).
+A **subsequence** of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., `"ace"` is a subsequence of `"abcde"` while `"aec"` is not).
 
 **Example 1:**
 
@@ -1423,17 +1376,17 @@ A **subsequence** of a string is a new string that is formed from the original
 ```java
 class Solution {
 
-    public boolean isSubsequence(String s, String t) {
+    public boolean isSubsequence(String s, String t) {
 
-        int i = 0, j = 0;
-        while (i < s.length() && j < t.length()) {
-            if (s.charAt(i) == t.charAt(j)) {
-                i++;
-            }
-            j++;
-        }
-        return i == s.length();
-    }
+        int i = 0, j = 0;
+        while (i < s.length() && j < t.length()) {
+            if (s.charAt(i) == t.charAt(j)) {
+                i++;
+            }
+            j++;
+        }
+        return i == s.length();
+    }
 }
 ```
 
@@ -1676,65 +1629,85 @@ class Solution:
   - Result: 28
 
 ---
-## .Find Words That Can Be Formed by Characters
+## Find Words That Can Be Formed by Characters (LeetCode 1160)
 
 [1160. Find Words That Can Be Formed by Characters](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/)
 
-You are given an array of strings `words` and a string `chars`.
-
-A string is **good** if it can be formed by characters from `chars` (each character can only be used once for **each** word in `words`).
-
-Return _the sum of lengths of all good strings in words_.
+> You are given an array of strings `words` and a string `chars`.
+> A string is **good** if it can be formed by characters from `chars` (each character can only be used once for **each** word in `words`).
+> Return *the sum of lengths of all good strings in words*.
 
 **Example 1:**
-
 **Input:** words = ["cat","bt","hat","tree"], chars = "atach"
 **Output:** 6
 **Explanation:** The strings that can be formed are "cat" and "hat" so the answer is 3 + 3 = 6.
 
 **Example 2:**
-
 **Input:** words = ["hello","world","leetcode"], chars = "welldonehoneyr"
 **Output:** 10
 **Explanation:** The strings that can be formed are "hello" and "world" so the answer is 5 + 5 = 10.
 
 ```java
 class Solution {
-        int f[] = new int[26];
-    public int countCharacters(String[] words, String chars) {
-        for (char c : chars.toCharArray()) {
-            f[c - 'a']++;
-        }
-        int r=0;
-        for(String w:words){
-            if(poss(w)) r+=w.length();
-        }
-        return r;
-
-    }
-    public boolean poss(String r) {
-        int temp[] = f.clone();
-        for (char c : r.toCharArray()) {
-            if (temp[c - 'a'] == 0)
-               return false;
-            temp[c - 'a']--;
-        }
-        return true;
-    }
+    int f[] = new int[26];
+    public int countCharacters(String[] words, String chars) {
+        for (char c : chars.toCharArray()) {
+            f[c - 'a']++;
+        }
+        int r=0;
+        for(String w:words){
+            if(poss(w)) r+=w.length();
+        }
+        return r;
+    }
+    public boolean poss(String r) {
+        int temp[] = f.clone();
+        for (char c : r.toCharArray()) {
+            if (temp[c - 'a'] == 0)
+                return false;
+            temp[c - 'a']--;
+        }
+        return true;
+    }
 }
 ```
+
+```python
+class Solution:
+    def countCharacters(self, words: List[str], chars: str) -> int:
+        from collections import Counter
+        char_count = Counter(chars)
+        res = 0
+        for word in words:
+            word_count = Counter(word)
+            if all(word_count[c] <= char_count[c] for c in word_count):
+                res += len(word)
+        return res
+```
+
+| Type  | Value          |
+| ----- | -------------- |
+| Time  | **O(N + M)**   |
+| Space | **O(1)**       |
+
+- Approach: Count the frequency of each character in `chars`. For each word, check if its character frequencies are less than or equal to those in `chars`. If so, add the word's length to the total.
+- Dry run (words = ["cat","bt","hat","tree"], chars = "atach"):
+  - chars counts: {a:2, t:1, c:1, h:1}
+  - "cat" counts: {c:1, a:1, t:1} <= chars counts -> good, res = 3
+  - "bt" counts: {b:1, t:1} -> 'b' not in chars -> bad
+  - "hat" counts: {h:1, a:1, t:1} <= chars counts -> good, res = 6
+  - "tree" counts: {t:1, r:1, e:2} -> 'r', 'e' not in chars -> bad
+  - Return 6
 ---
 
-## Rearrange Characters to Make Target String
+## Rearrange Characters to Make Target String (LeetCode 2287)
 
 [2287. Rearrange Characters to Make Target String](https://leetcode.com/problems/rearrange-characters-to-make-target-string/)
 
-You are given two **0-indexed** strings `s` and `target`. You can take some letters from `s` and rearrange them to form new strings.
-
-Return _the **maximum** number of copies of_ `target` _that can be formed by taking letters from_ `s` _and rearranging them._
+> You are given two **0-indexed** strings `s` and `target`. You can take some letters from `s` and rearrange them to form new strings.
+> Return *the maximum number of copies of* `target` *that can be formed by taking letters from* `s` *and rearranging them.*
 
 **Example 1:**
-
 **Input:** s = "ilovecodingonleetcode", target = "code"
 **Output:** 2
 **Explanation:**
@@ -1744,7 +1717,6 @@ The strings that are formed are "ecod" and "code" which can both be rearranged i
 We can make at most two copies of "code", so we return 2.
 
 **Example 2:**
-
 **Input:** s = "abcba", target = "abc"
 **Output:** 1
 **Explanation:**
@@ -1753,7 +1725,6 @@ We can make at most one copy of "abc", so we return 1.
 Note that while there is an extra 'a' and 'b' at indices 3 and 4, we cannot reuse the letter 'c' at index 2, so we cannot make a second copy of "abc".
 
 **Example 3:**
-
 **Input:** s = "abbaccaddaeea", target = "aaaaa"
 **Output:** 1
 **Explanation:**
@@ -1762,21 +1733,51 @@ We can make at most one copy of "aaaaa", so we return 1.
 
 ```java
 class Solution {
-    public int rearrangeCharacters(String s, String target) {
-        int[] sf=new int[26];
-        int[] tf=new int[26];
-        int count=Integer.MAX_VALUE;
-        for(char c:s.toCharArray()){
-            sf[c-'a']++;
-        }
-        for(char c:target.toCharArray()){
-            tf[c-'a']++;
-        }
-        for(char c:target.toCharArray()){
-            count=Math.min(count,(sf[c-'a']/tf[c-'a']));
-        }
-        return count;
-    }
+    public int rearrangeCharacters(String s, String target) {
+        int[] sf=new int[26];
+        int[] tf=new int[26];
+        int count=Integer.MAX_VALUE;
+        for(char c:s.toCharArray()){
+            sf[c-'a']++;
+        }
+        for(char c:target.toCharArray()){
+            tf[c-'a']++;
+        }
+        for(char c:target.toCharArray()){
+            count=Math.min(count,(sf[c-'a']/tf[c-'a']));
+        }
+        return count;
+    }
 }
 ```
+
+```python
+class Solution:
+    def rearrangeCharacters(self, s: str, target: str) -> int:
+        sf = [0] * 26
+        tf = [0] * 26
+        for c in s:
+            sf[ord(c) - ord('a')] += 1
+        for c in target:
+            tf[ord(c) - ord('a')] += 1
+        
+        ans = float('inf')
+        for c in target:
+            idx = ord(c) - ord('a')
+            ans = min(ans, sf[idx] // tf[idx])
+        return ans
+```
+
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(N + M)** |
+| Space | **O(1)**     |
+
+- Approach: Count the frequencies of all characters in string `s` and the `target` string. For each character in the target, divide its frequency in `s` by its frequency in `target` to find how many copies can be formed. The minimum ratio across all target characters is the answer.
+- Dry run (s = "ilovecodingonleetcode", target = "code"):
+  - s count for 'c': 2, target count for 'c': 1 -> 2 // 1 = 2
+  - s count for 'o': 4, target count for 'o': 1 -> 4 // 1 = 4
+  - s count for 'd': 2, target count for 'd': 1 -> 2 // 1 = 2
+  - s count for 'e': 4, target count for 'e': 1 -> 4 // 1 = 4
+  - Minimum is 2.
 ---

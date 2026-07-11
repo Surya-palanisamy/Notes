@@ -4,11 +4,11 @@
 | ----- | ---------- | ------------------------------------ | ------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Array | Easy       | Two Sum                              | Hash Map            | [Link](https://leetcode.com/problems/two-sum/)                              | [Solution](./Arrays.md#two-sum-leetcode-1)                           |
 | Array | Easy       | Best Time to Buy and Sell Stock      | Two Pointers        | [Link](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)      | [Solution](./Arrays.md#best-time-to-buy-and-sell-stock-leetcode-121) |
-| Array | Easy       | Contains Duplicate                   | Hash Set            | [Link](https://leetcode.com/problems/contains-duplicate/)                   | [Solution](./Arrays.md#217-contains-duplicate-leetcode-217)          |
+| Array | Easy       | Contains Duplicate                       | Hash Set           | [Link](https://leetcode.com/problems/contains-duplicate/)                        | [Solution](./Arrays.md#contains-duplicate-leetcode-217) |
 | Array | Medium     | Product of Array Except Self         | Prefix/Suffix       | [Link](https://leetcode.com/problems/product-of-array-except-self/)         | [Solution](./Arrays.md#product-of-array-except-self-leetcode-238)    |
 | Array | Medium     | Maximum Subarray                     | Kadane              | [Link](https://leetcode.com/problems/maximum-subarray/)                     | [Solution](./Arrays.md#maximum-subarray-leetcode-53)                 |
-| Array | Medium     | Maximum Product Subarray             | Dynamic Programming | [Link](https://leetcode.com/problems/maximum-product-subarray/)             | [Solution](./Arrays.md#maximum-product-subarray)                                                          |
-| Array | Medium     | Find Minimum in Rotated Sorted Array | Binary Search       | [Link](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | [Solution](./Arrays.md#find-minimum-in-rotated-sorted-array)                                                          |
+| Array | Medium     | Maximum Product Subarray                 | Dynamic Programming | [Link](https://leetcode.com/problems/maximum-product-subarray/)                  | [Solution](./Arrays.md#maximum-product-subarray-leetcode-152) |
+| Array | Medium     | Find Minimum in Rotated Sorted Array     | Binary Search      | [Link](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)      | [Solution](./Arrays.md#find-minimum-in-rotated-sorted-array-leetcode-153) |
 | Array | Medium     | Search in Rotated Sorted Array       | Binary Search       | [Link](https://leetcode.com/problems/search-in-rotated-sorted-array/)       | [Solution](./Arrays.md#search-in-rotated-sorted-array-leetcode-33)   |
 | Array | Medium     | 3Sum                                 | Two Pointers        | [Link](https://leetcode.com/problems/3sum/)                                 | [Solution](./Arrays.md#3sum-leetcode-15)                             |
 
@@ -79,7 +79,7 @@
 | Topic     | Difficulty | Problem                   | Pattern   | Link                                                             | Solution    |
 | --------- | ---------- | ------------------------- | --------- | ---------------------------------------------------------------- | ----------- |
 | Intervals | Medium     | Insert Interval           | Intervals | [Link](https://leetcode.com/problems/insert-interval/)           | Coming Soon |
-| Intervals | Medium     | Merge Intervals           | Intervals | [Link](https://leetcode.com/problems/merge-intervals/)           | [Solution](./Arrays.md#merge-intervals) |
+| Intervals | Medium     | Merge Intervals                          | Intervals          | [Link](https://leetcode.com/problems/merge-intervals/)                           | [Solution](./Arrays.md#merge-intervals-leetcode-56) |
 | Intervals | Medium     | Non-overlapping Intervals | Intervals | [Link](https://leetcode.com/problems/non-overlapping-intervals/) | Coming Soon |
 | Intervals | Medium     | Meeting Rooms             | Intervals | [Link](https://leetcode.com/problems/meeting-rooms/)             | Coming Soon |
 | Intervals | Medium     | Meeting Rooms II          | Intervals | [Link](https://leetcode.com/problems/meeting-rooms-ii/)          | Coming Soon |
