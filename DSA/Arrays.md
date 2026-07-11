@@ -3384,55 +3384,7 @@ class Solution:
   - loop ends, return 4.
 
 ---
-
-[234. Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/)
-
-> Given the `head` of a singly linked list, return `true` _if it is a_ _palindrome_ _or_ `false` _otherwise_.
-**Example 1:**
-![](https://assets.leetcode.com/uploads/2021/03/03/pal1linked-list.jpg)
-
-**Input:** head = [1,2,2,1]
-**Output:** true
-
-**Example 2:**
-
-![](https://assets.leetcode.com/uploads/2021/03/03/pal2linked-list.jpg)
-**Input:** head = [1,2]
-**Output:** false
-
-```class Solution {
-    public boolean isPalindrome(ListNode head) {
-        if (head == null || head.next == null) return true;
-
-        // Step 1: Find middle
-        ListNode slow = head, fast = head;
-        while (fast != null && fast.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
-        }
-
-        // Step 2: Reverse second half
-        ListNode prev = null;
-        while (slow != null) {
-            ListNode next = slow.next;
-            slow.next = prev;
-            prev = slow;
-            slow = next;
-        }
-
-        // Step 3: Compare both halves
-        ListNode left = head, right = prev;
-        while (right != null) {
-            if (left.val != right.val) return false;
-            left = left.next;
-            right = right.next;
-        }
-
-        return true;
-    }
-}
-```
-Problem Statement
+## Problem Statement
 
 A city has **N houses** located at different positions on a straight line.
 
@@ -3531,4 +3483,44 @@ print(count)
 ```
 
 This greedy solution is optimal and runs in **O(N log N)** time due to sorting.
+
+---
+## Sort Colors
+
+[75. Sort Colors](https://leetcode.com/problems/sort-colors/)
+Given an array `nums` with `n` objects colored red, white, or blue, sort them **[in-place](https://en.wikipedia.org/wiki/In-place_algorithm)** so that objects of the same color are adjacent, with the colors in the order red, white, and blue.
+
+We will use the integers `0`, `1`, and `2` to represent the color red, white, and blue, respectively.
+
+You must solve this problem without using the library's sort function.
+
+**Example 1:**
+
+**Input:** nums = [2,0,2,1,1,0]
+**Output:** [0,0,1,1,2,2]
+
+**Example 2:**
+
+**Input:** nums = [2,0,1]
+**Output:** [0,1,2]
+
+```python
+class Solution:
+    def sortColors(self, nums: List[int]) -> None:
+        low=0
+        mid=0
+        high=len(nums)-1
+        while(mid<=high):
+            if nums[mid]==0:
+                nums[mid],nums[low]=nums[low],nums[mid]
+                mid+=1
+                low+=1
+            elif nums[mid]==1:
+                mid+=1
+            else:
+                nums[mid],nums[high]=nums[high],nums[mid]
+                high-=1
+```
+
+---
 

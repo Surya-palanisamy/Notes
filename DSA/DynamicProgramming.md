@@ -163,3 +163,26 @@ class Solution:
   - i=1 ('s'), j=2 ('a'): no match -> `min(dp[0][1], dp[1][1], dp[0][2]) + 1` = `min(1, 1, 2) + 1` = 2
   - i=2 ('e'), j=1 ('e'): match -> `dp[1][0]` = 1.
   - i=3 ('a'), j=2 ('a'): match -> inherits `dp[2][1]`, which eventually leads to optimal min distance 2.
+---
+
+# word break
+
+```java
+import java.util.*;
+class Solution {
+    public boolean wordBreak(String s, List<String> wordDict) {
+        Set<String> set = new HashSet<>(wordDict);
+        boolean[] dp = new boolean[s.length() + 1];
+        dp[0] = true;
+        for (int i = 1; i <= s.length(); i++) {
+            for (int j = 0; j < i; j++) {
+                if (dp[j] && set.contains(s.substring(j, i))) {
+                    dp[i] = true;
+                    break;
+                }
+            }
+        }
+        return dp[s.length()];
+    }
+}
+```

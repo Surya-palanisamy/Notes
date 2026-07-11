@@ -194,5 +194,10 @@
     }
   },
   "active": "33267366f8e93ea6",
-  "lastOpenFiles": []
+  "lastOpenFiles": [
+    "DSA/LinkedList.md",
+    "DSA/Arrays.md",
+    "DSA/Matrix.md",
+    "DSA/DynamicProgramming.md"
+  ]
 }
