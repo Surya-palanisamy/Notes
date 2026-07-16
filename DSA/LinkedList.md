@@ -1,5 +1,31 @@
 # Linked List
 
+## Creation 
+
+```python
+class ListNode:
+    def __init__(self,val=0,next=None):
+        self.val=val
+        self.next=next
+def CreateList(arr):
+    if not arr :
+        return None
+    head=ListNode(arr[0])
+    temp=head
+    for i in arr[1:]:
+        temp.next=ListNode(i)
+        temp=temp.next
+    return head
+def printList(head):
+    while head:
+        print(head.val,end=" ")
+        head=head.next
+        print()
+arr=[1,2,5,3,4]
+head=CreateList(arr)
+printList(head)
+```
+
 ## Reverse Linked List (LeetCode 206)
 
 [206. Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/)
