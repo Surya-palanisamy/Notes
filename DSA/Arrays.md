@@ -3571,3 +3571,300 @@ class Solution:
 
 ---
 
+## Search a 2D Matrix (LeetCode 74)
+
+[74. Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/)
+
+> You are given an `m x n` integer matrix `matrix` with the following two properties:
+> - Each row is sorted in non-decreasing order.
+> - The first integer of each row is greater than the last integer of the previous row.
+>
+> Given an integer `target`, return `true` if `target` is in `matrix` or `false` otherwise.
+>
+> You must write a solution in `O(log(m * n))` time complexity.
+
+**Example 1:**
+
+**Input:** matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3
+**Output:** true
+
+**Example 2:**
+
+**Input:** matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 13
+**Output:** false
+
+```java
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) {
+            return false;
+        }
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+        int left = 0;
+        int right = rows * cols - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            int midVal = matrix[mid / cols][mid % cols];
+            if (midVal == target) {
+                return true;
+            } else if (midVal < target) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+        return false;
+    }
+}
+```
+
+```python
+class Solution:
+    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
+        row = len(matrix)
+        col = len(matrix[0])
+        l = 0
+        r = row * col - 1
+        while l <= r:
+            mid = l + (r - l) // 2
+            curr = matrix[mid // col][mid % col]
+            if curr == target:
+                return True
+            elif curr < target:
+                l = mid + 1
+            else:
+                r = mid - 1
+        return False
+```
+
+| Type  | Value             |
+| ----- | ----------------- |
+| Time  | **O(log(m * n))** |
+| Space | **O(1)**          |
+
+- Approach: Treat the 2D matrix as a sorted 1D array of size `m * n`. Perform binary search. The 1D index `mid` maps to the 2D indices `row = mid / cols` and `col = mid % cols`.
+- Dry run (matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3):
+  - m=3, n=4. left=0, right=11.
+  - mid=5. matrix[5/4][5%4] = matrix[1][1] = 11.
+  - 11 > 3 -> right = mid - 1 = 4.
+  - mid=2. matrix[2/4][2%4] = matrix[0][2] = 5.
+  - 5 > 3 -> right = mid - 1 = 1.
+  - mid=0. matrix[0/4][0%4] = matrix[0][0] = 1.
+  - 1 < 3 -> left = mid + 1 = 1.
+  - mid=1. matrix[1/4][1%4] = matrix[0][1] = 3.
+  - 3 == 3 -> return true.
+
+---
+
+## Find Peak Element (LeetCode 162)
+
+[162. Find Peak Element](https://leetcode.com/problems/find-peak-element/)
+
+> A peak element is an element that is strictly greater than its neighbors.
+>
+> Given a **0-indexed** integer array `nums`, find a peak element, and return its index. If the array contains multiple peaks, return the index to **any of the peaks**.
+>
+> You may imagine that `nums[-1] = nums[n] = -∞`. In other words, an element is always considered to be strictly greater than a neighbor that is outside the array.
+>
+> You must write an algorithm that runs in `O(log n)` time.
+
+**Example 1:**
+
+**Input:** nums = [1,2,3,1]
+**Output:** 2
+**Explanation:** 3 is a peak element and your function should return the index number 2.
+
+**Example 2:**
+
+**Input:** nums = [1,2,1,3,5,6,4]
+**Output:** 5
+**Explanation:** Your function can return either index number 1 where the peak element is 2, or index number 5 where the peak element is 6.
+
+```java
+class Solution {
+    public int findPeakElement(int[] nums) {
+        int left = 0;
+        int right = nums.length - 1;
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] > nums[mid + 1]) {
+                right = mid;
+            } else {
+                left = mid + 1;
+            }
+        }
+        return left;
+    }
+}
+```
+
+```python
+class Solution:
+    def findPeakElement(self, nums: List[int]) -> int:
+        left = 0
+        right = len(nums) - 1
+        while left < right:
+            mid = left + (right - left) // 2
+            if nums[mid] > nums[mid + 1]:
+                right = mid
+            else:
+                left = mid + 1
+        return left
+```
+
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(log n)** |
+| Space | **O(1)**     |
+
+- Approach: Use binary search. If `nums[mid] > nums[mid + 1]`, a peak must exist on the left side (inclusive of `mid`), so set `right = mid`. Otherwise, a peak must exist on the right side, so set `left = mid + 1`.
+- Dry run (nums = [1,2,3,1]):
+  - left=0, right=3. mid=1. nums[1]=2 < nums[2]=3 -> left = mid + 1 = 2.
+  - left=2, right=3. mid=2. nums[2]=3 > nums[3]=1 -> right = mid = 2.
+  - left == right -> return left = 2.
+
+---
+
+## Contains Duplicate II (LeetCode 219)
+
+[219. Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/)
+
+> Given an integer array `nums` and an integer `k`, return `true` if there are two **distinct indices** `i` and `j` in the array such that `nums[i] == nums[j]` and `abs(i - j) <= k`.
+
+**Example 1:**
+
+**Input:** nums = [1,2,3,1], k = 3
+**Output:** true
+
+**Example 2:**
+
+**Input:** nums = [1,0,1,1], k = 1
+**Output:** true
+
+**Example 3:**
+
+**Input:** nums = [1,2,3,1,2,3], k = 2
+**Output:** false
+
+```java
+import java.util.*;
+class Solution {
+    public boolean containsNearbyDuplicate(int[] nums, int k) {
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            if (map.containsKey(nums[i]) && i - map.get(nums[i]) <= k) {
+                return true;
+            }
+            map.put(nums[i], i);
+        }
+        return false;
+    }
+}
+```
+
+```python
+class Solution:
+    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:
+        d = {}
+        for i in range(len(nums)):
+            if nums[i] in d and i - d[nums[i]] <= k:
+                return True
+            d[nums[i]] = i
+        return False
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(n)** |
+
+- Approach: Use a HashMap to store the last seen index of each element. Iterate through the array; if the current element is already in the map and the difference between the current index and its stored index is `<= k`, return true. Otherwise, update the index in the map.
+- Dry run (nums = [1,2,3,1], k = 3):
+  - i=0, num=1: map is empty. map = {1: 0}
+  - i=1, num=2: map = {1: 0, 2: 1}
+  - i=2, num=3: map = {1: 0, 2: 1, 3: 2}
+  - i=3, num=1: 1 is in map. 3 - map.get(1) = 3 - 0 = 3 <= 3 -> return true.
+
+---
+
+## Top K Frequent Elements (LeetCode 347)
+
+[347. Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/)
+
+> Given an integer array `nums` and an integer `k`, return the `k` most frequent elements. You may return the answer in **any order**.
+
+**Example 1:**
+
+**Input:** nums = [1,1,1,2,2,3], k = 2
+**Output:** [1,2]
+
+**Example 2:**
+
+**Input:** nums = [1], k = 1
+**Output:** [1]
+
+**Example 3:**
+
+**Input:** nums = [1,2,1,2,1,2,3,1,3,2], k = 2
+**Output:** [1,2]
+
+```java
+import java.util.*;
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+        Map<Integer, Integer> countMap = new HashMap<>();
+        for (int num : nums) {
+            countMap.put(num, countMap.getOrDefault(num, 0) + 1);
+        }
+
+        PriorityQueue<Integer> heap = new PriorityQueue<>(
+            (a, b) -> countMap.get(a) - countMap.get(b)
+        );
+
+        for (int num : countMap.keySet()) {
+            heap.add(num);
+            if (heap.size() > k) {
+                heap.poll();
+            }
+        }
+
+        int[] result = new int[k];
+        for (int i = k - 1; i >= 0; i--) {
+            result[i] = heap.poll();
+        }
+        return result;
+    }
+}
+```
+
+```python
+import heapq
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        heap = []
+        m = {}
+        for i in nums:
+            m[i] = m.get(i, 0) + 1
+        for key, value in m.items():
+            heapq.heappush(heap, (value, key))
+            if len(heap) > k:
+                heapq.heappop(heap)
+        ans = []
+        while heap:
+            ans.append(heapq.heappop(heap)[1])
+        return ans
+```
+
+| Type  | Value         |
+| ----- | ------------- |
+| Time  | **O(n log k)**|
+| Space | **O(n + k)**  |
+
+- Approach: Build a frequency map of elements. Use a min-heap (PriorityQueue in Java) of size `k` to keep track of the top `k` elements. Populate the heap based on frequencies. If heap size exceeds `k`, remove the least frequent element.
+- Dry run (nums = [1,1,1,2,2,3], k = 2):
+  - countMap = {1: 3, 2: 2, 3: 1}
+  - Insert 1: heap = [1]
+  - Insert 2: heap = [2, 1] (ordered by frequency: 2:2, 1:3)
+  - Insert 3: heap = [3, 2, 1] (ordered by frequency: 3:1, 2:2, 1:3). heap.size() = 3 > 2 -> poll 3. heap = [2, 1]
+  - result = [2, 1] -> return [1, 2] (or [2, 1], order doesn't matter).
