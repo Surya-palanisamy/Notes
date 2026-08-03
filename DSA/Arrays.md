@@ -1784,7 +1784,7 @@ class Solution {
             int m = s + (e - s) / 2;
             if (nums[m] == target)
                 return true;
-            if (nums[s] == nums[m] ==  && nums[m] == nums[e]) {
+            if (nums[s] == nums[m] && nums[m] == nums[e]) {
                 s++;
                 e--;
                 continue;
@@ -2403,19 +2403,11 @@ class Solution:
 
 [122. Best Time to Buy and Sell Stock II](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/)
 
-Solved
-
-Medium
-
-Topics
-
-![premium lock icon](https://leetcode.com/_next/static/images/lock-a6627e2c7fa0ce8bc117c109fb4e567d.svg)Companies
-
-You are given an integer array `prices` where `prices[i]` is the price of a given stock on the `ith` day.
-
-On each day, you may decide to buy and/or sell the stock. You can only hold **at most one** share of the stock at any time. However, you can sell and buy the stock multiple times on the **same day**, ensuring you never hold more than one share of the stock.
-
-Find and return *the **maximum** profit you can achieve*.
+> You are given an integer array `prices` where `prices[i]` is the price of a given stock on the `ith` day.
+>
+> On each day, you may decide to buy and/or sell the stock. You can only hold **at most one** share of the stock at any time. However, you can sell and buy the stock multiple times on the **same day**, ensuring you never hold more than one share of the stock.
+>
+> Find and return *the **maximum** profit you can achieve*.
 
 **Example 1:**
 
@@ -2445,7 +2437,7 @@ class Solution:
         for i in range(1, len(prices)):
             if prices[i] > prices[i - 1]:
                 profit += prices[i] - prices[i - 1]
-	     return profit
+        return profit
 ```
 
 ```java
@@ -3868,3 +3860,133 @@ class Solution:
   - Insert 2: heap = [2, 1] (ordered by frequency: 2:2, 1:3)
   - Insert 3: heap = [3, 2, 1] (ordered by frequency: 3:1, 2:2, 1:3). heap.size() = 3 > 2 -> poll 3. heap = [2, 1]
   - result = [2, 1] -> return [1, 2] (or [2, 1], order doesn't matter).
+---
+
+## Count Subarrays with Given Sum and Distinct Count (Custom)
+
+> Given an array of `N` integers, a `target` sum, and a number `distinct`, count how many subarrays have both the given sum and exactly `distinct` unique elements.
+
+```java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int target = sc.nextInt();
+        int distinct = sc.nextInt();
+
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int count = 0;
+
+        for (int i = 0; i < n; i++) {
+            int sum = 0;
+            HashSet<Integer> set = new HashSet<>();
+
+            for (int j = i; j < n; j++) {
+                sum += arr[j];
+                set.add(arr[j]);
+
+                if (sum == target && set.size() == distinct) {
+                    count++;
+                }
+            }
+        }
+
+        System.out.println(count);
+    }
+}
+```
+
+```python
+def count_subarrays(arr, target, distinct):
+    n = len(arr)
+    count = 0
+    for i in range(n):
+        s = 0
+        seen = set()
+        for j in range(i, n):
+            s += arr[j]
+            seen.add(arr[j])
+            if s == target and len(seen) == distinct:
+                count += 1
+    return count
+```
+
+| Type  | Value     |
+| ----- | --------- |
+| Time  | **O(n²)** |
+| Space | **O(n)**  |
+
+- Approach: Brute force — enumerate all subarrays, maintaining a running sum and a set of distinct elements. Count those matching both conditions.
+
+---
+
+## Wave Array (GeeksforGeeks)
+
+[Wave Array](https://www.geeksforgeeks.org/sort-array-wave-form-2/)
+
+> Given an unsorted array, sort it in wave form. An array `arr[0..n-1]` is sorted in wave form if `arr[0] >= arr[1] <= arr[2] >= arr[3] <= arr[4] >= …`.
+
+**Example:**
+
+**Input:** arr = [1, 2, 3, 4, 5, 6]
+**Output:** [2, 1, 4, 3, 6, 5]
+
+```java
+public class Main {
+
+    public static void swap(int[] arr, int i, int j) {
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3, 4, 5, 6};
+
+        for (int i = 0; i < arr.length; i += 2) {
+            if (i > 0 && arr[i - 1] > arr[i]) {
+                swap(arr, i, i - 1);
+            }
+            if (i < arr.length - 1 && arr[i + 1] > arr[i]) {
+                swap(arr, i, i + 1);
+            }
+        }
+
+        System.out.println("Wave Array:");
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+    }
+}
+```
+
+```python
+def wave_array(arr):
+    n = len(arr)
+    for i in range(0, n, 2):
+        if i > 0 and arr[i - 1] > arr[i]:
+            arr[i], arr[i - 1] = arr[i - 1], arr[i]
+        if i < n - 1 and arr[i + 1] > arr[i]:
+            arr[i], arr[i + 1] = arr[i + 1], arr[i]
+    return arr
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Iterate through even indices. At each even index, ensure the element is greater than or equal to its neighbors by swapping if needed.
+- Dry run (arr = [1,2,3,4,5,6]):
+  - i=0: right neighbor 2 > 1 → swap → [2,1,3,4,5,6]
+  - i=2: right neighbor 4 > 3 → swap → [2,1,4,3,5,6]
+  - i=4: right neighbor 6 > 5 → swap → [2,1,4,3,6,5]
+  - Result: [2,1,4,3,6,5]

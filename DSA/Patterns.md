@@ -554,6 +554,7 @@ Output:
 - Dry run (n=3): i=1 → 1 star. i=2 → 2 stars. i=3 → 3 stars. i=4 → 2 stars. i=5 → 1 star.
 
 ---
+
 ## Hollow Square
 
 ```java
@@ -600,6 +601,7 @@ Output:
 - Dry run (n=3): (1,1) (1,2) (1,3) → stars. (2,1) (2,3) → stars. (3,1) (3,2) (3,3) → stars. Rest spaces.
 
 ---
+
 ## Butterfly Pattern
 
 ```java
@@ -777,3 +779,141 @@ Output:
 - Dry run (n=3): i=1 → 2 spaces, 3 stars. i=2 → 1 space, 3 stars. i=3 → 0 spaces, 3 stars.
 
 ---
+
+## Hollow Diamond
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int n = 5;
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= 2 * i - 1; j++) {
+                if (j == 1 || j == 2 * i - 1) {
+                    System.out.print("*");
+                } else {
+                    System.out.print(" ");
+                }
+            }
+            System.out.println();
+        }
+
+        for (int i = n - 1; i >= 1; i--) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= 2 * i - 1; j++) {
+                if (j == 1 || j == 2 * i - 1) {
+                    System.out.print("*");
+                } else {
+                    System.out.print(" ");
+                }
+            }
+            System.out.println();
+        }
+    }
+}
+```
+
+```python
+class Solution:
+    def printHollowDiamond(self, n: int) -> None:
+        for i in range(1, n + 1):
+            for j in range(1, n - i + 1):
+                print(" ", end="")
+            for j in range(1, 2 * i):
+                if j == 1 or j == 2 * i - 1:
+                    print("*", end="")
+                else:
+                    print(" ", end="")
+            print()
+        for i in range(n - 1, 0, -1):
+            for j in range(1, n - i + 1):
+                print(" ", end="")
+            for j in range(1, 2 * i):
+                if j == 1 or j == 2 * i - 1:
+                    print("*", end="")
+                else:
+                    print(" ", end="")
+            print()
+```
+
+Output:
+
+```
+    *
+   * *
+  *   *
+ *     *
+*       *
+ *     *
+  *   *
+   * *
+    *
+```
+
+| Type  | Value     |
+| ----- | --------- |
+| Time  | **O(n²)** |
+| Space | **O(1)**  |
+
+- Dry run (n=3): Upper: i=1 → 2 spaces, 1 star. i=2 → 1 space, star+space+star. i=3 → 0 spaces, star+3 spaces+star. Lower mirrors upper without the middle row.
+
+---
+
+## Number Triangle
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int n = 5;
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print("    ");
+            }
+
+            int num = i;
+            for (int j = 1; j <= i; j++) {
+                System.out.print(num + "\t");
+                num += (n - j);
+            }
+
+            System.out.println();
+        }
+    }
+}
+```
+
+```python
+class Solution:
+    def printNumberTriangle(self, n: int) -> None:
+        for i in range(1, n + 1):
+            for j in range(1, n - i + 1):
+                print("    ", end="")
+            num = i
+            for j in range(1, i + 1):
+                print(f"{num}\t", end="")
+                num += (n - j)
+            print()
+```
+
+Output (n=5):
+
+```
+                1
+            2	6
+        3	7	10
+    4	8	11	13
+5	9	12	14	15
+```
+
+| Type  | Value     |
+| ----- | --------- |
+| Time  | **O(n²)** |
+| Space | **O(1)**  |
+
+- Approach: Each row starts with `num = i`. For each subsequent column, add `n - j` to get the next number, forming a diagonal fill pattern.
+- Dry run (n=5): Row 1: num=1. Row 2: num=2, 2+(5-1)=6. Row 3: num=3, 3+(5-1)=7, 7+(5-2)=10. Row 4: num=4, 8, 11, 13. Row 5: num=5, 9, 12, 14, 15.

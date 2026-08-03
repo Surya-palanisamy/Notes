@@ -229,6 +229,81 @@ class Solution:
 
 ---
 
+## Longest Repeating Character Replacement (LeetCode 424)
+
+[424. Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/)
+
+You are given a string `s` and an integer `k`. You can choose any character of the string and change it to any other uppercase English character. You can perform this operation at most `k` times.
+
+Return *the length of the longest substring containing the same letter you can get after performing the above operations*.
+
+**Example 1:**
+
+**Input:** s = "ABAB", k = 2
+**Output:** 4
+**Explanation:** Replace the two 'A's with two 'B's or vice versa.
+
+**Example 2:**
+
+**Input:** s = "AABABBA", k = 1
+**Output:** 4
+**Explanation:** Replace the one 'A' in the middle with 'B' and form "AABBBBA".
+The substring "BBBB" has the longest repeating letters, which is 4.
+There may exists other ways to achieve this answer too.
+
+```java
+class Solution {
+
+    public int characterReplacement(String s, int k) {
+        int max = 0;
+        int ans = 0;
+        int left = 0;
+        int freq[] = new int[26];
+        for (int right = 0; right < s.length(); right++) {
+            char ch = s.charAt(right);
+            freq[ch - 'A']++;
+            max = Math.max(max, freq[ch - 'A']);
+            while ((right - left + 1) - max > k) {
+                freq[s.charAt(left) - 'A']--;
+                left++;
+            }
+            ans = Math.max(right - left + 1, ans);
+        }
+        return ans;
+    }
+}
+```
+
+```python
+class Solution:
+    def characterReplacement(self, s: str, k: int) -> int:
+        max_freq = 0
+        ans = 0
+        left = 0
+        freq = [0] * 26
+        for right in range(len(s)):
+            idx = ord(s[right]) - ord('A')
+            freq[idx] += 1
+            max_freq = max(max_freq, freq[idx])
+            while (right - left + 1) - max_freq > k:
+                freq[ord(s[left]) - ord('A')] -= 1
+                left += 1
+            ans = max(ans, right - left + 1)
+        return ans
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Sliding window. Maintain a frequency array and track the count of the most frequent character in the window. If the number of characters to replace (`window_size - max_freq`) exceeds `k`, shrink the window from the left.
+- Dry run (s = "AABABBA", k = 1):
+  - Expand window. At window "AABA" (right=3): max_freq=3 ('A'), replacements=1 &le; k &rarr; valid, ans=4.
+  - Continues... final ans=4.
+
+---
+
 ## Roman to Integer (LeetCode 13)
 
 [13. Roman to Integer](https://leetcode.com/problems/roman-to-integer/)
@@ -505,7 +580,7 @@ class Main:
 
 > A phrase is a **palindrome** if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
 
-> Given a string `s`, return `true` *if it is a **palindrome**, or* `false` *otherwise*.
+> Given a string `s`, return `true` _if it is a **palindrome**, or_ `false` _otherwise_.
 
 **Example 1:**
 
@@ -582,7 +657,7 @@ class Solution:
 
 [680. Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/)
 
-> Given a string `s`, return `true` *if the* `s` *can be palindrome after deleting **at most one** character from it*.
+> Given a string `s`, return `true` _if the_ `s` _can be palindrome after deleting **at most one** character from it_.
 
 **Example 1:**
 
@@ -742,7 +817,7 @@ class PalindromeFix:
 
 [1784. Check if Binary String Has at Most One Segment of Ones](https://leetcode.com/problems/check-if-binary-string-has-at-most-one-segment-of-ones/)
 
-> Given a binary string `s` **​​​​​without leading zeros**, return `true`​​​ *if* `s` \*contains **at most one contiguous segment of ones\***. Otherwise, return `false`.
+> Given a binary string `s` **​​​​​without leading zeros**, return `true`​​​ _if_ `s` \*contains **at most one contiguous segment of ones\***. Otherwise, return `false`.
 
 **Example 1:**
 
@@ -872,7 +947,7 @@ class Solution:
 
 [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/)
 
-> Given a string `s`, return *the number of **palindromic substrings** in it*.
+> Given a string `s`, return _the number of **palindromic substrings** in it_.
 > A string is a **palindrome** when it reads the same backward as forward.
 > A **substring** is a contiguous sequence of characters within the string.
 
@@ -1202,7 +1277,7 @@ class Main:
 
 [415. Add Strings](https://leetcode.com/problems/add-strings/)
 
-Given two non-negative integers, `num1` and `num2` represented as string, return *the sum of* `num1` *and* `num2` *as a string*.
+Given two non-negative integers, `num1` and `num2` represented as string, return _the sum of_ `num1` _and_ `num2` _as a string_.
 
 You must solve the problem without using any built-in library for handling large integers (such as `BigInteger`). You must also not convert the inputs to integers directly.
 
@@ -1277,7 +1352,7 @@ class Solution:
 
 You are given two strings `word1` and `word2`. Merge the strings by adding letters in alternating order, starting with `word1`. If a string is longer than the other, append the additional letters onto the end of the merged string.
 
-Return *the merged string.*
+Return _the merged string._
 
 **Example 1:**
 
@@ -1359,7 +1434,7 @@ class Solution:
 
 [392. Is Subsequence](https://leetcode.com/problems/is-subsequence/)
 
-Given two strings `s` and `t`, return `true` *if* `s` *is a **subsequence** of* `t`*, or* `false` *otherwise*.
+Given two strings `s` and `t`, return `true` _if_ `s` _is a **subsequence** of_ `t`_, or_ `false` _otherwise_.
 
 A **subsequence** of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., `"ace"` is a subsequence of `"abcde"` while `"aec"` is not).
 
@@ -1413,7 +1488,9 @@ class Solution:
   - 'b' == 'b' -> i=2, j=3
   - 'c' no -> j=4
   - 'c' == 'c' -> i=3, j=5 -> return true.
+
 ---
+
 ## First Letter to Appear Twice (LeetCode 2351)
 
 [2351. First Letter to Appear Twice](https://leetcode.com/problems/first-letter-to-appear-twice/)
@@ -1571,10 +1648,10 @@ class Solution:
         return "".join(res[::-1])
 ```
 
-| Type  | Value         |
-| ----- | ------------- |
-| Time  | **O(log n)**  |
-| Space | **O(1)**      |
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(log n)** |
+| Space | **O(1)**     |
 
 - Approach: Repeatedly subtract 1 (since Excel columns are 1-indexed, not 0-indexed), then modulo by 26 to find the character from 'A' to 'Z', and integer divide by 26.
 - Dry run (columnNumber = 28):
@@ -1624,18 +1701,19 @@ class Solution:
 
 - Approach: Iterate through the string from left to right. Just like converting from base 10 (or binary base 2) to decimal, here we convert from a base 26 system to decimal. At each character, multiply the current result by 26 and add the current character's integer value (`'A'` -> 1).
 - Dry run (columnTitle="AB"):
-  - char 'A' -> val=1 -> result = 0*26 + 1 = 1
-  - char 'B' -> val=2 -> result = 1*26 + 2 = 28
+  - char 'A' -> val=1 -> result = 0\*26 + 1 = 1
+  - char 'B' -> val=2 -> result = 1\*26 + 2 = 28
   - Result: 28
 
 ---
+
 ## Find Words That Can Be Formed by Characters (LeetCode 1160)
 
 [1160. Find Words That Can Be Formed by Characters](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/)
 
 > You are given an array of strings `words` and a string `chars`.
 > A string is **good** if it can be formed by characters from `chars` (each character can only be used once for **each** word in `words`).
-> Return *the sum of lengths of all good strings in words*.
+> Return _the sum of lengths of all good strings in words_.
 
 **Example 1:**
 **Input:** words = ["cat","bt","hat","tree"], chars = "atach"
@@ -1685,10 +1763,10 @@ class Solution:
         return res
 ```
 
-| Type  | Value          |
-| ----- | -------------- |
-| Time  | **O(N + M)**   |
-| Space | **O(1)**       |
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(N + M)** |
+| Space | **O(1)**     |
 
 - Approach: Count the frequency of each character in `chars`. For each word, check if its character frequencies are less than or equal to those in `chars`. If so, add the word's length to the total.
 - Dry run (words = ["cat","bt","hat","tree"], chars = "atach"):
@@ -1698,6 +1776,7 @@ class Solution:
   - "hat" counts: {h:1, a:1, t:1} <= chars counts -> good, res = 6
   - "tree" counts: {t:1, r:1, e:2} -> 'r', 'e' not in chars -> bad
   - Return 6
+
 ---
 
 ## Rearrange Characters to Make Target String (LeetCode 2287)
@@ -1705,7 +1784,7 @@ class Solution:
 [2287. Rearrange Characters to Make Target String](https://leetcode.com/problems/rearrange-characters-to-make-target-string/)
 
 > You are given two **0-indexed** strings `s` and `target`. You can take some letters from `s` and rearrange them to form new strings.
-> Return *the maximum number of copies of* `target` *that can be formed by taking letters from* `s` *and rearranging them.*
+> Return _the maximum number of copies of_ `target` _that can be formed by taking letters from_ `s` _and rearranging them._
 
 **Example 1:**
 **Input:** s = "ilovecodingonleetcode", target = "code"
@@ -1760,7 +1839,7 @@ class Solution:
             sf[ord(c) - ord('a')] += 1
         for c in target:
             tf[ord(c) - ord('a')] += 1
-        
+
         ans = float('inf')
         for c in target:
             idx = ord(c) - ord('a')
@@ -1780,4 +1859,88 @@ class Solution:
   - s count for 'd': 2, target count for 'd': 1 -> 2 // 1 = 2
   - s count for 'e': 4, target count for 'e': 1 -> 4 // 1 = 4
   - Minimum is 2.
+
 ---
+
+## Longest Palindromic Substring (LeetCode 5)
+
+[5. Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/)
+
+Given a string `s`, return *the longest* *palindromic* *substring* in `s`.
+
+**Example 1:**
+
+**Input:** s = "babad"
+**Output:** "bab"
+**Explanation:** "aba" is also a valid answer.
+
+**Example 2:**
+
+**Input:** s = "cbbd"
+**Output:** "bb"
+
+```java
+class Solution {
+    public String longestPalindrome(String s) {
+        if (s == null || s.length() == 0) {
+            return "";
+        }
+
+        int start = 0;
+        int end = 0;
+        for (int i = 0; i < s.length(); i++) {
+            int odd = expandAroundCenter(s, i, i);
+            int even = expandAroundCenter(s, i, i + 1);
+            int max_len = Math.max(odd, even);
+
+            if (max_len > end - start) {
+                start = i - (max_len - 1) / 2;
+                end = i + max_len / 2;
+            }
+        }
+        return s.substring(start, end + 1);
+    }
+
+    private int expandAroundCenter(String s, int left, int right) {
+        while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+            left--;
+            right++;
+        }
+        return right - left - 1;
+    }
+}
+```
+
+```python
+class Solution:
+    def longestPalindrome(self, s: str) -> str:
+        def expand(left, right):
+            while left >= 0 and right < len(s) and s[left] == s[right]:
+                left -= 1
+                right += 1
+            return right - left - 1
+
+        start = end = 0
+        for i in range(len(s)):
+            odd = expand(i, i)
+            even = expand(i, i + 1)
+            max_len = max(odd, even)
+            if max_len > end - start:
+                start = i - (max_len - 1) // 2
+                end = i + max_len // 2
+        return s[start:end + 1]
+```
+
+| Type  | Value      |
+| ----- | ---------- |
+| Time  | **O(n^2)** |
+| Space | **O(1)**   |
+
+- Approach: Expand Around Center. For each index, expand outward for both odd-length and even-length palindromes. Track the longest found.
+- Dry run (s = "babad"):
+  - i=0: odd=1 ("b"), even=0. max_len=1.
+  - i=1: odd=3 ("aba"), even=0. max_len=3. start=0, end=2.
+  - i=2: odd=3 ("bab"), even=0. max_len=3. No update (3 == 3-0).
+  - i=3: odd=1, even=0.
+  - i=4: odd=1, even=0.
+  - Result: s[0:3] = "bab"
