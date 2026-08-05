@@ -4,20 +4,20 @@
 | ----- | ---------- | ------------------------------------ | ------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Array | Easy       | Two Sum                              | Hash Map            | [Link](https://leetcode.com/problems/two-sum/)                              | [Solution](./Arrays.md#two-sum-leetcode-1)                           |
 | Array | Easy       | Best Time to Buy and Sell Stock      | Two Pointers        | [Link](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)      | [Solution](./Arrays.md#best-time-to-buy-and-sell-stock-leetcode-121) |
-| Array | Easy       | Contains Duplicate                       | Hash Set           | [Link](https://leetcode.com/problems/contains-duplicate/)                        | [Solution](./Arrays.md#contains-duplicate-leetcode-217) |
+| Array | Easy       | Contains Duplicate                   | Hash Set            | [Link](https://leetcode.com/problems/contains-duplicate/)                   | [Solution](./Arrays.md#contains-duplicate-leetcode-217)             |
 | Array | Medium     | Product of Array Except Self         | Prefix/Suffix       | [Link](https://leetcode.com/problems/product-of-array-except-self/)         | [Solution](./Arrays.md#product-of-array-except-self-leetcode-238)    |
 | Array | Medium     | Maximum Subarray                     | Kadane              | [Link](https://leetcode.com/problems/maximum-subarray/)                     | [Solution](./Arrays.md#maximum-subarray-leetcode-53)                 |
-| Array | Medium     | Maximum Product Subarray                 | Dynamic Programming | [Link](https://leetcode.com/problems/maximum-product-subarray/)                  | [Solution](./Arrays.md#maximum-product-subarray-leetcode-152) |
-| Array | Medium     | Find Minimum in Rotated Sorted Array     | Binary Search      | [Link](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)      | [Solution](./Arrays.md#find-minimum-in-rotated-sorted-array-leetcode-153) |
-| Array | Medium     | Search in Rotated Sorted Array       | Binary Search       | [Link](https://leetcode.com/problems/search-in-rotated-sorted-array/)       | [Solution](./Arrays.md#search-in-rotated-sorted-array-leetcode-33)   |
+| Array | Medium     | Maximum Product Subarray             | Dynamic Programming | [Link](https://leetcode.com/problems/maximum-product-subarray/)             | [Solution](./Arrays.md#maximum-product-subarray-leetcode-152)        |
+| Array | Medium     | Find Minimum in Rotated Sorted Array | Binary Search       | [Link](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | [Solution](./BinarySearch.md#find-minimum-in-rotated-sorted-array-leetcode-153) |
+| Array | Medium     | Search in Rotated Sorted Array       | Binary Search       | [Link](https://leetcode.com/problems/search-in-rotated-sorted-array/)       | [Solution](./BinarySearch.md#search-in-rotated-sorted-array-leetcode-33)   |
 | Array | Medium     | 3Sum                                 | Two Pointers        | [Link](https://leetcode.com/problems/3sum/)                                 | [Solution](./Arrays.md#3sum-leetcode-15)                             |
 
 ## Two Pointers
 
-| Topic        | Difficulty | Problem                   | Pattern      | Link                                                             | Solution                                                      |
-| ------------ | ---------- | ------------------------- | ------------ | ---------------------------------------------------------------- | ------------------------------------------------------------- |
+| Topic        | Difficulty | Problem                   | Pattern      | Link                                                              | Solution                                                      |
+| ------------ | ---------- | ------------------------- | ------------ | ----------------------------------------------------------------- | ------------------------------------------------------------- |
 | Two Pointers | Medium     | Container With Most Water | Two Pointers | [Link](https://leetcode.com/problems/container-with-most-water/) | [Solution](./Arrays.md#container-with-most-water-leetcode-11) |
-| Two Pointers | Easy       | Valid Palindrome          | Two Pointers | [Link](https://leetcode.com/problems/valid-palindrome/)          | [Solution](./Strings.md#valid-palindrome-leetcode-125)        |
+| Two Pointers | Easy       | Valid Palindrome          | Two Pointers | [Link](https://leetcode.com/problems/valid-palindrome/)           | [Solution](./Strings.md#valid-palindrome-leetcode-125)       |
 
 ## Binary / Bit Manipulation
 
@@ -27,7 +27,7 @@
 | Bit   | Easy       | Number of 1 Bits    | Bit Manipulation | [Link](https://leetcode.com/problems/number-of-1-bits/)    | [Solution](./BitManipulation.md#count-number-of-1s-leetcode-191)  |
 | Bit   | Easy       | Counting Bits       | Bit Manipulation | [Link](https://leetcode.com/problems/counting-bits/)       | [Solution](./BitManipulation.md#count-bits-leetcode-338)          |
 | Bit   | Easy       | Missing Number      | Bit Manipulation | [Link](https://leetcode.com/problems/missing-number/)      | [Solution](./Arrays.md#missing-number-leetcode-268)               |
-| Bit   | Easy       | Reverse Bits        | Bit Manipulation | [Link](https://leetcode.com/problems/reverse-bits/)        | [Solution](./BitManipulation.md#reverse-bits-leetcode-190)             |
+| Bit   | Easy       | Reverse Bits        | Bit Manipulation | [Link](https://leetcode.com/problems/reverse-bits/)        | [Solution](./BitManipulation.md#reverse-bits-leetcode-190)        |
 
 ## Backtracking
 
@@ -40,18 +40,18 @@
 
 ## Dynamic Programming
 
-| Topic               | Difficulty | Problem                        | Pattern            | Link                                                                  | Solution                                         |
-| ------------------- | ---------- | ------------------------------ | ------------------ | --------------------------------------------------------------------- | ------------------------------------------------ |
-| Dynamic Programming | Easy       | Climbing Stairs                | DP                 | [Link](https://leetcode.com/problems/climbing-stairs/)                | Coming Soon                                      |
-| Dynamic Programming | Medium     | Coin Change                    | DP                 | [Link](https://leetcode.com/problems/coin-change/)                    | Coming Soon                                      |
-| Dynamic Programming | Medium     | Longest Increasing Subsequence | DP + Binary Search | [Link](https://leetcode.com/problems/longest-increasing-subsequence/) | Coming Soon                                      |
-| Dynamic Programming | Medium     | Word Break                               | DP                 | [Link](https://leetcode.com/problems/word-break/)                                | [Solution](./Strings.md#word-break-leetcode-139-alternative-format) |
-| Dynamic Programming | Medium     | Longest Common Subsequence     | 2D DP              | [Link](https://leetcode.com/problems/longest-common-subsequence/)     | Coming Soon                                      |
-| Dynamic Programming | Medium     | House Robber                   | DP                 | [Link](https://leetcode.com/problems/house-robber/)                   | [Solution](./Arrays.md#house-robber-leetcode-198)                                      |
-| Dynamic Programming | Medium     | House Robber II                | DP                 | [Link](https://leetcode.com/problems/house-robber-ii/)                | [Solution](./Arrays.md#house-robber-ii-leetcode-213)                                      |
-| Dynamic Programming | Medium     | Decode Ways                    | DP                 | [Link](https://leetcode.com/problems/decode-ways/)                    | Coming Soon                                      |
-| Dynamic Programming | Medium     | Unique Paths                             | 2D DP              | [Link](https://leetcode.com/problems/unique-paths/)                              | [Solution](./DynamicProgramming.md#unique-paths-leetcode-62) |
-| Dynamic Programming | Medium     | Jump Game                      | Greedy / DP        | [Link](https://leetcode.com/problems/jump-game/)                      | [Solution](./Arrays.md#jump-game-leetcode-55)    |
+| Topic               | Difficulty | Problem                        | Pattern            | Link                                                                  | Solution                                                     |
+| ------------------- | ---------- | ------------------------------ | ------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Dynamic Programming | Easy       | Climbing Stairs                | DP                 | [Link](https://leetcode.com/problems/climbing-stairs/)                | Coming Soon                                                  |
+| Dynamic Programming | Medium     | Coin Change                    | DP                 | [Link](https://leetcode.com/problems/coin-change/)                    | Coming Soon                                                  |
+| Dynamic Programming | Medium     | Longest Increasing Subsequence | DP + Binary Search | [Link](https://leetcode.com/problems/longest-increasing-subsequence/) | Coming Soon                                                  |
+| Dynamic Programming | Medium     | Word Break                     | DP                 | [Link](https://leetcode.com/problems/word-break/)                    | [Solution](./DynamicProgramming.md#word-break-leetcode-139) |
+| Dynamic Programming | Medium     | Longest Common Subsequence     | 2D DP              | [Link](https://leetcode.com/problems/longest-common-subsequence/)     | Coming Soon                                                  |
+| Dynamic Programming | Medium     | House Robber                   | DP                 | [Link](https://leetcode.com/problems/house-robber/)                   | [Solution](./DynamicProgramming.md#house-robber-leetcode-198) |
+| Dynamic Programming | Medium     | House Robber II                | DP                 | [Link](https://leetcode.com/problems/house-robber-ii/)                | [Solution](./DynamicProgramming.md#house-robber-ii-leetcode-213) |
+| Dynamic Programming | Medium     | Decode Ways                    | DP                 | [Link](https://leetcode.com/problems/decode-ways/)                    | Coming Soon                                                  |
+| Dynamic Programming | Medium     | Unique Paths                   | 2D DP              | [Link](https://leetcode.com/problems/unique-paths/)                  | [Solution](./DynamicProgramming.md#unique-paths-leetcode-62) |
+| Dynamic Programming | Medium     | Jump Game                      | Greedy / DP        | [Link](https://leetcode.com/problems/jump-game/)                      | [Solution](./Arrays.md#jump-game-leetcode-55)               |
 
 ## Graph
 
@@ -68,31 +68,31 @@
 
 ## Heap
 
-| Topic | Difficulty | Problem                      | Pattern   | Link                                                                | Solution    |
-| ----- | ---------- | ---------------------------- | --------- | ------------------------------------------------------------------- | ----------- |
-| Heap  | Medium     | Top K Frequent Elements      | Heap      | [Link](https://leetcode.com/problems/top-k-frequent-elements/)      | Coming Soon |
-| Heap  | Hard       | Find Median from Data Stream | Two Heaps | [Link](https://leetcode.com/problems/find-median-from-data-stream/) | Coming Soon |
-| Heap  | Hard       | Merge k Sorted Lists         | Heap      | [Link](https://leetcode.com/problems/merge-k-sorted-lists/)         | Coming Soon |
+| Topic | Difficulty | Problem                      | Pattern   | Link                                                                | Solution                                                          |
+| ----- | ---------- | ---------------------------- | --------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Heap  | Medium     | Top K Frequent Elements      | Heap      | [Link](https://leetcode.com/problems/top-k-frequent-elements/)      | [Solution](./Arrays.md#top-k-frequent-elements-leetcode-347)      |
+| Heap  | Hard       | Find Median from Data Stream | Two Heaps | [Link](https://leetcode.com/problems/find-median-from-data-stream/) | Coming Soon                                                       |
+| Heap  | Hard       | Merge k Sorted Lists         | Heap      | [Link](https://leetcode.com/problems/merge-k-sorted-lists/)         | Coming Soon                                                       |
 
 ## Intervals
 
-| Topic     | Difficulty | Problem                   | Pattern   | Link                                                             | Solution    |
-| --------- | ---------- | ------------------------- | --------- | ---------------------------------------------------------------- | ----------- |
-| Intervals | Medium     | Insert Interval           | Intervals | [Link](https://leetcode.com/problems/insert-interval/)           | Coming Soon |
-| Intervals | Medium     | Merge Intervals                          | Intervals          | [Link](https://leetcode.com/problems/merge-intervals/)                           | [Solution](./Arrays.md#merge-intervals-leetcode-56) |
-| Intervals | Medium     | Non-overlapping Intervals | Intervals | [Link](https://leetcode.com/problems/non-overlapping-intervals/) | Coming Soon |
-| Intervals | Medium     | Meeting Rooms             | Intervals | [Link](https://leetcode.com/problems/meeting-rooms/)             | Coming Soon |
-| Intervals | Medium     | Meeting Rooms II          | Intervals | [Link](https://leetcode.com/problems/meeting-rooms-ii/)          | Coming Soon |
+| Topic     | Difficulty | Problem                   | Pattern   | Link                                                             | Solution                                             |
+| --------- | ---------- | ------------------------- | --------- | ---------------------------------------------------------------- | ---------------------------------------------------- |
+| Intervals | Medium     | Insert Interval           | Intervals | [Link](https://leetcode.com/problems/insert-interval/)           | Coming Soon                                          |
+| Intervals | Medium     | Merge Intervals           | Intervals | [Link](https://leetcode.com/problems/merge-intervals/)           | [Solution](./Arrays.md#merge-intervals-leetcode-56) |
+| Intervals | Medium     | Non-overlapping Intervals | Intervals | [Link](https://leetcode.com/problems/non-overlapping-intervals/) | Coming Soon                                          |
+| Intervals | Medium     | Meeting Rooms             | Intervals | [Link](https://leetcode.com/problems/meeting-rooms/)             | Coming Soon                                          |
+| Intervals | Medium     | Meeting Rooms II          | Intervals | [Link](https://leetcode.com/problems/meeting-rooms-ii/)          | Coming Soon                                          |
 
 ## Linked List
 
-| Topic       | Difficulty | Problem                          | Pattern             | Link                                                                    | Solution                                                                        |
-| ----------- | ---------- | -------------------------------- | ------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Linked List | Easy       | Reverse Linked List              | Linked List         | [Link](https://leetcode.com/problems/reverse-linked-list/)              | [Solution](./LinkedList.md#reverse-linked-list-leetcode-206)                    |
-| Linked List | Easy       | Merge Two Sorted Lists           | Linked List         | [Link](https://leetcode.com/problems/merge-two-sorted-lists/)           | [Solution](./LinkedList.md#merge-two-sorted-lists-leetcode-21)                  |
-| Linked List | Easy       | Linked List Cycle                | Fast & Slow Pointer | [Link](https://leetcode.com/problems/linked-list-cycle/)                | [Solution](./LinkedList.md#detect-cycle-in-linked-list-leetcode-141)            |
+| Topic       | Difficulty | Problem                          | Pattern             | Link                                                                    | Solution                                                                          |
+| ----------- | ---------- | -------------------------------- | ------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Linked List | Easy       | Reverse Linked List              | Linked List         | [Link](https://leetcode.com/problems/reverse-linked-list/)              | [Solution](./LinkedList.md#reverse-linked-list-leetcode-206)                      |
+| Linked List | Easy       | Merge Two Sorted Lists           | Linked List         | [Link](https://leetcode.com/problems/merge-two-sorted-lists/)           | [Solution](./LinkedList.md#merge-two-sorted-lists-leetcode-21)                    |
+| Linked List | Easy       | Linked List Cycle                | Fast & Slow Pointer | [Link](https://leetcode.com/problems/linked-list-cycle/)                | [Solution](./LinkedList.md#detect-cycle-in-linked-list-leetcode-141)              |
 | Linked List | Medium     | Remove Nth Node From End of List | Two Pointers        | [Link](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | [Solution](./LinkedList.md#remove-nth-node-from-end-of-linked-list-leetcode-19) |
-| Linked List | Medium     | Reorder List                     | Two Pointers        | [Link](https://leetcode.com/problems/reorder-list/)                     | [Solution](./LinkedList.md#reorder-list-leetcode-143)                                                                     |
+| Linked List | Medium     | Reorder List                     | Two Pointers        | [Link](https://leetcode.com/problems/reorder-list/)                     | [Solution](./LinkedList.md#reorder-list-leetcode-143)                            |
 
 ## Matrix
 
@@ -104,11 +104,11 @@
 
 ## Sliding Window
 
-| Topic          | Difficulty | Problem                                        | Pattern        | Link                                                                                  | Solution                                                                           |
-| -------------- | ---------- | ---------------------------------------------- | -------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Sliding Window | Medium     | Longest Substring Without Repeating Characters | Sliding Window | [Link](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | [Solution](./Strings.md#longest-substring-without-repeating-characters-leetcode-3) |
-| Sliding Window | Medium     | Longest Repeating Character Replacement        | Sliding Window | [Link](https://leetcode.com/problems/longest-repeating-character-replacement/)        | Coming Soon                                                                        |
-| Sliding Window | Hard       | Minimum Window Substring                       | Sliding Window | [Link](https://leetcode.com/problems/minimum-window-substring/)                       | Coming Soon                                                                        |
+| Topic          | Difficulty | Problem                                        | Pattern        | Link                                                                                  | Solution                                                                              |
+| -------------- | ---------- | ---------------------------------------------- | -------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Sliding Window | Medium     | Longest Substring Without Repeating Characters | Sliding Window | [Link](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | [Solution](./SlidingWindow.md#longest-substring-without-repeating-characters-leetcode-3) |
+| Sliding Window | Medium     | Longest Repeating Character Replacement        | Sliding Window | [Link](https://leetcode.com/problems/longest-repeating-character-replacement/)        | [Solution](./SlidingWindow.md#longest-repeating-character-replacement-leetcode-424) |
+| Sliding Window | Hard       | Minimum Window Substring                       | Sliding Window | [Link](https://leetcode.com/problems/minimum-window-substring/)                       | Coming Soon                                                                           |
 
 ## Stack
 
@@ -124,7 +124,7 @@
 | ------ | ---------- | ----------------------------- | --------------- | -------------------------------------------------------------------- | ------------------------------------------------------------ |
 | String | Easy       | Valid Anagram                 | Hash Map        | [Link](https://leetcode.com/problems/valid-anagram/)                 | [Solution](./Strings.md#anagram-leetcode-242)                |
 | String | Medium     | Group Anagrams                | Hash Map        | [Link](https://leetcode.com/problems/group-anagrams/)                | Coming Soon                                                  |
-| String | Medium     | Longest Palindromic Substring | DP/Two Pointers | [Link](https://leetcode.com/problems/longest-palindromic-substring/) | Coming Soon                                                  |
+| String | Medium     | Longest Palindromic Substring | DP/Two Pointers | [Link](https://leetcode.com/problems/longest-palindromic-substring/) | [Solution](./Strings.md#longest-palindromic-substring-leetcode-5) |
 | String | Medium     | Palindromic Substrings        | DP/Two Pointers | [Link](https://leetcode.com/problems/palindromic-substrings/)        | [Solution](./Strings.md#palindromic-substrings-leetcode-647) |
 | String | Medium     | Encode and Decode Strings     | String          | [Link](https://leetcode.com/problems/encode-and-decode-strings/)     | Coming Soon                                                  |
 
@@ -149,5 +149,5 @@
 | Tree  | Medium     | Subtree of Another Tree                                   | DFS     | [Link](https://leetcode.com/problems/subtree-of-another-tree/)                                   | [Solution](./Trees.md#subtree-of-another-tree-leetcode-571)           |
 | Tree  | Medium     | Construct Binary Tree from Preorder and Inorder Traversal | Tree    | [Link](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) | Coming Soon                                                           |
 | Tree  | Medium     | Kth Smallest Element in a BST                             | DFS     | [Link](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)                             | [Solution](./Trees.md#kth-smallest-element-in-a-bst-leetcode-230)     |
-| Tree  | Hard       | Binary Tree Maximum Path Sum                              | DFS     | [Link](https://leetcode.com/problems/binary-tree-maximum-path-sum/)                              | [Solution](./Trees.md#binary-tree-maximum-path-sum-leetcode-124)                                                           |
+| Tree  | Hard       | Binary Tree Maximum Path Sum                              | DFS     | [Link](https://leetcode.com/problems/binary-tree-maximum-path-sum/)                              | [Solution](./Trees.md#binary-tree-maximum-path-sum-leetcode-124)      |
 | Tree  | Hard       | Serialize and Deserialize Binary Tree                     | BFS/DFS | [Link](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)                     | Coming Soon                                                           |

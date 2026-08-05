@@ -27,19 +27,19 @@
 
 ```java
 class Solution {
-    public int uniquePaths(int m, int n) {
-        int dp[][] = new int[m][n];
-        for(int i=0;i<m;i++){
-            for(int j=0;j<n;j++){
-                if(i==0 || j==0){
-                    dp[i][j] = 1;
-                }else{
-                   dp[i][j] = dp[i-1][j] + dp[i][j-1];
-                }
-            }
-        }
-        return dp[m-1][n-1];
-    }
+    public int uniquePaths(int m, int n) {
+        int dp[][] = new int[m][n];
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(i==0 || j==0){
+                    dp[i][j] = 1;
+                }else{
+                   dp[i][j] = dp[i-1][j] + dp[i][j-1];
+                }
+            }
+        }
+        return dp[m-1][n-1];
+    }
 }
 ```
 
@@ -164,7 +164,9 @@ class Solution:
   - i=1 ('s'), j=2 ('a'): no match -> `min(dp[0][1], dp[1][1], dp[0][2]) + 1` = `min(1, 1, 2) + 1` = 2
   - i=2 ('e'), j=1 ('e'): match -> `dp[1][0]` = 1.
   - i=3 ('a'), j=2 ('a'): match -> inherits `dp[2][1]`, which eventually leads to optimal min distance 2.
+
 ---
+
 ## Word Break (LeetCode 139)
 
 [139. Word Break](https://leetcode.com/problems/word-break/)
@@ -297,3 +299,255 @@ class Solution:
   - i=3, j=4: 'a' != 'b' → max(dp[4][4], dp[3][3]) = 1
   - i=2, j=3: 'b' != 'a' → 1, j=4: 'b' == 'b' → 2 + dp[3][3] = 3
   - Continuing... dp[0][4] = 4
+
+---
+
+## Minimum Path Sum (LeetCode 64)
+
+[64. Minimum Path Sum](https://leetcode.com/problems/minimum-path-sum/)
+
+> Given a `m x n` `grid` filled with non-negative numbers, find a path from top left to bottom right, which minimizes the sum of all numbers along its path.
+
+**Note:** You can only move either down or right at any point in time.
+
+**Example 1:**
+
+![](https://assets.leetcode.com/uploads/2020/11/05/minpath.jpg)
+
+**Input:** grid = [[1,3,1],[1,5,1],[4,2,1]]
+**Output:** 7
+**Explanation:** Because the path 1 → 3 → 1 → 1 → 1 minimizes the sum.
+
+**Example 2:**
+
+**Input:** grid = [[1,2,3],[4,5,6]]
+**Output:** 12
+
+```java
+class Solution {
+    public int minPathSum(int[][] grid) {
+        int m = grid.length;
+        int n = grid[0].length;
+        for (int i = 1; i < m; i++) {
+            grid[i][0] += grid[i-1][0];
+        }
+        for (int j = 1; j < n; j++) {
+            grid[0][j] += grid[0][j-1];
+        }
+        
+        for (int i = 1; i < m; i++) {
+            for (int j = 1; j < n; j++) {
+                grid[i][j] += Math.min(grid[i-1][j], grid[i][j-1]);
+            }
+        }
+        return grid[m-1][n-1];
+    }
+}
+```
+
+```python
+class Solution:
+    def minPathSum(self, grid: List[List[int]]) -> int:
+        m, n = len(grid), len(grid[0])
+        for i in range(1, m):
+            grid[i][0] += grid[i - 1][0]
+        for j in range(1, n):
+            grid[0][j] += grid[0][j - 1]
+        for i in range(1, m):
+            for j in range(1, n):
+                grid[i][j] += min(grid[i - 1][j], grid[i][j - 1])
+        return grid[m - 1][n - 1]
+```
+
+| Type  | Value       |
+| ----- | ----------- |
+| Time  | **O(m\*n)** |
+| Space | **O(1)**    |
+
+- Approach: In-place DP. First accumulate costs along the first column and first row (since there's only one path to reach any cell in row 0 or column 0). Then for each remaining cell, the minimum path sum is the cell's value plus the minimum of the cell above and the cell to the left.
+- Dry run (grid = [[1,3,1],[1,5,1],[4,2,1]]):
+  - First column: grid[1][0]=1+1=2, grid[2][0]=2+4=6
+  - First row: grid[0][1]=1+3=4, grid[0][2]=4+1=5
+  - grid[1][1] = 5 + min(4, 2) = 7
+  - grid[1][2] = 1 + min(5, 7) = 6
+  - grid[2][1] = 2 + min(7, 6) = 8
+  - grid[2][2] = 1 + min(6, 8) = 7
+  - Return 7.
+
+---
+
+## Coin Change Ways (LeetCode 518)
+
+[518. Coin Change II](https://leetcode.com/problems/coin-change-ii/)
+
+> Given an integer array `coins` representing coins of different denominations and an integer `amount` representing a total amount of money, return the number of combinations that make up that amount.
+
+**Example:**
+
+**Input:** coins = [1, 2, 5], amount = 5
+**Output:** 4
+**Explanation:** There are 4 ways to make up amount 5: [5], [2,2,1], [2,1,1,1], [1,1,1,1,1].
+
+```java
+public class CoinChangeWays {
+    public static int countWays(int[] coins, int amount) {
+        int[] dp = new int[amount + 1];
+        dp[0] = 1;
+        for (int coin : coins) {
+            for (int i = coin; i <= amount; i++) {
+                dp[i] += dp[i - coin];
+            }
+        }
+        return dp[amount];
+    }
+}
+
+```
+
+```python
+class CoinChangeWays:
+    def countWays(self, coins: List[int], amount: int) -> int:
+        dp = [0] * (amount + 1)
+        dp[0] = 1
+        for coin in coins:
+            for i in range(coin, amount + 1):
+                dp[i] += dp[i - coin]
+        return dp[amount]
+```
+
+| Type  | Value              |
+| ----- | ------------------ |
+| Time  | **O(n \* amount)** |
+| Space | **O(amount)**      |
+
+- Approach: Use a 1D DP array where `dp[i]` represents the number of ways to make amount `i`. For each coin, iterate through all amounts from `coin` to `amount` and add `dp[i - coin]` to `dp[i]`.
+- Dry run (coins={1,2,5}, amount=5):
+  - start: [1,0,0,0,0,0]
+  - coin=1 → [1,1,1,1,1,1]
+  - coin=2 → [1,1,2,2,3,3]
+  - coin=5 → [1,1,2,2,3,4] → ways=4
+
+---
+
+## House Robber (LeetCode 198)
+
+[198. House Robber](https://leetcode.com/problems/house-robber/)
+
+> You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, the only constraint stopping you from robbing each of them is that adjacent houses have security systems connected and it will automatically contact the police if two adjacent houses were broken into on the same night.
+> Given an integer array `nums` representing the amount of money of each house, return the maximum amount of money you can rob tonight without alerting the police.
+
+**Example 1:**
+**Input:** nums = [1,2,3,1]
+**Output:** 4
+
+**Example 2:**
+**Input:** nums = [2,7,9,3,1]
+**Output:** 12
+
+```java
+class Solution {
+    public int rob(int[] nums) {
+        int prevRob = 0;
+        int maxRob = 0;
+        for (int curVal : nums) {
+            int temp = Math.max(maxRob, prevRob + curVal);
+            prevRob = maxRob;
+            maxRob = temp;
+        }
+        return maxRob;
+    }
+}
+```
+
+```python
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+        prev_rob = max_rob = 0
+        for cur_val in nums:
+            temp = max(max_rob, prev_rob + cur_val)
+            prev_rob = max_rob
+            max_rob = temp
+        return max_rob
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Dynamic Programming. For each house, we decide to either rob it (adding its value to the maximum amount robbed prior to the previous house) or not rob it (keeping the maximum amount robbed up to the previous house).
+- Dry run (nums=[1,2,3,1]):
+  - 1 -> temp=max(0, 0+1)=1, prev=0, max=1
+  - 2 -> temp=max(1, 0+2)=2, prev=1, max=2
+  - 3 -> temp=max(2, 1+3)=4, prev=2, max=4
+  - 1 -> temp=max(4, 2+1)=4, prev=4, max=4
+  - Result: 4
+
+---
+
+## House Robber II (LeetCode 213)
+
+[213. House Robber II](https://leetcode.com/problems/house-robber-ii/)
+
+> You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed. All houses at this place are arranged in a circle. That means the first house is the neighbor of the last one. Meanwhile, adjacent houses have a security system connected, and it will automatically contact the police if two adjacent houses were broken into on the same night.
+> Given an integer array `nums` representing the amount of money of each house, return the maximum amount of money you can rob tonight without alerting the police.
+
+**Example 1:**
+**Input:** nums = [2,3,2]
+**Output:** 3
+
+**Example 2:**
+**Input:** nums = [1,2,3,1]
+**Output:** 4
+
+**Example 3:**
+**Input:** nums = [1,2,3]
+**Output:** 3
+
+```java
+class Solution {
+    public int rob(int[] nums) {
+        if (nums.length == 1) return nums[0];
+        return Math.max(robber(nums, 0, nums.length - 2), robber(nums, 1, nums.length - 1));
+    }
+    public int robber(int n[], int s, int e) {
+        int prev_rob = 0;
+        int max_rob = 0;
+        int temp = 0;
+        for (int i = s; i <= e; i++){
+            temp = Math.max(max_rob, prev_rob + n[i]);
+            prev_rob = max_rob;
+            max_rob = temp;
+        }
+        return max_rob;
+    }
+}
+```
+
+```python
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+        if len(nums) == 1:
+            return nums[0]
+            
+        def robber(s, e):
+            prev_rob = max_rob = 0
+            for i in range(s, e + 1):
+                temp = max(max_rob, prev_rob + nums[i])
+                prev_rob = max_rob
+                max_rob = temp
+            return max_rob
+            
+        return max(robber(0, len(nums) - 2), robber(1, len(nums) - 1))
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Since the houses are in a circle, we can't rob both the first and the last house. Thus, we solve the basic House Robber problem twice: once from house 0 to n-2, and once from house 1 to n-1. We return the maximum of these two results.
+- Dry run (nums=[2,3,2]):
+  - robber(0, 1) -> input [2,3] -> max=3
+  - robber(1, 2) -> input [3,2] -> max=3
+  - max(3, 3) = 3

@@ -871,3 +871,74 @@ class Solution:
   - dfs(2) -> left=0, right=0, max=0. returns 1.
   - dfs(1) -> left=1, right=0. max=max(0, 1+0)=1. returns 2.
   - Global max is 1.
+
+---
+
+## N-ary Tree Level Order Traversal (LeetCode 429)
+
+[429. N-ary Tree Level Order Traversal](https://leetcode.com/problems/n-ary-tree-level-order-traversal/)
+
+> Given an n-ary tree, return the level order traversal of its nodes' values.
+
+**Example 1:**
+**Input:** root = [1,null,3,2,4,null,5,6]
+**Output:** [[1],[3,2,4],[5,6]]
+
+**Example 2:**
+**Input:** root = [1,null,2,3,4,5,null,null,6,7,null,8,null,9,10,null,null,11,null,12,null,13,null,null,14]
+**Output:** [[1],[2,3,4,5],[6,7,8,9,10],[11,12,13],[14]]
+
+```java
+import java.util.*;
+class Solution {
+    public List<List<Integer>> levelOrder(Node root) {
+        List<List<Integer>> result = new ArrayList<>();
+        if (root == null) return result;
+        Queue<Node> queue = new LinkedList<>();
+        queue.add(root);
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            List<Integer> level = new ArrayList<>();
+            for (int i = 0; i < size; i++) {
+                Node node = queue.poll();
+                level.add(node.val);
+                for (Node child : node.children) {
+                    queue.add(child);
+                }
+            }
+            result.add(level);
+        }
+        return result;
+    }
+}
+```
+
+```python
+class Solution:
+    def levelOrder(self, root: 'Node') -> List[List[int]]:
+        if not root:
+            return []
+        result = []
+        queue = [root]
+        while queue:
+            level = []
+            next_queue = []
+            for node in queue:
+                level.append(node.val)
+                for child in node.children:
+                    next_queue.append(child)
+            result.append(level)
+            queue = next_queue
+        return result
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(n)** |
+
+- Approach: BFS using a queue. Process all nodes at the current level before moving to the next level.
+- Dry run (root = [1,null,3,2,4,null,5,6]):
+  - Level 0: queue=[1]. Process 1, add children 3,2,4. result=[[1]]
+  - Level 1: queue=[3,2,4]. Process all, add children of 3 (5,6). result=[[1],[3,2,4]]
+  - Level 2: queue=[5,6]. Process all. result=[[1],[3,2,4],[5,6]]
