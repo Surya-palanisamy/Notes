@@ -42,11 +42,11 @@
 
 | Topic               | Difficulty | Problem                        | Pattern            | Link                                                                  | Solution                                                     |
 | ------------------- | ---------- | ------------------------------ | ------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Dynamic Programming | Easy       | Climbing Stairs                | DP                 | [Link](https://leetcode.com/problems/climbing-stairs/)                | Coming Soon                                                  |
+| Dynamic Programming | Easy       | Climbing Stairs                | DP                 | [Link](https://leetcode.com/problems/climbing-stairs/)                | [Solution](./DynamicProgramming.md#climbing-stairs-leetcode-70) |
 | Dynamic Programming | Medium     | Coin Change                    | DP                 | [Link](https://leetcode.com/problems/coin-change/)                    | Coming Soon                                                  |
 | Dynamic Programming | Medium     | Longest Increasing Subsequence | DP + Binary Search | [Link](https://leetcode.com/problems/longest-increasing-subsequence/) | Coming Soon                                                  |
 | Dynamic Programming | Medium     | Word Break                     | DP                 | [Link](https://leetcode.com/problems/word-break/)                    | [Solution](./DynamicProgramming.md#word-break-leetcode-139) |
-| Dynamic Programming | Medium     | Longest Common Subsequence     | 2D DP              | [Link](https://leetcode.com/problems/longest-common-subsequence/)     | Coming Soon                                                  |
+| Dynamic Programming | Medium     | Longest Common Subsequence     | 2D DP              | [Link](https://leetcode.com/problems/longest-common-subsequence/)     | [Solution](./DynamicProgramming.md#longest-common-subsequence-leetcode-1143) |
 | Dynamic Programming | Medium     | House Robber                   | DP                 | [Link](https://leetcode.com/problems/house-robber/)                   | [Solution](./DynamicProgramming.md#house-robber-leetcode-198) |
 | Dynamic Programming | Medium     | House Robber II                | DP                 | [Link](https://leetcode.com/problems/house-robber-ii/)                | [Solution](./DynamicProgramming.md#house-robber-ii-leetcode-213) |
 | Dynamic Programming | Medium     | Decode Ways                    | DP                 | [Link](https://leetcode.com/problems/decode-ways/)                    | Coming Soon                                                  |

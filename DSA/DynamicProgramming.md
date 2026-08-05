@@ -551,3 +551,139 @@ class Solution:
   - robber(0, 1) -> input [2,3] -> max=3
   - robber(1, 2) -> input [3,2] -> max=3
   - max(3, 3) = 3
+
+---
+
+## Climbing Stairs (LeetCode 70)
+
+[70. Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)
+
+> You are climbing a staircase. It takes `n` steps to reach the top.
+>
+> Each time you can either climb `1` or `2` steps. In how many distinct ways can you climb to the top?
+
+**Example 1:**
+**Input:** n = 2
+**Output:** 2
+**Explanation:** There are two ways to climb to the top.
+1. 1 step + 1 step
+2. 2 steps
+
+**Example 2:**
+**Input:** n = 3
+**Output:** 3
+**Explanation:** There are three ways to climb to the top.
+1. 1 step + 1 step + 1 step
+2. 1 step + 2 steps
+3. 2 steps + 1 step
+
+```java
+class Solution {
+    public int climbStairs(int n) {
+        if (n <= 2) return n;
+        int prev2 = 1, prev1 = 2;
+        for (int i = 3; i <= n; i++) {
+            int curr = prev1 + prev2;
+            prev2 = prev1;
+            prev1 = curr;
+        }
+        return prev1;
+    }
+}
+```
+
+```python
+class Solution:
+    def climbStairs(self, n: int) -> int:
+        if n <= 2:
+            return n
+        prev2, prev1 = 1, 2
+        for _ in range(3, n + 1):
+            curr = prev1 + prev2
+            prev2 = prev1
+            prev1 = curr
+        return prev1
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Space-optimized DP. `dp[i] = dp[i-1] + dp[i-2]`. Track only the last two values.
+- Dry run (n = 4):
+  - n=1 -> 1, n=2 -> 2
+  - i=3: curr = 2 + 1 = 3, prev2=2, prev1=3
+  - i=4: curr = 3 + 2 = 5, prev2=3, prev1=5
+  - Return 5
+
+---
+
+## Longest Common Subsequence (LeetCode 1143)
+
+[1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)
+
+> Given two strings `text1` and `text2`, return _the length of their longest **common subsequence**_. If there is no **common subsequence**, return `0`.
+>
+> A **subsequence** of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.
+
+**Example 1:**
+**Input:** text1 = "abcde", text2 = "ace"
+**Output:** 3
+**Explanation:** The longest common subsequence is "ace" and its length is 3.
+
+**Example 2:**
+**Input:** text1 = "abc", text2 = "abc"
+**Output:** 3
+**Explanation:** The longest common subsequence is "abc" and its length is 3.
+
+**Example 3:**
+**Input:** text1 = "abc", text2 = "def"
+**Output:** 0
+**Explanation:** There is no such common subsequence, so the result is 0.
+
+```java
+class Solution {
+    public int longestCommonSubsequence(String text1, String text2) {
+        int m = text1.length(), n = text2.length();
+        int[][] dp = new int[m + 1][n + 1];
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                if (text1.charAt(i - 1) == text2.charAt(j - 1)) {
+                    dp[i][j] = 1 + dp[i - 1][j - 1];
+                } else {
+                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                }
+            }
+        }
+        return dp[m][n];
+    }
+}
+```
+
+```python
+class Solution:
+    def longestCommonSubsequence(self, text1: str, text2: str) -> int:
+        m, n = len(text1), len(text2)
+        dp = [[0] * (n + 1) for _ in range(m + 1)]
+        for i in range(1, m + 1):
+            for j in range(1, n + 1):
+                if text1[i - 1] == text2[j - 1]:
+                    dp[i][j] = 1 + dp[i - 1][j - 1]
+                else:
+                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+        return dp[m][n]
+```
+
+| Type  | Value       |
+| ----- | ----------- |
+| Time  | **O(m\*n)** |
+| Space | **O(m\*n)** |
+
+- Approach: 2D Dynamic Programming. If characters match `text1[i-1] == text2[j-1]`, `dp[i][j] = 1 + dp[i-1][j-1]`. Otherwise `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`.
+- Dry run (text1 = "abcde", text2 = "ace"):
+  - i=1 ('a'), j=1 ('a'): match -> dp[1][1] = 1 + dp[0][0] = 1
+  - i=2 ('b'), j=1 ('a'): no match -> max(dp[1][1], dp[2][0]) = 1
+  - i=3 ('c'), j=2 ('c'): match -> dp[3][2] = 1 + dp[2][1] = 2
+  - i=5 ('e'), j=3 ('e'): match -> dp[5][3] = 1 + dp[4][2] = 3
+  - Returns 3
