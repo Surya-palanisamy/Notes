@@ -58,6 +58,168 @@ class Solution:
 
 ---
 
+## Find First and Last Position of Element in Sorted Array (LeetCode 34)
+
+[34. Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/)
+
+> Given an array of integers `nums` sorted in non-decreasing order, find the starting and ending position of a given `target` value.
+> If `target` is not found in the array, return `[-1, -1]`.
+> You must write an algorithm with `O(log n)` runtime complexity.
+
+**Example 1:**
+**Input:** nums = [5,7,7,8,8,10], target = 8
+**Output:** [3,4]
+
+**Example 2:**
+**Input:** nums = [5,7,7,8,8,10], target = 6
+**Output:** [-1,-1]
+
+**Example 3:**
+**Input:** nums = [], target = 0
+**Output:** [-1,-1]
+
+```java
+class Solution {
+    public int[] searchRange(int[] nums, int target) {
+        return new int[]{find(nums, target, true), find(nums, target, false)};
+    }
+
+    private int find(int[] nums, int target, boolean isFirst) {
+        int left = 0, right = nums.length - 1;
+        int ans = -1;
+
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            if (nums[mid] == target) {
+                ans = mid;
+                if (isFirst) {
+                    right = mid - 1; 
+                } else {
+                    left = mid + 1;  
+                }
+            } else if (nums[mid] < target) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+
+        return ans;
+    }
+}
+```
+
+```python
+class Solution:
+    def searchRange(self, nums: List[int], target: int) -> List[int]:
+        def find(is_first):
+            left, right = 0, len(nums) - 1
+            ans = -1
+            while left <= right:
+                mid = (left + right) // 2
+                if nums[mid] == target:
+                    ans = mid
+                    if is_first:
+                        right = mid - 1
+                    else:
+                        left = mid + 1
+                elif nums[mid] < target:
+                    left = mid + 1
+                else:
+                    right = mid - 1
+            return ans
+        
+        return [find(True), find(False)]
+```
+
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(log n)** |
+| Space | **O(1)**     |
+
+- Approach: Perform two separate binary searches. One to find the first occurrence (when target is found, update answer and search left) and one to find the last occurrence (when target is found, update answer and search right).
+- Dry run (nums=[5,7,7,8,8,10], target=8):
+  - First target binary search: target 8 found at index 4 -> ans=4, go left. Found at index 3 -> ans=3, go left. Finish at 3.
+  - Second target binary search: target 8 found at index 3 -> ans=3, go right. Found at index 4 -> ans=4, go right. Finish at 4.
+  - Return [3,4].
+
+---
+
+## Find Minimum in Rotated Sorted Array (LeetCode 153)
+
+[153. Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)
+
+Suppose an array of length `n` sorted in ascending order is **rotated** between `1` and `n` times. For example, the array `nums = [0,1,2,4,5,6,7]` might become:
+
+- `[4,5,6,7,0,1,2]` if it was rotated `4` times.
+- `[0,1,2,4,5,6,7]` if it was rotated `7` times.
+
+Notice that **rotating** an array `[a[0], a[1], a[2], ..., a[n-1]]` 1 time results in the array `[a[n-1], a[0], a[1], a[2], ..., a[n-2]]`.
+
+Given the sorted rotated array `nums` of **unique** elements, return _the minimum element of this array_.
+
+You must write an algorithm that runs in `O(log n) time`.
+
+**Example 1:**
+
+**Input:** nums = [3,4,5,1,2]
+**Output:** 1
+**Explanation:** The original array was [1,2,3,4,5] rotated 3 times.
+
+**Example 2:**
+
+**Input:** nums = [4,5,6,7,0,1,2]
+**Output:** 0
+**Explanation:** The original array was [0,1,2,4,5,6,7] and it was rotated 4 times.
+
+**Example 3:**
+
+**Input:** nums = [11,13,15,17]
+**Output:** 11
+**Explanation:** The original array was [11,13,15,17] and it was rotated 4 times.
+```java
+class Solution {
+    public int findMin(int[] nums) {
+        int s = 0;
+        int e = nums.length - 1;
+        while (s < e) {
+            int m = s + (e - s) / 2;
+            if (nums[m] <= nums[e]) {
+                e = m;
+            } else
+                s = m + 1;
+        }
+        return nums[s];
+    }
+}
+```
+
+```python
+class Solution:
+    def findMin(self, nums: List[int]) -> int:
+        s, e = 0, len(nums) - 1
+        while s < e:
+            m = s + (e - s) // 2
+            if nums[m] <= nums[e]:
+                e = m
+            else:
+                s = m + 1
+        return nums[s]
+```
+
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(log n)** |
+| Space | **O(1)**     |
+
+- Approach: Binary search focusing on the strictly increasing portion vs drop.
+- Dry run (nums=[3,4,5,1,2]):
+  - m=2 (5) > nums[e] (2) -> s=3
+  - m=3 (1) <= nums[e] (2) -> e=3
+  - s=e=3 -> returns nums[3] = 1.
+
+---
+
 ## Search in Rotated Sorted Array (LeetCode 33)
 
 [33. Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/)
@@ -234,148 +396,6 @@ class Solution:
 
 ---
 
-## Find Minimum in Rotated Sorted Array (LeetCode 153)
-
-[153. Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)
-
-Suppose an array of length `n` sorted in ascending order is **rotated** between `1` and `n` times. For example, the array `nums = [0,1,2,4,5,6,7]` might become:
-
-- `[4,5,6,7,0,1,2]` if it was rotated `4` times.
-- `[0,1,2,4,5,6,7]` if it was rotated `7` times.
-
-Notice that **rotating** an array `[a[0], a[1], a[2], ..., a[n-1]]` 1 time results in the array `[a[n-1], a[0], a[1], a[2], ..., a[n-2]]`.
-
-Given the sorted rotated array `nums` of **unique** elements, return _the minimum element of this array_.
-
-You must write an algorithm that runs in `O(log n) time`.
-
-**Example 1:**
-
-**Input:** nums = [3,4,5,1,2]
-**Output:** 1
-**Explanation:** The original array was [1,2,3,4,5] rotated 3 times.
-
-**Example 2:**
-
-**Input:** nums = [4,5,6,7,0,1,2]
-**Output:** 0
-**Explanation:** The original array was [0,1,2,4,5,6,7] and it was rotated 4 times.
-
-**Example 3:**
-
-**Input:** nums = [11,13,15,17]
-**Output:** 11
-**Explanation:** The original array was [11,13,15,17] and it was rotated 4 times.
-```java
-class Solution {
-    public int findMin(int[] nums) {
-        int s = 0;
-        int e = nums.length - 1;
-        while (s < e) {
-            int m = s + (e - s) / 2;
-            if (nums[m] <= nums[e]) {
-                e = m;
-            } else
-                s = m + 1;
-        }
-        return nums[s];
-    }
-}
-```
-
-```python
-class Solution:
-    def findMin(self, nums: List[int]) -> int:
-        s, e = 0, len(nums) - 1
-        while s < e:
-            m = s + (e - s) // 2
-            if nums[m] <= nums[e]:
-                e = m
-            else:
-                s = m + 1
-        return nums[s]
-```
-
-| Type  | Value        |
-| ----- | ------------ |
-| Time  | **O(log n)** |
-| Space | **O(1)**     |
-
-- Approach: Binary search focusing on the strictly increasing portion vs drop.
-- Dry run (nums=[3,4,5,1,2]):
-  - m=2 (5) > nums[e] (2) -> s=3
-  - m=3 (1) <= nums[e] (2) -> e=3
-  - s=e=3 -> returns nums[3] = 1.
-
----
-
-## Binary Search Return First Index (GeeksforGeeks)
-
-[Find first and last positions of an element in a sorted array](https://www.geeksforgeeks.org/find-first-and-last-positions-of-an-element-in-a-sorted-array/)
-
-> Given a sorted array, do a binary search to find the very first index of the target. Return -1 if not found.
-
-**Example 1:**
-**Input:** arr = [1,2,2,2,3], t = 2
-**Output:** 1
-
-```java
-class Solution {
-    public int binarysearch(int[] arr, int t) {
-        int l = 0, r = arr.length - 1;
-        int ans = -1;
-
-        while (l <= r) {
-            int m = l + (r - l) / 2;
-
-            if (arr[m] == t) {
-                ans = m;
-                r = m - 1;
-            }
-            else if (arr[m] < t) {
-                l = m + 1;
-            }
-            else {
-                r = m - 1;
-            }
-        }
-
-        return ans;
-    }
-}
-```
-
-```python
-class Solution:
-    def binarysearch(self, arr: List[int], t: int) -> int:
-        l, r = 0, len(arr) - 1
-        ans = -1
-        while l <= r:
-            m = l + (r - l) // 2
-            if arr[m] == t:
-                ans = m
-                r = m - 1
-            elif arr[m] < t:
-                l = m + 1
-            else:
-                r = m - 1
-        return ans
-```
-
-| Type  | Value        |
-| ----- | ------------ |
-| Time  | **O(log n)** |
-| Space | **O(1)**     |
-
-- Approach: Standard binary search, but when the target is found, update the answer and continue searching in the left half to find an earlier occurrence.
-- Dry run (arr=[1,2,2,2,3], t=2):
-  - l=0, r=4. m=2. arr[2]=2 == 2 -> ans=2, r=1.
-  - l=0, r=1. m=0. arr[0]=1 < 2 -> l=1.
-  - l=1, r=1. m=1. arr[1]=2 == 2 -> ans=1, r=0.
-  - loops ends. Answer is 1.
-
----
-
 ## Kth Missing Positive Number (LeetCode 1539)
 
 [1539. Kth Missing Positive Number](https://leetcode.com/problems/kth-missing-positive-number/)
@@ -437,93 +457,6 @@ class Solution:
   - l=3, r=4. mid=3, val=7. Missing till mid: 7 - (3+1) = 3 < 5 -> l=4
   - l=4, r=4. mid=4, val=11. Missing till mid: 11 - (4+1) = 6 >= 5 -> r=3
   - Loop ends. Return l + k = 4 + 5 = 9.
-
----
-
-## Find First and Last Position of Element in Sorted Array (LeetCode 34)
-
-[34. Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/)
-
-> Given an array of integers `nums` sorted in non-decreasing order, find the starting and ending position of a given `target` value.
-> If `target` is not found in the array, return `[-1, -1]`.
-> You must write an algorithm with `O(log n)` runtime complexity.
-
-**Example 1:**
-**Input:** nums = [5,7,7,8,8,10], target = 8
-**Output:** [3,4]
-
-**Example 2:**
-**Input:** nums = [5,7,7,8,8,10], target = 6
-**Output:** [-1,-1]
-
-**Example 3:**
-**Input:** nums = [], target = 0
-**Output:** [-1,-1]
-
-```java
-class Solution {
-    public int[] searchRange(int[] nums, int target) {
-        return new int[]{find(nums, target, true), find(nums, target, false)};
-    }
-
-    private int find(int[] nums, int target, boolean isFirst) {
-        int left = 0, right = nums.length - 1;
-        int ans = -1;
-
-        while (left <= right) {
-            int mid = (left + right) / 2;
-            if (nums[mid] == target) {
-                ans = mid;
-                if (isFirst) {
-                    right = mid - 1; 
-                } else {
-                    left = mid + 1;  
-                }
-            } else if (nums[mid] < target) {
-                left = mid + 1;
-            } else {
-                right = mid - 1;
-            }
-        }
-
-        return ans;
-    }
-}
-```
-
-```python
-class Solution:
-    def searchRange(self, nums: List[int], target: int) -> List[int]:
-        def find(is_first):
-            left, right = 0, len(nums) - 1
-            ans = -1
-            while left <= right:
-                mid = (left + right) // 2
-                if nums[mid] == target:
-                    ans = mid
-                    if is_first:
-                        right = mid - 1
-                    else:
-                        left = mid + 1
-                elif nums[mid] < target:
-                    left = mid + 1
-                else:
-                    right = mid - 1
-            return ans
-        
-        return [find(True), find(False)]
-```
-
-| Type  | Value        |
-| ----- | ------------ |
-| Time  | **O(log n)** |
-| Space | **O(1)**     |
-
-- Approach: Perform two separate binary searches. One to find the first occurrence (when target is found, update answer and search left) and one to find the last occurrence (when target is found, update answer and search right).
-- Dry run (nums=[5,7,7,8,8,10], target=8):
-  - First target binary search: target 8 found at index 4 -> ans=4, go left. Found at index 3 -> ans=3, go left. Finish at 3.
-  - Second target binary search: target 8 found at index 3 -> ans=3, go right. Found at index 4 -> ans=4, go right. Finish at 4.
-  - Return [3,4].
 
 ---
 
@@ -613,6 +546,75 @@ class Solution:
 
 ---
 
+## Find Peak Element (LeetCode 162)
+
+[162. Find Peak Element](https://leetcode.com/problems/find-peak-element/)
+
+> A peak element is an element that is strictly greater than its neighbors.
+>
+> Given a **0-indexed** integer array `nums`, find a peak element, and return its index. If the array contains multiple peaks, return the index to **any of the peaks**.
+>
+> You may imagine that `nums[-1] = nums[n] = -∞`. In other words, an element is always considered to be strictly greater than a neighbor that is outside the array.
+>
+> You must write an algorithm that runs in `O(log n)` time.
+
+**Example 1:**
+
+**Input:** nums = [1,2,3,1]
+**Output:** 2
+**Explanation:** 3 is a peak element and your function should return the index number 2.
+
+**Example 2:**
+
+**Input:** nums = [1,2,1,3,5,6,4]
+**Output:** 5
+**Explanation:** Your function can return either index number 1 where the peak element is 2, or index number 5 where the peak element is 6.
+
+```java
+class Solution {
+    public int findPeakElement(int[] nums) {
+        int left = 0;
+        int right = nums.length - 1;
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] > nums[mid + 1]) {
+                right = mid;
+            } else {
+                left = mid + 1;
+            }
+        }
+        return left;
+    }
+}
+```
+
+```python
+class Solution:
+    def findPeakElement(self, nums: List[int]) -> int:
+        left = 0
+        right = len(nums) - 1
+        while left < right:
+            mid = left + (right - left) // 2
+            if nums[mid] > nums[mid + 1]:
+                right = mid
+            else:
+                left = mid + 1
+        return left
+```
+
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(log n)** |
+| Space | **O(1)**     |
+
+- Approach: Use binary search. If `nums[mid] > nums[mid + 1]`, a peak must exist on the left side (inclusive of `mid`), so set `right = mid`. Otherwise, a peak must exist on the right side, so set `left = mid + 1`.
+- Dry run (nums = [1,2,3,1]):
+  - left=0, right=3. mid=1. nums[1]=2 < nums[2]=3 -> left = mid + 1 = 2.
+  - left=2, right=3. mid=2. nums[2]=3 > nums[3]=1 -> right = mid = 2.
+  - left == right -> return left = 2.
+
+---
+
 ## Search a 2D Matrix (LeetCode 74)
 
 [74. Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/)
@@ -698,70 +700,3 @@ class Solution:
   - 3 == 3 -> return true.
 
 ---
-
-## Find Peak Element (LeetCode 162)
-
-[162. Find Peak Element](https://leetcode.com/problems/find-peak-element/)
-
-> A peak element is an element that is strictly greater than its neighbors.
->
-> Given a **0-indexed** integer array `nums`, find a peak element, and return its index. If the array contains multiple peaks, return the index to **any of the peaks**.
->
-> You may imagine that `nums[-1] = nums[n] = -∞`. In other words, an element is always considered to be strictly greater than a neighbor that is outside the array.
->
-> You must write an algorithm that runs in `O(log n)` time.
-
-**Example 1:**
-
-**Input:** nums = [1,2,3,1]
-**Output:** 2
-**Explanation:** 3 is a peak element and your function should return the index number 2.
-
-**Example 2:**
-
-**Input:** nums = [1,2,1,3,5,6,4]
-**Output:** 5
-**Explanation:** Your function can return either index number 1 where the peak element is 2, or index number 5 where the peak element is 6.
-
-```java
-class Solution {
-    public int findPeakElement(int[] nums) {
-        int left = 0;
-        int right = nums.length - 1;
-        while (left < right) {
-            int mid = left + (right - left) / 2;
-            if (nums[mid] > nums[mid + 1]) {
-                right = mid;
-            } else {
-                left = mid + 1;
-            }
-        }
-        return left;
-    }
-}
-```
-
-```python
-class Solution:
-    def findPeakElement(self, nums: List[int]) -> int:
-        left = 0
-        right = len(nums) - 1
-        while left < right:
-            mid = left + (right - left) // 2
-            if nums[mid] > nums[mid + 1]:
-                right = mid
-            else:
-                left = mid + 1
-        return left
-```
-
-| Type  | Value        |
-| ----- | ------------ |
-| Time  | **O(log n)** |
-| Space | **O(1)**     |
-
-- Approach: Use binary search. If `nums[mid] > nums[mid + 1]`, a peak must exist on the left side (inclusive of `mid`), so set `right = mid`. Otherwise, a peak must exist on the right side, so set `left = mid + 1`.
-- Dry run (nums = [1,2,3,1]):
-  - left=0, right=3. mid=1. nums[1]=2 < nums[2]=3 -> left = mid + 1 = 2.
-  - left=2, right=3. mid=2. nums[2]=3 > nums[3]=1 -> right = mid = 2.
-  - left == right -> return left = 2.

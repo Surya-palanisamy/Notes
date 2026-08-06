@@ -70,6 +70,80 @@ class Solution:
 
 ---
 
+## Minimum Path Sum (LeetCode 64)
+
+[64. Minimum Path Sum](https://leetcode.com/problems/minimum-path-sum/)
+
+> Given a `m x n` `grid` filled with non-negative numbers, find a path from top left to bottom right, which minimizes the sum of all numbers along its path.
+
+**Note:** You can only move either down or right at any point in time.
+
+**Example 1:**
+
+![](https://assets.leetcode.com/uploads/2020/11/05/minpath.jpg)
+
+**Input:** grid = [[1,3,1],[1,5,1],[4,2,1]]
+**Output:** 7
+**Explanation:** Because the path 1 → 3 → 1 → 1 → 1 minimizes the sum.
+
+**Example 2:**
+
+**Input:** grid = [[1,2,3],[4,5,6]]
+**Output:** 12
+
+```java
+class Solution {
+    public int minPathSum(int[][] grid) {
+        int m = grid.length;
+        int n = grid[0].length;
+        for (int i = 1; i < m; i++) {
+            grid[i][0] += grid[i-1][0];
+        }
+        for (int j = 1; j < n; j++) {
+            grid[0][j] += grid[0][j-1];
+        }
+        
+        for (int i = 1; i < m; i++) {
+            for (int j = 1; j < n; j++) {
+                grid[i][j] += Math.min(grid[i-1][j], grid[i][j-1]);
+            }
+        }
+        return grid[m-1][n-1];
+    }
+}
+```
+
+```python
+class Solution:
+    def minPathSum(self, grid: List[List[int]]) -> int:
+        m, n = len(grid), len(grid[0])
+        for i in range(1, m):
+            grid[i][0] += grid[i - 1][0]
+        for j in range(1, n):
+            grid[0][j] += grid[0][j - 1]
+        for i in range(1, m):
+            for j in range(1, n):
+                grid[i][j] += min(grid[i - 1][j], grid[i][j - 1])
+        return grid[m - 1][n - 1]
+```
+
+| Type  | Value       |
+| ----- | ----------- |
+| Time  | **O(m\*n)** |
+| Space | **O(1)**    |
+
+- Approach: In-place DP. First accumulate costs along the first column and first row (since there's only one path to reach any cell in row 0 or column 0). Then for each remaining cell, the minimum path sum is the cell's value plus the minimum of the cell above and the cell to the left.
+- Dry run (grid = [[1,3,1],[1,5,1],[4,2,1]]):
+  - First column: grid[1][0]=1+1=2, grid[2][0]=2+4=6
+  - First row: grid[0][1]=1+3=4, grid[0][2]=4+1=5
+  - grid[1][1] = 5 + min(4, 2) = 7
+  - grid[1][2] = 1 + min(5, 7) = 6
+  - grid[2][1] = 2 + min(7, 6) = 8
+  - grid[2][2] = 1 + min(6, 8) = 7
+  - Return 7.
+
+---
+
 ## Edit Distance (LeetCode 72)
 
 [72. Edit Distance](https://leetcode.com/problems/edit-distance/)
@@ -167,265 +241,68 @@ class Solution:
 
 ---
 
-## Word Break (LeetCode 139)
+## Climbing Stairs (LeetCode 70)
 
-[139. Word Break](https://leetcode.com/problems/word-break/)
+[70. Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)
 
-> Given a string `s` and a dictionary of strings `wordDict`, return `true` if `s` can be segmented into a space-separated sequence of one or more dictionary words.
-
-**Example 1:**
-
-**Input:** s = "leetcode", wordDict = ["leet","code"]
-**Output:** true
-**Explanation:** "leetcode" can be segmented as "leet code".
-
-**Example 2:**
-
-**Input:** s = "catsandog", wordDict = ["cats","dog","sand","and","cat"]
-**Output:** false
-
-```java
-import java.util.*;
-class Solution {
-    public boolean wordBreak(String s, List<String> wordDict) {
-        Set<String> set = new HashSet<>(wordDict);
-        boolean[] dp = new boolean[s.length() + 1];
-        dp[0] = true;
-        for (int i = 1; i <= s.length(); i++) {
-            for (int j = 0; j < i; j++) {
-                if (dp[j] && set.contains(s.substring(j, i))) {
-                    dp[i] = true;
-                    break;
-                }
-            }
-        }
-        return dp[s.length()];
-    }
-}
-```
-
-```python
-class Solution:
-    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
-        word_set = set(wordDict)
-        dp = [False] * (len(s) + 1)
-        dp[0] = True
-        for i in range(1, len(s) + 1):
-            for j in range(i):
-                if dp[j] and s[j:i] in word_set:
-                    dp[i] = True
-                    break
-        return dp[len(s)]
-```
-
-| Type  | Value     |
-| ----- | --------- |
-| Time  | **O(n²)** |
-| Space | **O(n)**  |
-
-- Approach: Use DP. `dp[i]` is true if `s[0..i-1]` can be segmented. For each position `i`, check all substrings `s[j..i]` — if `dp[j]` is true and substring is in dict, set `dp[i] = true`.
-- Dry run (s = "leetcode", wordDict = ["leet","code"]):
-  - dp[0]=true
-  - i=4: j=0, dp[0]=true, s[0..4]="leet" in dict → dp[4]=true
-  - i=8: j=4, dp[4]=true, s[4..8]="code" in dict → dp[8]=true
-  - Return dp[8] = true
-
----
-
-## Longest Palindromic Subsequence (LeetCode 516)
-
-[516. Longest Palindromic Subsequence](https://leetcode.com/problems/longest-palindromic-subsequence/)
-
-> Given a string `s`, find _the longest palindromic **subsequence**'s length in_ `s`.
+> You are climbing a staircase. It takes `n` steps to reach the top.
 >
-> A **subsequence** is a sequence that can be derived from another sequence by deleting some or no elements without changing the order of the remaining elements.
+> Each time you can either climb `1` or `2` steps. In how many distinct ways can you climb to the top?
 
 **Example 1:**
-
-**Input:** s = "bbbab"
-**Output:** 4
-**Explanation:** One possible longest palindromic subsequence is "bbbb".
-
-**Example 2:**
-
-**Input:** s = "cbbd"
+**Input:** n = 2
 **Output:** 2
-**Explanation:** One possible longest palindromic subsequence is "bb".
-
-```java
-class Solution {
-    public int longestPalindromeSubseq(String s) {
-        int n = s.length();
-        int[][] dp = new int[n][n];
-        for (int i = n - 1; i >= 0; i--) {
-            dp[i][i] = 1;
-            for (int j = i + 1; j < n; j++) {
-                if (s.charAt(i) == s.charAt(j)) {
-                    dp[i][j] = 2 + dp[i + 1][j - 1];
-                } else {
-                    dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);
-                }
-            }
-        }
-
-        return dp[0][n - 1];
-    }
-}
-```
-
-```python
-class Solution:
-    def longestPalindromeSubseq(self, s: str) -> int:
-        n = len(s)
-        dp = [[0] * n for _ in range(n)]
-        for i in range(n - 1, -1, -1):
-            dp[i][i] = 1
-            for j in range(i + 1, n):
-                if s[i] == s[j]:
-                    dp[i][j] = 2 + dp[i + 1][j - 1]
-                else:
-                    dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])
-        return dp[0][n - 1]
-```
-
-| Type  | Value     |
-| ----- | --------- |
-| Time  | **O(n²)** |
-| Space | **O(n²)** |
-
-- Approach: Use a 2D DP table where `dp[i][j]` represents the length of the longest palindromic subsequence in `s[i..j]`. If `s[i] == s[j]`, extend by 2 from `dp[i+1][j-1]`. Otherwise, take the max of `dp[i+1][j]` and `dp[i][j-1]`. Fill the table from bottom-right to top-left.
-- Dry run (s = "bbbab"):
-  - All single chars: dp[i][i] = 1
-  - i=3, j=4: 'a' != 'b' → max(dp[4][4], dp[3][3]) = 1
-  - i=2, j=3: 'b' != 'a' → 1, j=4: 'b' == 'b' → 2 + dp[3][3] = 3
-  - Continuing... dp[0][4] = 4
-
----
-
-## Minimum Path Sum (LeetCode 64)
-
-[64. Minimum Path Sum](https://leetcode.com/problems/minimum-path-sum/)
-
-> Given a `m x n` `grid` filled with non-negative numbers, find a path from top left to bottom right, which minimizes the sum of all numbers along its path.
-
-**Note:** You can only move either down or right at any point in time.
-
-**Example 1:**
-
-![](https://assets.leetcode.com/uploads/2020/11/05/minpath.jpg)
-
-**Input:** grid = [[1,3,1],[1,5,1],[4,2,1]]
-**Output:** 7
-**Explanation:** Because the path 1 → 3 → 1 → 1 → 1 minimizes the sum.
+**Explanation:** There are two ways to climb to the top.
+1. 1 step + 1 step
+2. 2 steps
 
 **Example 2:**
-
-**Input:** grid = [[1,2,3],[4,5,6]]
-**Output:** 12
+**Input:** n = 3
+**Output:** 3
+**Explanation:** There are three ways to climb to the top.
+1. 1 step + 1 step + 1 step
+2. 1 step + 2 steps
+3. 2 steps + 1 step
 
 ```java
 class Solution {
-    public int minPathSum(int[][] grid) {
-        int m = grid.length;
-        int n = grid[0].length;
-        for (int i = 1; i < m; i++) {
-            grid[i][0] += grid[i-1][0];
+    public int climbStairs(int n) {
+        if (n <= 2) return n;
+        int prev2 = 1, prev1 = 2;
+        for (int i = 3; i <= n; i++) {
+            int curr = prev1 + prev2;
+            prev2 = prev1;
+            prev1 = curr;
         }
-        for (int j = 1; j < n; j++) {
-            grid[0][j] += grid[0][j-1];
-        }
-        
-        for (int i = 1; i < m; i++) {
-            for (int j = 1; j < n; j++) {
-                grid[i][j] += Math.min(grid[i-1][j], grid[i][j-1]);
-            }
-        }
-        return grid[m-1][n-1];
+        return prev1;
     }
 }
 ```
 
 ```python
 class Solution:
-    def minPathSum(self, grid: List[List[int]]) -> int:
-        m, n = len(grid), len(grid[0])
-        for i in range(1, m):
-            grid[i][0] += grid[i - 1][0]
-        for j in range(1, n):
-            grid[0][j] += grid[0][j - 1]
-        for i in range(1, m):
-            for j in range(1, n):
-                grid[i][j] += min(grid[i - 1][j], grid[i][j - 1])
-        return grid[m - 1][n - 1]
+    def climbStairs(self, n: int) -> int:
+        if n <= 2:
+            return n
+        prev2, prev1 = 1, 2
+        for _ in range(3, n + 1):
+            curr = prev1 + prev2
+            prev2 = prev1
+            prev1 = curr
+        return prev1
 ```
 
-| Type  | Value       |
-| ----- | ----------- |
-| Time  | **O(m\*n)** |
-| Space | **O(1)**    |
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
 
-- Approach: In-place DP. First accumulate costs along the first column and first row (since there's only one path to reach any cell in row 0 or column 0). Then for each remaining cell, the minimum path sum is the cell's value plus the minimum of the cell above and the cell to the left.
-- Dry run (grid = [[1,3,1],[1,5,1],[4,2,1]]):
-  - First column: grid[1][0]=1+1=2, grid[2][0]=2+4=6
-  - First row: grid[0][1]=1+3=4, grid[0][2]=4+1=5
-  - grid[1][1] = 5 + min(4, 2) = 7
-  - grid[1][2] = 1 + min(5, 7) = 6
-  - grid[2][1] = 2 + min(7, 6) = 8
-  - grid[2][2] = 1 + min(6, 8) = 7
-  - Return 7.
-
----
-
-## Coin Change Ways (LeetCode 518)
-
-[518. Coin Change II](https://leetcode.com/problems/coin-change-ii/)
-
-> Given an integer array `coins` representing coins of different denominations and an integer `amount` representing a total amount of money, return the number of combinations that make up that amount.
-
-**Example:**
-
-**Input:** coins = [1, 2, 5], amount = 5
-**Output:** 4
-**Explanation:** There are 4 ways to make up amount 5: [5], [2,2,1], [2,1,1,1], [1,1,1,1,1].
-
-```java
-public class CoinChangeWays {
-    public static int countWays(int[] coins, int amount) {
-        int[] dp = new int[amount + 1];
-        dp[0] = 1;
-        for (int coin : coins) {
-            for (int i = coin; i <= amount; i++) {
-                dp[i] += dp[i - coin];
-            }
-        }
-        return dp[amount];
-    }
-}
-
-```
-
-```python
-class CoinChangeWays:
-    def countWays(self, coins: List[int], amount: int) -> int:
-        dp = [0] * (amount + 1)
-        dp[0] = 1
-        for coin in coins:
-            for i in range(coin, amount + 1):
-                dp[i] += dp[i - coin]
-        return dp[amount]
-```
-
-| Type  | Value              |
-| ----- | ------------------ |
-| Time  | **O(n \* amount)** |
-| Space | **O(amount)**      |
-
-- Approach: Use a 1D DP array where `dp[i]` represents the number of ways to make amount `i`. For each coin, iterate through all amounts from `coin` to `amount` and add `dp[i - coin]` to `dp[i]`.
-- Dry run (coins={1,2,5}, amount=5):
-  - start: [1,0,0,0,0,0]
-  - coin=1 → [1,1,1,1,1,1]
-  - coin=2 → [1,1,2,2,3,3]
-  - coin=5 → [1,1,2,2,3,4] → ways=4
+- Approach: Space-optimized DP. `dp[i] = dp[i-1] + dp[i-2]`. Track only the last two values.
+- Dry run (n = 4):
+  - n=1 -> 1, n=2 -> 2
+  - i=3: curr = 2 + 1 = 3, prev2=2, prev1=3
+  - i=4: curr = 3 + 2 = 5, prev2=3, prev1=5
+  - Return 5
 
 ---
 
@@ -554,68 +431,83 @@ class Solution:
 
 ---
 
-## Climbing Stairs (LeetCode 70)
+## Decode Ways (LeetCode 91)
 
-[70. Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)
+[91. Decode Ways](https://leetcode.com/problems/decode-ways/)
+You have intercepted a secret message encoded as a string of numbers. The message is **decoded** via the following mapping:
 
-> You are climbing a staircase. It takes `n` steps to reach the top.
->
-> Each time you can either climb `1` or `2` steps. In how many distinct ways can you climb to the top?
+`"1" -> 'A'   "2" -> 'B'   ...   "25" -> 'Y'   "26" -> 'Z'`
+
+However, while decoding the message, you realize that there are many different ways you can decode the message because some codes are contained in other codes (`"2"` and `"5"` vs `"25"`).
+
+For example, `"11106"` can be decoded into:
+
+- `"AAJF"` with the grouping `(1, 1, 10, 6)`
+- `"KJF"` with the grouping `(11, 10, 6)`
+- The grouping `(1, 11, 06)` is invalid because `"06"` is not a valid code (only `"6"` is valid).
+
+Note: there may be strings that are impossible to decode.  
+  
+Given a string s containing only digits, return the **number of ways** to **decode** it. If the entire string cannot be decoded in any valid way, return `0`.
+
+The test cases are generated so that the answer fits in a **32-bit** integer.
 
 **Example 1:**
-**Input:** n = 2
-**Output:** 2
-**Explanation:** There are two ways to climb to the top.
-1. 1 step + 1 step
-2. 2 steps
+
+**Input:** s = "12"
+
+**Output:** 2
+
+**Explanation:**
+
+"12" could be decoded as "AB" (1 2) or "L" (12).
 
 **Example 2:**
-**Input:** n = 3
-**Output:** 3
-**Explanation:** There are three ways to climb to the top.
-1. 1 step + 1 step + 1 step
-2. 1 step + 2 steps
-3. 2 steps + 1 step
+
+**Input:** s = "226"
+
+**Output:** 3
+
+**Explanation:**
+
+"226" could be decoded as "BZ" (2 26), "VF" (22 6), or "BBF" (2 2 6).
+
+**Example 3:**
+
+**Input:** s = "06"
+
+**Output:** 0
+
+**Explanation:**
+
+"06" cannot be mapped to "F" because of the leading zero ("6" is different from "06"). In this case, the string is not a valid encoding, so return 0.
 
 ```java
 class Solution {
-    public int climbStairs(int n) {
-        if (n <= 2) return n;
-        int prev2 = 1, prev1 = 2;
-        for (int i = 3; i <= n; i++) {
-            int curr = prev1 + prev2;
-            prev2 = prev1;
-            prev1 = curr;
+    public int numDecodings(String s) {
+        if (s == null || s.length() == 0 || s.charAt(0) == '0') return 0;
+        int n = s.length();
+        int twoBack = 1; 
+        int oneBack = 1; 
+        for (int i = 2; i <= n; i++) {
+            int current = 0;
+            int oneDigit = s.charAt(i - 1) - '0';
+            if (oneDigit != 0) {
+                current += oneBack;
+            }
+            int twoDigit = (s.charAt(i - 2) - '0') * 10 + oneDigit;
+            if (twoDigit >= 10 && twoDigit <= 26) {
+                current += twoBack;
+            }
+
+            twoBack = oneBack;
+            oneBack = current;
         }
-        return prev1;
+
+        return oneBack;
     }
 }
 ```
-
-```python
-class Solution:
-    def climbStairs(self, n: int) -> int:
-        if n <= 2:
-            return n
-        prev2, prev1 = 1, 2
-        for _ in range(3, n + 1):
-            curr = prev1 + prev2
-            prev2 = prev1
-            prev1 = curr
-        return prev1
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(n)** |
-| Space | **O(1)** |
-
-- Approach: Space-optimized DP. `dp[i] = dp[i-1] + dp[i-2]`. Track only the last two values.
-- Dry run (n = 4):
-  - n=1 -> 1, n=2 -> 2
-  - i=3: curr = 2 + 1 = 3, prev2=2, prev1=3
-  - i=4: curr = 3 + 2 = 5, prev2=3, prev1=5
-  - Return 5
 
 ---
 
@@ -687,3 +579,234 @@ class Solution:
   - i=3 ('c'), j=2 ('c'): match -> dp[3][2] = 1 + dp[2][1] = 2
   - i=5 ('e'), j=3 ('e'): match -> dp[5][3] = 1 + dp[4][2] = 3
   - Returns 3
+
+---
+
+## Longest Palindromic Subsequence (LeetCode 516)
+
+[516. Longest Palindromic Subsequence](https://leetcode.com/problems/longest-palindromic-subsequence/)
+
+> Given a string `s`, find _the longest palindromic **subsequence**'s length in_ `s`.
+>
+> A **subsequence** is a sequence that can be derived from another sequence by deleting some or no elements without changing the order of the remaining elements.
+
+**Example 1:**
+
+**Input:** s = "bbbab"
+**Output:** 4
+**Explanation:** One possible longest palindromic subsequence is "bbbb".
+
+**Example 2:**
+
+**Input:** s = "cbbd"
+**Output:** 2
+**Explanation:** One possible longest palindromic subsequence is "bb".
+
+```java
+class Solution {
+    public int longestPalindromeSubseq(String s) {
+        int n = s.length();
+        int[][] dp = new int[n][n];
+        for (int i = n - 1; i >= 0; i--) {
+            dp[i][i] = 1;
+            for (int j = i + 1; j < n; j++) {
+                if (s.charAt(i) == s.charAt(j)) {
+                    dp[i][j] = 2 + dp[i + 1][j - 1];
+                } else {
+                    dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);
+                }
+            }
+        }
+
+        return dp[0][n - 1];
+    }
+}
+```
+
+```python
+class Solution:
+    def longestPalindromeSubseq(self, s: str) -> int:
+        n = len(s)
+        dp = [[0] * n for _ in range(n)]
+        for i in range(n - 1, -1, -1):
+            dp[i][i] = 1
+            for j in range(i + 1, n):
+                if s[i] == s[j]:
+                    dp[i][j] = 2 + dp[i + 1][j - 1]
+                else:
+                    dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])
+        return dp[0][n - 1]
+```
+
+| Type  | Value     |
+| ----- | --------- |
+| Time  | **O(n²)** |
+| Space | **O(n²)** |
+
+- Approach: Use a 2D DP table where `dp[i][j]` represents the length of the longest palindromic subsequence in `s[i..j]`. If `s[i] == s[j]`, extend by 2 from `dp[i+1][j-1]`. Otherwise, take the max of `dp[i+1][j]` and `dp[i][j-1]`. Fill the table from bottom-right to top-left.
+- Dry run (s = "bbbab"):
+  - All single chars: dp[i][i] = 1
+  - i=3, j=4: 'a' != 'b' → max(dp[4][4], dp[3][3]) = 1
+  - i=2, j=3: 'b' != 'a' → 1, j=4: 'b' == 'b' → 2 + dp[3][3] = 3
+  - Continuing... dp[0][4] = 4
+
+```java
+class Solution {
+    public String longestPalindromeSubseq(String s) {
+
+        int n = s.length();
+        int[][] dp = new int[n][n];
+        for(int i = n - 1; i >= 0; i--){
+            dp[i][i] = 1;
+            for(int j = i + 1; j < n; j++){
+                if(s.charAt(i) == s.charAt(j))
+                    dp[i][j] = 2 + (i + 1 <= j - 1 ? dp[i + 1][j - 1] : 0);
+                else
+                    dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);
+            }
+        }
+        char[] ans = new char[dp[0][n - 1]];
+        int i = 0, j = n - 1;
+        int left = 0, right = ans.length - 1;
+        while(i <= j){
+            if(i == j){
+                ans[left] = s.charAt(i);
+                break;
+            }
+            if(s.charAt(i) == s.charAt(j)){
+                ans[left++] = s.charAt(i);
+                ans[right--] = s.charAt(j);
+                i++;
+                j--;
+            }
+            else if(dp[i + 1][j] >= dp[i][j - 1]){
+                i++;
+            }
+            else{
+                j--;
+            }
+        }
+        return new String(ans);
+    }
+}
+```
+
+---
+
+## Word Break (LeetCode 139)
+
+[139. Word Break](https://leetcode.com/problems/word-break/)
+
+> Given a string `s` and a dictionary of strings `wordDict`, return `true` if `s` can be segmented into a space-separated sequence of one or more dictionary words.
+
+**Example 1:**
+
+**Input:** s = "leetcode", wordDict = ["leet","code"]
+**Output:** true
+**Explanation:** "leetcode" can be segmented as "leet code".
+
+**Example 2:**
+
+**Input:** s = "catsandog", wordDict = ["cats","dog","sand","and","cat"]
+**Output:** false
+
+```java
+import java.util.*;
+class Solution {
+    public boolean wordBreak(String s, List<String> wordDict) {
+        Set<String> set = new HashSet<>(wordDict);
+        boolean[] dp = new boolean[s.length() + 1];
+        dp[0] = true;
+        for (int i = 1; i <= s.length(); i++) {
+            for (int j = 0; j < i; j++) {
+                if (dp[j] && set.contains(s.substring(j, i))) {
+                    dp[i] = true;
+                    break;
+                }
+            }
+        }
+        return dp[s.length()];
+    }
+}
+```
+
+```python
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+        word_set = set(wordDict)
+        dp = [False] * (len(s) + 1)
+        dp[0] = True
+        for i in range(1, len(s) + 1):
+            for j in range(i):
+                if dp[j] and s[j:i] in word_set:
+                    dp[i] = True
+                    break
+        return dp[len(s)]
+```
+
+| Type  | Value     |
+| ----- | --------- |
+| Time  | **O(n²)** |
+| Space | **O(n)**  |
+
+- Approach: Use DP. `dp[i]` is true if `s[0..i-1]` can be segmented. For each position `i`, check all substrings `s[j..i]` — if `dp[j]` is true and substring is in dict, set `dp[i] = true`.
+- Dry run (s = "leetcode", wordDict = ["leet","code"]):
+  - dp[0]=true
+  - i=4: j=0, dp[0]=true, s[0..4]="leet" in dict → dp[4]=true
+  - i=8: j=4, dp[4]=true, s[4..8]="code" in dict → dp[8]=true
+  - Return dp[8] = true
+
+---
+
+## Coin Change Ways (LeetCode 518)
+
+[518. Coin Change II](https://leetcode.com/problems/coin-change-ii/)
+
+> Given an integer array `coins` representing coins of different denominations and an integer `amount` representing a total amount of money, return the number of combinations that make up that amount.
+
+**Example:**
+
+**Input:** coins = [1, 2, 5], amount = 5
+**Output:** 4
+**Explanation:** There are 4 ways to make up amount 5: [5], [2,2,1], [2,1,1,1], [1,1,1,1,1].
+
+```java
+public class CoinChangeWays {
+    public static int countWays(int[] coins, int amount) {
+        int[] dp = new int[amount + 1];
+        dp[0] = 1;
+        for (int coin : coins) {
+            for (int i = coin; i <= amount; i++) {
+                dp[i] += dp[i - coin];
+            }
+        }
+        return dp[amount];
+    }
+}
+
+```
+
+```python
+class CoinChangeWays:
+    def countWays(self, coins: List[int], amount: int) -> int:
+        dp = [0] * (amount + 1)
+        dp[0] = 1
+        for coin in coins:
+            for i in range(coin, amount + 1):
+                dp[i] += dp[i - coin]
+        return dp[amount]
+```
+
+| Type  | Value              |
+| ----- | ------------------ |
+| Time  | **O(n \* amount)** |
+| Space | **O(amount)**      |
+
+- Approach: Use a 1D DP array where `dp[i]` represents the number of ways to make amount `i`. For each coin, iterate through all amounts from `coin` to `amount` and add `dp[i - coin]` to `dp[i]`.
+- Dry run (coins={1,2,5}, amount=5):
+  - start: [1,0,0,0,0,0]
+  - coin=1 → [1,1,1,1,1,1]
+  - coin=2 → [1,1,2,2,3,3]
+  - coin=5 → [1,1,2,2,3,4] → ways=4
+
+---

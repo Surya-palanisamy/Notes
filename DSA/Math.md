@@ -47,6 +47,47 @@ class Solution:
 
 ---
 
+## Add Digits (leetcode 258)
+
+[258. Add Digits](https://leetcode.com/problems/add-digits/)
+
+> Given an integer `num`, repeatedly add all its digits until the result has only one digit, and return it.
+
+**Example 1:**
+**Input:** `num = 38`
+**Output:** `2`
+**Explanation:** The process is 38 --> 3 + 8 --> 11 --> 1 + 1 --> 2. Since 2 has only one digit, return it.
+
+**Example 2:**
+**Input:** `num = 0`
+**Output:** `0`
+
+```java
+class Solution {
+    public int addDigits(int num) {
+        return (num - 1) % 9 + 1;
+    }
+}
+```
+
+```python
+class Solution:
+    def addDigits(self, num: int) -> int:
+        if num == 0:
+            return 0
+        return (num - 1) % 9 + 1
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(1)** |
+| Space | **O(1)** |
+
+- Approach: Use the property of digital root. `(num - 1) % 9 + 1` gives the digital root of the number.
+- Dry run (num=38): (38-1) % 9 + 1 = 37 % 9 + 1 = 1 + 1 = 2 → Answer is 2.
+
+---
+
 ## Happy Number (LeetCode 202)
 
 [202. Happy Number](https://leetcode.com/problems/happy-number/)
@@ -111,47 +152,6 @@ class Solution:
 
 ---
 
-## Add Digits (leetcode 258)
-
-[258. Add Digits](https://leetcode.com/problems/add-digits/)
-
-> Given an integer `num`, repeatedly add all its digits until the result has only one digit, and return it.
-
-**Example 1:**
-**Input:** `num = 38`
-**Output:** `2`
-**Explanation:** The process is 38 --> 3 + 8 --> 11 --> 1 + 1 --> 2. Since 2 has only one digit, return it.
-
-**Example 2:**
-**Input:** `num = 0`
-**Output:** `0`
-
-```java
-class Solution {
-    public int addDigits(int num) {
-        return (num - 1) % 9 + 1;
-    }
-}
-```
-
-```python
-class Solution:
-    def addDigits(self, num: int) -> int:
-        if num == 0:
-            return 0
-        return (num - 1) % 9 + 1
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(1)** |
-| Space | **O(1)** |
-
-- Approach: Use the property of digital root. `(num - 1) % 9 + 1` gives the digital root of the number.
-- Dry run (num=38): (38-1) % 9 + 1 = 37 % 9 + 1 = 1 + 1 = 2 → Answer is 2.
-
----
-
 ## Ugly Number (leetcode 263)
 
 [263. Ugly Number](https://leetcode.com/problems/ugly-number/)
@@ -198,6 +198,65 @@ class Solution:
 
 - Approach: Keep dividing by 2, 3, and 5. If the result is 1, it's an ugly number.
 - Dry run (n=14): 14/2=7. 7 is not divisible by 2, 3, or 5. n=7 ≠ 1 → return false.
+
+---
+
+## Pascal's Triangle II (LeetCode 119)
+
+[119. Pascal's Triangle II](https://leetcode.com/problems/pascals-triangle-ii/)
+
+> Given an integer `rowIndex`, return the `rowIndex`th (0-indexed) row of the Pascal's triangle.
+> In Pascal's triangle, each number is the sum of the two numbers directly above it.
+
+**Example 1:**
+**Input:** rowIndex = 3
+**Output:** [1,3,3,1]
+
+**Example 2:**
+**Input:** rowIndex = 0
+**Output:** [1]
+
+**Example 3:**
+**Input:** rowIndex = 1
+**Output:** [1,1]
+
+```java
+import java.util.*;
+class Solution {
+    public List<Integer> getRow(int rowIndex) {
+        List<Integer> row = new ArrayList<>();
+        long val = 1;
+        for (int i = 0; i <= rowIndex; i++) {
+            row.add((int) val);
+            val = val * (rowIndex - i) / (i + 1);
+        }
+        return row;
+    }
+}
+```
+
+```python
+class Solution:
+    def getRow(self, rowIndex: int) -> List[int]:
+        row = [1]
+        for i in range(1, rowIndex + 1):
+            val = row[i - 1] * (rowIndex - i + 1) // i
+            row.append(val)
+        return row
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(n)** |
+
+- Approach: The element at row `n` and column `k` is given by `nCk = n! / (k! * (n-k)!)`. We can iteratively calculate `nC(k)` from `nC(k-1)` by multiplying by `(n - k + 1) / k`.
+- Dry run (rowIndex=3):
+  - i=0: add 1
+  - i=1: 1 * (3-1+1) / 1 = 3, add 3
+  - i=2: 3 * (3-2+1) / 2 = 3, add 3
+  - i=3: 3 * (3-3+1) / 3 = 1, add 1
+  - Result: [1, 3, 3, 1]
 
 ---
 
@@ -354,6 +413,7 @@ class Solution:
   - sum = 2+3+5+7 = 17
 
 ---
+
 ---
 
 ## Factorial Trailing Zeroes (LeetCode 172)
@@ -413,60 +473,3 @@ class Solution:
   - Total count = 31
 
 ---
-
-## Pascal's Triangle II (LeetCode 119)
-
-[119. Pascal's Triangle II](https://leetcode.com/problems/pascals-triangle-ii/)
-
-> Given an integer `rowIndex`, return the `rowIndex`th (0-indexed) row of the Pascal's triangle.
-> In Pascal's triangle, each number is the sum of the two numbers directly above it.
-
-**Example 1:**
-**Input:** rowIndex = 3
-**Output:** [1,3,3,1]
-
-**Example 2:**
-**Input:** rowIndex = 0
-**Output:** [1]
-
-**Example 3:**
-**Input:** rowIndex = 1
-**Output:** [1,1]
-
-```java
-import java.util.*;
-class Solution {
-    public List<Integer> getRow(int rowIndex) {
-        List<Integer> row = new ArrayList<>();
-        long val = 1;
-        for (int i = 0; i <= rowIndex; i++) {
-            row.add((int) val);
-            val = val * (rowIndex - i) / (i + 1);
-        }
-        return row;
-    }
-}
-```
-
-```python
-class Solution:
-    def getRow(self, rowIndex: int) -> List[int]:
-        row = [1]
-        for i in range(1, rowIndex + 1):
-            val = row[i - 1] * (rowIndex - i + 1) // i
-            row.append(val)
-        return row
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(n)** |
-| Space | **O(n)** |
-
-- Approach: The element at row `n` and column `k` is given by `nCk = n! / (k! * (n-k)!)`. We can iteratively calculate `nC(k)` from `nC(k-1)` by multiplying by `(n - k + 1) / k`.
-- Dry run (rowIndex=3):
-  - i=0: add 1
-  - i=1: 1 * (3-1+1) / 1 = 3, add 3
-  - i=2: 3 * (3-2+1) / 2 = 3, add 3
-  - i=3: 3 * (3-3+1) / 3 = 1, add 1
-  - Result: [1, 3, 3, 1]

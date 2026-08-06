@@ -36,42 +36,6 @@ else:
 
 ---
 
-## Digital Root (LeetCode 258)
-
-[258. Add Digits](https://leetcode.com/problems/add-digits/)
-
-> Given an integer `num`, repeatedly add all its digits until the result has only one digit, and return it.
-
-**Example 1**
-**Input:** `n = 13`
-**Output:** `4`
-**Explanation:** 1 + 3 = 4.
-
-```java
-class Solution {
-    public int addDigits(int n) {
-        if (n == 0) return 0;
-        return 1 + (n - 1) % 9;
-    }
-}
-```
-
-```python
-class Solution:
-    def addDigits(self, n: int) -> int:
-        if n == 0:
-            return 0
-        return 1 + (n - 1) % 9
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(1)** |
-| Space | **O(1)** |
-
-- Approach: Math/Digital Root formula `1 + (n - 1) % 9`.
-- Dry run (n = 13): 1 + (13 - 1) % 9 = 1 + 12 % 9 = 1 + 3 = 4.
-
 ## Multiply by 2 (GeeksforGeeks)
 
 [Multiply with 2 using Bitwise Operators](https://www.geeksforgeeks.org/multiply-an-integer-with-2-using-bitwise-operators/)
@@ -130,83 +94,6 @@ print(result)
 | Space | **O(1)** |
 
 - Dry run: 14(1110) >> 1 → 0111(7).
-
----
-
-## Power of 2 (LeetCode 231)
-
-[231. Power of Two](https://leetcode.com/problems/power-of-two/)
-
-> Given an integer `n`, check if it is a power of 2 using bitwise operators.
-
-**Example 1:**
-**Input:** `n = 16`
-**Output:** `Power of 2`
-
-**Example 2:**
-**Input:** `n = 13`
-**Output:** `Not power of 2`
-
-```java
-int n = 16;
-if (n > 0 && (n & (n - 1)) == 0)
-    System.out.println("Power of 2");
-else
-    System.out.println("Not power of 2");
-```
-
-```python
-n = 16
-if n > 0 and (n & (n - 1)) == 0:
-    print("Power of 2")
-else:
-    print("Not power of 2")
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(1)** |
-| Space | **O(1)** |
-
-- Dry run: 16(10000) & 15(01111) = 0 → power of 2.
-
----
-
-## Count Number of 1s (LeetCode 191)
-
-[191. Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/)
-
-> Given an integer `n`, count the number of set bits (1s) in its binary representation.
-
-**Example:**
-**Input:** `n = 15`
-**Output:** `4`
-**Explanation:** 15 in binary is 1111, which has 4 set bits.
-
-```java
-int n = 15, count = 0;
-while (n != 0) {
-    count += (n & 1);
-    n = n >> 1;
-}
-System.out.println(count);
-```
-
-```python
-n = 15
-count = 0
-while n != 0:
-    count += (n & 1)
-    n = n >> 1
-print(count)
-```
-
-| Type  | Value        |
-| ----- | ------------ |
-| Time  | **O(log n)** |
-| Space | **O(1)**     |
-
-- Dry run: 15(1111) → bits: 1+1+1+1=4.
 
 ---
 
@@ -382,6 +269,241 @@ print(count)
 
 ---
 
+## Binary to Decimal (GeeksforGeeks)
+
+[Binary to Decimal](https://www.geeksforgeeks.org/program-binary-to-decimal-conversion/)
+
+> Given a binary string representation of a number, convert it to its decimal integer value.
+
+**Example 1:**
+**Input:** binary = "11100"
+**Output:** 28
+
+**Example 2:**
+**Input:** binary = "101"
+**Output:** 5
+
+```java
+public class Solution {
+    public int binaryToDecimal(String binary) {
+        int num = 0;
+        for (int i = 0; i < binary.length(); i++) {
+            num = num * 2 + (binary.charAt(i) - '0');
+        }
+        return num;
+    }
+}
+```
+
+```python
+class Solution:
+    def binaryToDecimal(self, binary: str) -> int:
+        num = 0
+        for char in binary:
+            num = num * 2 + (ord(char) - ord('0'))
+        return num
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(N)** |
+| Space | **O(1)** |
+
+- Approach: Iterate through the binary string from left to right. Multiply the current value by 2 and add the value of the current bit (0 or 1).
+- Dry run (binary = "11100"):
+  - i=0 ('1') -> num = 0*2 + 1 = 1
+  - i=1 ('1') -> num = 1*2 + 1 = 3
+  - i=2 ('1') -> num = 3*2 + 1 = 7
+  - i=3 ('0') -> num = 7*2 + 0 = 14
+  - i=4 ('0') -> num = 14*2 + 0 = 28
+  - Returns 28.
+
+---
+
+## Decimal to Binary (GeeksforGeeks)
+
+[Decimal to Binary](https://www.geeksforgeeks.org/program-decimal-binary-conversion/)
+
+> Given a decimal integer `n`, return its binary string representation.
+
+**Example 1:**
+**Input:** n = 28
+**Output:** "11100"
+
+**Example 2:**
+**Input:** n = 5
+**Output:** "101"
+
+```java
+public class Solution {
+    public String decimalToBinary(int n) {
+        if (n == 0) return "0";
+        StringBuilder binary = new StringBuilder();
+        while (n > 0) {
+            binary.append(n % 2);
+            n = n / 2;
+        }
+        return binary.reverse().toString();
+    }
+}
+```
+
+```python
+class Solution:
+    def decimalToBinary(self, n: int) -> str:
+        if n == 0:
+            return "0"
+        binary = ""
+        while n > 0:
+            binary = str(n % 2) + binary
+            n = n // 2
+        return binary
+```
+
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(log N)** |
+| Space | **O(log N)** |
+
+- Approach: Repeatedly divide the decimal number by 2 and keep track of the remainders. The remainders in reverse order form the binary representation.
+- Dry run (n = 28):
+  - 28 % 2 = 0, n becomes 14. binary = "0"
+  - 14 % 2 = 0, n becomes 7. binary = "00"
+  - 7 % 2 = 1, n becomes 3. binary = "100"
+  - 3 % 2 = 1, n becomes 1. binary = "1100"
+  - 1 % 2 = 1, n becomes 0. binary = "11100"
+  - Loop ends, returns "11100".
+
+---
+
+## Power of 2 (LeetCode 231)
+
+[231. Power of Two](https://leetcode.com/problems/power-of-two/)
+
+> Given an integer `n`, check if it is a power of 2 using bitwise operators.
+
+**Example 1:**
+**Input:** `n = 16`
+**Output:** `Power of 2`
+
+**Example 2:**
+**Input:** `n = 13`
+**Output:** `Not power of 2`
+
+```java
+int n = 16;
+if (n > 0 && (n & (n - 1)) == 0)
+    System.out.println("Power of 2");
+else
+    System.out.println("Not power of 2");
+```
+
+```python
+n = 16
+if n > 0 and (n & (n - 1)) == 0:
+    print("Power of 2")
+else:
+    print("Not power of 2")
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(1)** |
+| Space | **O(1)** |
+
+- Dry run: 16(10000) & 15(01111) = 0 → power of 2.
+
+---
+
+## power of 4 (leetcode 342)
+
+[342. Power of Four](https://leetcode.com/problems/power-of-four/)
+
+> Given an integer n, return true if it is a power of four. Otherwise, return false.
+
+**Example 1:**
+
+**Input:** n = 16
+**Output:** true
+
+**Example 2:**
+
+**Input:** n = 5
+**Output:** false
+
+**Example 3:**
+
+**Input:** n = 1
+**Output:** true
+
+```java
+class Solution {
+    public boolean isPowerOfFour(int n) {
+        return n > 0 &&
+               (n & (n - 1)) == 0 &&
+               (n - 1) % 3 == 0;
+    }
+}
+```
+
+```python
+class Solution:
+    def isPowerOfFour(self, n: int) -> bool:
+        return n > 0 and (n & (n - 1)) == 0 and (n - 1) % 3 == 0
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(1)** |
+| Space | **O(1)** |
+
+- Approach: Check if n is positive, has only one bit set (power of 2), and the single set bit is at an odd position (0-indexed) which makes it a power of 4.
+- Dry run (n=16):
+  - 16 > 0 → true
+  - 16 & 15 = 0 → true
+  - (16 - 1) % 3 = 15 % 3 = 0 → true
+  - Returns true
+
+---
+
+## Count Number of 1s (LeetCode 191)
+
+[191. Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/)
+
+> Given an integer `n`, count the number of set bits (1s) in its binary representation.
+
+**Example:**
+**Input:** `n = 15`
+**Output:** `4`
+**Explanation:** 15 in binary is 1111, which has 4 set bits.
+
+```java
+int n = 15, count = 0;
+while (n != 0) {
+    count += (n & 1);
+    n = n >> 1;
+}
+System.out.println(count);
+```
+
+```python
+n = 15
+count = 0
+while n != 0:
+    count += (n & 1)
+    n = n >> 1
+print(count)
+```
+
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(log n)** |
+| Space | **O(1)**     |
+
+- Dry run: 15(1111) → bits: 1+1+1+1=4.
+
+---
+
 ## Count Bits (LeetCode 338)
 
 [338. Counting Bits](https://leetcode.com/problems/counting-bits/)
@@ -431,6 +553,236 @@ class Solution:
 | Space | **O(n)** |
 
 - Dry run (n=5): ans=[0,1,1,2,1,2] using recurrence ans[i]=ans[i>>1]+(i&1).
+
+---
+
+## Reverse Bits (leetcode 190)
+
+[190. Reverse Bits](https://leetcode.com/problems/reverse-bits/)
+
+> Reverse bits of a given 32 bits signed integer.
+
+**Example 1:**
+
+**Input:** n = 43261596
+**Output:** 964176192
+
+**Explanation:**
+
+| Integer   | Binary                           |
+| --------- | -------------------------------- |
+| 43261596  | 00000010100101000001111010011100 |
+| 964176192 | 00111001011110000010100101000000 |
+
+**Example 2:**
+
+**Input:** n = 2147483644
+
+**Output:** 1073741822
+
+**Explanation:**
+
+| Integer    | Binary                           |
+| ---------- | -------------------------------- |
+| 2147483644 | 01111111111111111111111111111100 |
+| 1073741822 | 00111111111111111111111111111110 |
+
+```java
+public class Solution {
+    public int reverseBits(int n) {
+        int result = 0;
+        for (int i = 0; i < 32; i++) {
+            result <<= 1;        
+            result |= (n & 1);    
+            n >>>= 1;              
+        }
+        return result;
+
+    }
+
+}
+```
+
+```python
+class Solution:
+    def reverseBits(self, n: int) -> int:
+        res = 0
+        for _ in range(32):
+            res <<= 1
+            res |= (n & 1)
+            n >>= 1
+        return res
+```
+
+| Type             | Value    |
+| ---------------- | -------- |
+| Time Complexity  | **O(1)** |
+| Space Complexity | **O(1)** |
+
+- Approach: Iterate 32 times. In each iteration, shift result left by 1, append the LSB of n to result using OR, then right-shift n (unsigned).
+- Dry run (n=43261596):
+  - Loop 32 times: shift result left, append LSB of n, shift n right (unsigned).
+  - After 32 iterations, all bits are reversed.
+  - Returns 964176192.
+
+---
+
+## Complement of Base 10 Integer (LeetCode 1009)
+
+[1009. Complement of Base 10 Integer](https://leetcode.com/problems/complement-of-base-10-integer/)
+
+The **complement** of an integer is the integer you get when you flip all the `0`'s to `1`'s and all the `1`'s to `0`'s in its binary representation.
+
+- For example, The integer `5` is `"101"` in binary and its **complement** is `"010"` which is the integer `2`.
+
+Given an integer `n`, return _its complement_.
+
+**Example 1:**
+
+**Input:** n = 5
+**Output:** 2
+**Explanation:** 5 is "101" in binary, with complement "010" in binary, which is 2 in base-10.
+
+**Example 2:**
+
+**Input:** n = 7
+**Output:** 0
+**Explanation:** 7 is "111" in binary, with complement "000" in binary, which is 0 in base-10.
+
+**Example 3:**
+
+**Input:** n = 10
+**Output:** 5
+**Explanation:** 10 is "1010" in binary, with complement "0101" in binary, which is 5 in base-10.
+
+```java
+class Solution {
+
+    public int bitwiseComplement(int n) {
+        if (n == 0)
+            return 1;
+        int mask = 1;
+        while (mask <= n) {
+            mask <<= 1;
+        }
+        return ((mask - 1) ^ n);
+    }
+}
+```
+
+```python
+class Solution:
+    def bitwiseComplement(self, n: int) -> int:
+        if n == 0:
+            return 1
+        mask = 1
+        while mask <= n:
+            mask <<= 1
+        return (mask - 1) ^ n
+```
+
+| Type  | Value         |
+| ----- | ------------- |
+| Time  | **O(log(n))** |
+| Space | **O(1)**      |
+
+- Approach: Find a mask with all 1s of the same length as the binary representation of n. Then XOR the mask with n to get the complement.
+- Dry run (n=5):
+  - n=5 (binary 101)
+  - mask=1. Loop: mask becomes 2, 4, 8. Stops at 8.
+  - mask - 1 = 7 (binary 111)
+  - 7 ^ 5 = 111 ^ 101 = 010 (2)
+  - Returns 2.
+
+---
+
+## Binary Number with Alternating Bits (LeetCode 693)
+
+[693. Binary Number with Alternating Bits](https://leetcode.com/problems/binary-number-with-alternating-bits/)
+
+Given a positive integer, check whether it has alternating bits: namely, if two adjacent bits will always have different values.
+
+**Example 1:**
+
+**Input:** n = 5
+**Output:** true
+**Explanation:** The binary representation of 5 is: 101
+
+**Example 2:**
+
+**Input:** n = 7
+**Output:** false
+**Explanation:** The binary representation of 7 is: 111.
+
+**Example 3:**
+
+**Input:** n = 11
+**Output:** false
+**Explanation:** The binary representation of 11 is: 1011
+
+```java
+class Solution {
+    public boolean hasAlternatingBits(int n) {
+         int x = n ^ (n >> 1);
+        return (x & (x + 1)) == 0;
+    }
+}
+```
+
+```python
+class Solution:
+    def hasAlternatingBits(self, n: int) -> bool:
+        x = n ^ (n >> 1)
+        return (x & (x + 1)) == 0
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(1)** |
+| Space | **O(1)** |
+
+- Approach: XOR the number with `n >> 1`. If the bits alternate, the result will be all 1s. Then `x & (x + 1)` will be 0.
+- Dry run (n = 5):
+  - 5 (101) ^ 2 (010) = 7 (111)
+  - 7 & 8 = 0 -> returns true.
+
+---
+
+## Digital Root (LeetCode 258)
+
+[258. Add Digits](https://leetcode.com/problems/add-digits/)
+
+> Given an integer `num`, repeatedly add all its digits until the result has only one digit, and return it.
+
+**Example 1**
+**Input:** `n = 13`
+**Output:** `4`
+**Explanation:** 1 + 3 = 4.
+
+```java
+class Solution {
+    public int addDigits(int n) {
+        if (n == 0) return 0;
+        return 1 + (n - 1) % 9;
+    }
+}
+```
+
+```python
+class Solution:
+    def addDigits(self, n: int) -> int:
+        if n == 0:
+            return 0
+        return 1 + (n - 1) % 9
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(1)** |
+| Space | **O(1)** |
+
+- Approach: Math/Digital Root formula `1 + (n - 1) % 9`.
+- Dry run (n = 13): 1 + (13 - 1) % 9 = 1 + 12 % 9 = 1 + 3 = 4.
 
 ---
 
@@ -629,347 +981,3 @@ class Solution:
   - Return 3.
 
 ---
-
-## Reverse Bits (leetcode 190)
-
-[190. Reverse Bits](https://leetcode.com/problems/reverse-bits/)
-
-> Reverse bits of a given 32 bits signed integer.
-
-**Example 1:**
-
-**Input:** n = 43261596
-**Output:** 964176192
-
-**Explanation:**
-
-| Integer   | Binary                           |
-| --------- | -------------------------------- |
-| 43261596  | 00000010100101000001111010011100 |
-| 964176192 | 00111001011110000010100101000000 |
-
-**Example 2:**
-
-**Input:** n = 2147483644
-
-**Output:** 1073741822
-
-**Explanation:**
-
-| Integer    | Binary                           |
-| ---------- | -------------------------------- |
-| 2147483644 | 01111111111111111111111111111100 |
-| 1073741822 | 00111111111111111111111111111110 |
-
-```java
-public class Solution {
-    public int reverseBits(int n) {
-        int result = 0;
-        for (int i = 0; i < 32; i++) {
-            result <<= 1;        
-            result |= (n & 1);    
-            n >>>= 1;              
-        }
-        return result;
-
-    }
-
-}
-```
-
-```python
-class Solution:
-    def reverseBits(self, n: int) -> int:
-        res = 0
-        for _ in range(32):
-            res <<= 1
-            res |= (n & 1)
-            n >>= 1
-        return res
-```
-
-| Type             | Value    |
-| ---------------- | -------- |
-| Time Complexity  | **O(1)** |
-| Space Complexity | **O(1)** |
-
-- Approach: Iterate 32 times. In each iteration, shift result left by 1, append the LSB of n to result using OR, then right-shift n (unsigned).
-- Dry run (n=43261596):
-  - Loop 32 times: shift result left, append LSB of n, shift n right (unsigned).
-  - After 32 iterations, all bits are reversed.
-  - Returns 964176192.
-
-## power of 4 (leetcode 342)
-
-[342. Power of Four](https://leetcode.com/problems/power-of-four/)
-
-> Given an integer n, return true if it is a power of four. Otherwise, return false.
-
-**Example 1:**
-
-**Input:** n = 16
-**Output:** true
-
-**Example 2:**
-
-**Input:** n = 5
-**Output:** false
-
-**Example 3:**
-
-**Input:** n = 1
-**Output:** true
-
-```java
-class Solution {
-    public boolean isPowerOfFour(int n) {
-        return n > 0 &&
-               (n & (n - 1)) == 0 &&
-               (n - 1) % 3 == 0;
-    }
-}
-```
-
-```python
-class Solution:
-    def isPowerOfFour(self, n: int) -> bool:
-        return n > 0 and (n & (n - 1)) == 0 and (n - 1) % 3 == 0
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(1)** |
-| Space | **O(1)** |
-
-- Approach: Check if n is positive, has only one bit set (power of 2), and the single set bit is at an odd position (0-indexed) which makes it a power of 4.
-- Dry run (n=16):
-  - 16 > 0 → true
-  - 16 & 15 = 0 → true
-  - (16 - 1) % 3 = 15 % 3 = 0 → true
-  - Returns true
-
----
-
-## Complement of Base 10 Integer (LeetCode 1009)
-
-[1009. Complement of Base 10 Integer](https://leetcode.com/problems/complement-of-base-10-integer/)
-
-The **complement** of an integer is the integer you get when you flip all the `0`'s to `1`'s and all the `1`'s to `0`'s in its binary representation.
-
-- For example, The integer `5` is `"101"` in binary and its **complement** is `"010"` which is the integer `2`.
-
-Given an integer `n`, return _its complement_.
-
-**Example 1:**
-
-**Input:** n = 5
-**Output:** 2
-**Explanation:** 5 is "101" in binary, with complement "010" in binary, which is 2 in base-10.
-
-**Example 2:**
-
-**Input:** n = 7
-**Output:** 0
-**Explanation:** 7 is "111" in binary, with complement "000" in binary, which is 0 in base-10.
-
-**Example 3:**
-
-**Input:** n = 10
-**Output:** 5
-**Explanation:** 10 is "1010" in binary, with complement "0101" in binary, which is 5 in base-10.
-
-```java
-class Solution {
-
-    public int bitwiseComplement(int n) {
-        if (n == 0)
-            return 1;
-        int mask = 1;
-        while (mask <= n) {
-            mask <<= 1;
-        }
-        return ((mask - 1) ^ n);
-    }
-}
-```
-
-```python
-class Solution:
-    def bitwiseComplement(self, n: int) -> int:
-        if n == 0:
-            return 1
-        mask = 1
-        while mask <= n:
-            mask <<= 1
-        return (mask - 1) ^ n
-```
-
-| Type  | Value         |
-| ----- | ------------- |
-| Time  | **O(log(n))** |
-| Space | **O(1)**      |
-
-- Approach: Find a mask with all 1s of the same length as the binary representation of n. Then XOR the mask with n to get the complement.
-- Dry run (n=5):
-  - n=5 (binary 101)
-  - mask=1. Loop: mask becomes 2, 4, 8. Stops at 8.
-  - mask - 1 = 7 (binary 111)
-  - 7 ^ 5 = 111 ^ 101 = 010 (2)
-  - Returns 2.
-
----
-
-## Binary Number with Alternating Bits (LeetCode 693)
-
-[693. Binary Number with Alternating Bits](https://leetcode.com/problems/binary-number-with-alternating-bits/)
-
-Given a positive integer, check whether it has alternating bits: namely, if two adjacent bits will always have different values.
-
-**Example 1:**
-
-**Input:** n = 5
-**Output:** true
-**Explanation:** The binary representation of 5 is: 101
-
-**Example 2:**
-
-**Input:** n = 7
-**Output:** false
-**Explanation:** The binary representation of 7 is: 111.
-
-**Example 3:**
-
-**Input:** n = 11
-**Output:** false
-**Explanation:** The binary representation of 11 is: 1011
-
-```java
-class Solution {
-    public boolean hasAlternatingBits(int n) {
-         int x = n ^ (n >> 1);
-        return (x & (x + 1)) == 0;
-    }
-}
-```
-
-```python
-class Solution:
-    def hasAlternatingBits(self, n: int) -> bool:
-        x = n ^ (n >> 1)
-        return (x & (x + 1)) == 0
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(1)** |
-| Space | **O(1)** |
-
-- Approach: XOR the number with `n >> 1`. If the bits alternate, the result will be all 1s. Then `x & (x + 1)` will be 0.
-- Dry run (n = 5):
-  - 5 (101) ^ 2 (010) = 7 (111)
-  - 7 & 8 = 0 -> returns true.
----
-## Binary to Decimal (GeeksforGeeks)
-
-[Binary to Decimal](https://www.geeksforgeeks.org/program-binary-to-decimal-conversion/)
-
-> Given a binary string representation of a number, convert it to its decimal integer value.
-
-**Example 1:**
-**Input:** binary = "11100"
-**Output:** 28
-
-**Example 2:**
-**Input:** binary = "101"
-**Output:** 5
-
-```java
-public class Solution {
-    public int binaryToDecimal(String binary) {
-        int num = 0;
-        for (int i = 0; i < binary.length(); i++) {
-            num = num * 2 + (binary.charAt(i) - '0');
-        }
-        return num;
-    }
-}
-```
-
-```python
-class Solution:
-    def binaryToDecimal(self, binary: str) -> int:
-        num = 0
-        for char in binary:
-            num = num * 2 + (ord(char) - ord('0'))
-        return num
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(N)** |
-| Space | **O(1)** |
-
-- Approach: Iterate through the binary string from left to right. Multiply the current value by 2 and add the value of the current bit (0 or 1).
-- Dry run (binary = "11100"):
-  - i=0 ('1') -> num = 0*2 + 1 = 1
-  - i=1 ('1') -> num = 1*2 + 1 = 3
-  - i=2 ('1') -> num = 3*2 + 1 = 7
-  - i=3 ('0') -> num = 7*2 + 0 = 14
-  - i=4 ('0') -> num = 14*2 + 0 = 28
-  - Returns 28.
-
----
-
-## Decimal to Binary (GeeksforGeeks)
-
-[Decimal to Binary](https://www.geeksforgeeks.org/program-decimal-binary-conversion/)
-
-> Given a decimal integer `n`, return its binary string representation.
-
-**Example 1:**
-**Input:** n = 28
-**Output:** "11100"
-
-**Example 2:**
-**Input:** n = 5
-**Output:** "101"
-
-```java
-public class Solution {
-    public String decimalToBinary(int n) {
-        if (n == 0) return "0";
-        StringBuilder binary = new StringBuilder();
-        while (n > 0) {
-            binary.append(n % 2);
-            n = n / 2;
-        }
-        return binary.reverse().toString();
-    }
-}
-```
-
-```python
-class Solution:
-    def decimalToBinary(self, n: int) -> str:
-        if n == 0:
-            return "0"
-        binary = ""
-        while n > 0:
-            binary = str(n % 2) + binary
-            n = n // 2
-        return binary
-```
-
-| Type  | Value        |
-| ----- | ------------ |
-| Time  | **O(log N)** |
-| Space | **O(log N)** |
-
-- Approach: Repeatedly divide the decimal number by 2 and keep track of the remainders. The remainders in reverse order form the binary representation.
-- Dry run (n = 28):
-  - 28 % 2 = 0, n becomes 14. binary = "0"
-  - 14 % 2 = 0, n becomes 7. binary = "00"
-  - 7 % 2 = 1, n becomes 3. binary = "100"
-  - 3 % 2 = 1, n becomes 1. binary = "1100"
-  - 1 % 2 = 1, n becomes 0. binary = "11100"
-  - Loop ends, returns "11100".

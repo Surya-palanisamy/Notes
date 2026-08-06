@@ -38,6 +38,8 @@ class Solution:
   - Right depth = 1 + max(1,1) = 2
   - Return max(1,2) = 2
 
+---
+
 ## Preorder Traversal (LeetCode 144)
 
 [144. Binary Tree Preorder Traversal](https://leetcode.com/problems/binary-tree-preorder-traversal/)
@@ -194,100 +196,56 @@ class Solution:
 
 ---
 
-## Search in a Binary Search Tree (Leetcode 700)
+## Same Tree (leetcode 100)
 
-[700. Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/)
+[100. Same Tree](https://leetcode.com/problems/same-tree/)
 
-> You are given the `root` of a binary search tree (BST) and an integer `key`. Search for the node whose value equals `key` and return `true` if it exists, otherwise `false`.
+> Given the roots of two binary trees `p` and `q`, write a function to check if they are the same or not.
+
+> Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.
 
 **Example 1:**
-**Input:** `root = [4,2,7,1,3], key = 2`
-**Output:** `true`
 
-```java
-public boolean search(Node root, int key) {
-    if (root == null) return false;
-    if (root.data == key) return true;
-    if (key < root.data)
-        return search(root.left, key);
-    else
-        return search(root.right, key);
-}
-```
+![](https://assets.leetcode.com/uploads/2020/12/20/ex1.jpg)
 
-```python
-class Solution:
-    def searchBST(self, root, val):
-        if not root:
-            return None
-        if root.val == val:
-            return root
-        if val < root.val:
-            return self.searchBST(root.left, val)
-        else:
-            return self.searchBST(root.right, val)
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(h)** |
-| Space | **O(h)** |
-
-- Approach: Recursively search left or right subtree based on whether the key is smaller or greater than current node. Time and space bounds depend on tree height `h` (worst case `O(n)`).
-- Dry run (root=[4,2,7,1,3], key=2):
-  - root=4, key=2 < 4 → go left
-  - root=2, key==2 → return true
-
-## Validate Binary Search Tree (leetcode 98)
-
-[98. Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/)
-
-> Given the `root` of a binary tree, *determine if it is a valid binary search tree (BST)*.
-
-> A **valid BST** is defined as follows:
-
-- The left subtree of a node contains only nodes with keys **strictly less than** the node's key.
-- The right subtree of a node contains only nodes with keys **strictly greater than** the node's key.
-- Both the left and right subtrees must also be binary search trees.
-
-![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772346769/tree1_ukhech.jpg](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772346769/tree1_ukhech.jpg)
-
-**Input:** root = [2,1,3]
+**Input:** p = [1,2,3], q = [1,2,3]
 **Output:** true
 
-![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772346770/tree2_ruwb2c.jpg](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772346770/tree2_ruwb2c.jpg)
+**Example 2:**
 
-**Input:** root = [5,1,4,null,null,3,6]
+![](https://assets.leetcode.com/uploads/2020/12/20/ex2.jpg)
+
+**Input:** p = [1,2], q = [1,null,2]
 **Output:** false
 
-**Explanation:** The root node's value is 5 but its right child's value is 4.
+**Example 3:**
+
+![](https://assets.leetcode.com/uploads/2020/12/20/ex3.jpg)
+
+**Input:** p = [1,2,1], q = [1,1,2]
+**Output:** false
 
 ```java
 class Solution {
-    public boolean isValidBST(TreeNode root) {
-        return validate(root, Long.MIN_VALUE, Long.MAX_VALUE);
-    }
-    public boolean validate(TreeNode node, long min, long max) {
-        if (node == null) return true;
-        if (node.val <= min || node.val >= max) {
-            return false;
-        }
-        return validate(node.left, min, node.val) &&
-               validate(node.right, node.val, max);
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+        if (p == null && q == null) return true;
+        if (p == null || q == null) return false;
+        if (p.val != q.val) return false;
+        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
     }
 }
 ```
 
 ```python
 class Solution:
-    def isValidBST(self, root):
-        def validate(node, low, high):
-            if not node:
-                return True
-            if not (low < node.val < high):
-                return False
-            return validate(node.left, low, node.val) and validate(node.right, node.val, high)
-        return validate(root, float('-inf'), float('inf'))
+    def isSameTree(self, p, q):
+        if not p and not q:
+            return True
+        if not p or not q:
+            return False
+        if p.val != q.val:
+            return False
+        return self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right)
 ```
 
 | Metric | Value    |
@@ -295,10 +253,9 @@ class Solution:
 | Time   | **O(n)** |
 | Space  | **O(h)** |
 
-- Dry run (root=[2,1,3]):
-  - validate(2, -INF, INF) -> true. Left = validate(1, -INF, 2)
-  - validate(1, -INF, 2) -> true.
-  - Right = validate(3, 2, INF) -> true. Returns true.
+- Dry run (p=[1,2], q=[1,null,2]):
+  - isSameTree(1,1) -> val matches. Left: isSameTree(2,null)
+  - (2,null) -> returns false. Final return false.
 
 ---
 
@@ -360,69 +317,6 @@ class Solution:
 - Dry run (root=[2,1,3]):
   - invertTree(2): swap left(1) and right(3) -> left=3, right=1.
   - recurse on new left(3) and right(1). Leaves return null. Result is [2,3,1].
-
----
-
-## Same Tree (leetcode 100)
-
-[100. Same Tree](https://leetcode.com/problems/same-tree/)
-
-> Given the roots of two binary trees `p` and `q`, write a function to check if they are the same or not.
-
-> Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.
-
-**Example 1:**
-
-![](https://assets.leetcode.com/uploads/2020/12/20/ex1.jpg)
-
-**Input:** p = [1,2,3], q = [1,2,3]
-**Output:** true
-
-**Example 2:**
-
-![](https://assets.leetcode.com/uploads/2020/12/20/ex2.jpg)
-
-**Input:** p = [1,2], q = [1,null,2]
-**Output:** false
-
-**Example 3:**
-
-![](https://assets.leetcode.com/uploads/2020/12/20/ex3.jpg)
-
-**Input:** p = [1,2,1], q = [1,1,2]
-**Output:** false
-
-```java
-class Solution {
-    public boolean isSameTree(TreeNode p, TreeNode q) {
-        if (p == null && q == null) return true;
-        if (p == null || q == null) return false;
-        if (p.val != q.val) return false;
-        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
-    }
-}
-```
-
-```python
-class Solution:
-    def isSameTree(self, p, q):
-        if not p and not q:
-            return True
-        if not p or not q:
-            return False
-        if p.val != q.val:
-            return False
-        return self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right)
-```
-
-| Metric | Value    |
-| ------ | -------- |
-| Time   | **O(n)** |
-| Space  | **O(h)** |
-
-- Dry run (p=[1,2], q=[1,null,2]):
-  - isSameTree(1,1) -> val matches. Left: isSameTree(2,null)
-  - (2,null) -> returns false. Final return false.
 
 ---
 
@@ -589,142 +483,74 @@ class Solution:
 
 ---
 
-## Kth Smallest Element in a BST (LeetCode 230)
+## N-ary Tree Level Order Traversal (LeetCode 429)
 
-[230. Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
+[429. N-ary Tree Level Order Traversal](https://leetcode.com/problems/n-ary-tree-level-order-traversal/)
 
-> Given the `root` of a binary search tree, and an integer `k`, return _the_ `kth` _smallest value (**1-indexed**) of all the values of the nodes in the tree_.
+> Given an n-ary tree, return the level order traversal of its nodes' values.
 
 **Example 1:**
-
-![](https://assets.leetcode.com/uploads/2021/01/28/kthtree1.jpg)
-
-**Input:** root = [3,1,4,null,2], k = 1
-**Output:** 1
+**Input:** root = [1,null,3,2,4,null,5,6]
+**Output:** [[1],[3,2,4],[5,6]]
 
 **Example 2:**
-
-![](https://assets.leetcode.com/uploads/2021/01/28/kthtree2.jpg)
-
-**Input:** root = [5,3,6,2,4,null,null,1], k = 3
-**Output:** 3
+**Input:** root = [1,null,2,3,4,5,null,null,6,7,null,8,null,9,10,null,null,11,null,12,null,13,null,null,14]
+**Output:** [[1],[2,3,4,5],[6,7,8,9,10],[11,12,13],[14]]
 
 ```java
+import java.util.*;
 class Solution {
-
-    int count = 0;
-    int result = 0;
-    public int kthSmallest(TreeNode root, int k) {
-        inorder(root, k);
-        return result;
-    }
-    private void inorder(TreeNode node, int k) {
-        if (node == null)
-            return;
-        inorder(node.left, k);
-        count++;
-        if (count == k) {
-            result = node.val;
-            return;
+    public List<List<Integer>> levelOrder(Node root) {
+        List<List<Integer>> result = new ArrayList<>();
+        if (root == null) return result;
+        Queue<Node> queue = new LinkedList<>();
+        queue.add(root);
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            List<Integer> level = new ArrayList<>();
+            for (int i = 0; i < size; i++) {
+                Node node = queue.poll();
+                level.add(node.val);
+                for (Node child : node.children) {
+                    queue.add(child);
+                }
+            }
+            result.add(level);
         }
-        inorder(node.right, k);
+        return result;
     }
 }
 ```
 
 ```python
 class Solution:
-    def kthSmallest(self, root, k):
-        self.count = 0
-        self.result = 0
-
-        def inorder(node):
-            if not node: return
-            inorder(node.left)
-            self.count += 1
-            if self.count == k:
-                self.result = node.val
-                return
-            inorder(node.right)
-
-        inorder(root)
-        return self.result
+    def levelOrder(self, root: 'Node') -> List[List[int]]:
+        if not root:
+            return []
+        result = []
+        queue = [root]
+        while queue:
+            level = []
+            next_queue = []
+            for node in queue:
+                level.append(node.val)
+                for child in node.children:
+                    next_queue.append(child)
+            result.append(level)
+            queue = next_queue
+        return result
 ```
 
 | Type  | Value    |
 | ----- | -------- |
 | Time  | **O(n)** |
-| Space | **O(h)** |
+| Space | **O(n)** |
 
-- Approach: Inorder traversal of a BST yields values in sorted order. We traverse left, increment count, and when count matches `k`, we record the result.
-- Dry run (root=[3,1,4,null,2], k=1):
-  - inorder(3). left: inorder(1). left: null.
-  - count++ -> 1.
-  - count==1 -> result=1. Return.
-  - Returns 1.
-
----
-
-## Convert Sorted Array to Binary Search Tree (LeetCode 108)
-
-[108. Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/)
-
-> Given an integer array nums where the elements are sorted in ascending order, convert it to a height-balanced binary search tree.
-
-**Example 1:**
-**Input:** nums = [-10,-3,0,5,9]
-**Output:** [0,-3,9,-10,null,5]
-
-**Example 2:**
-**Input:** nums = [1,3]
-**Output:** [3,1]
-
-```java
-class Solution {
-    public TreeNode sortedArrayToBST(int[] nums) {
-        return build(nums, 0, nums.length - 1);
-    }
-
-    private TreeNode build(int[] nums, int l, int r) {
-        if (l > r)
-            return null;
-
-        int mid = (l + r) / 2;
-        TreeNode root = new TreeNode(nums[mid]);
-
-        root.left = build(nums, l, mid - 1);
-        root.right = build(nums, mid + 1, r);
-
-        return root;
-    }
-}
-```
-
-```python
-class Solution:
-    def sortedArrayToBST(self, nums):
-        def build(l, r):
-            if l > r: return None
-            mid = (l + r) // 2
-            root = TreeNode(nums[mid])
-            root.left = build(l, mid - 1)
-            root.right = build(mid + 1, r)
-            return root
-
-        return build(0, len(nums) - 1)
-```
-
-| Type  | Value        |
-| ----- | ------------ |
-| Time  | **O(n)**     |
-| Space | **O(log n)** |
-
-- Approach: Divide and conquer. Select the middle element as the root and recursively build the left and right subtrees from the left and right halves of the array.
-- Dry run (nums=[-10,-3,0,5,9]):
-  - mid=2, root=0. Left: build([-10,-3]). Right: build([5,9]).
-  - Left mid=0, root=-10. Right sub of -10 is -3.
-  - Right mid=0, root=5. Right sub of 5 is 9.
-  - Returns tree: [0,-10,5,null,-3,null,9].
+- Approach: BFS using a queue. Process all nodes at the current level before moving to the next level.
+- Dry run (root = [1,null,3,2,4,null,5,6]):
+  - Level 0: queue=[1]. Process 1, add children 3,2,4. result=[[1]]
+  - Level 1: queue=[3,2,4]. Process all, add children of 3 (5,6). result=[[1],[3,2,4]]
+  - Level 2: queue=[5,6]. Process all. result=[[1],[3,2,4],[5,6]]
 
 ---
 
@@ -874,71 +700,251 @@ class Solution:
 
 ---
 
-## N-ary Tree Level Order Traversal (LeetCode 429)
+## Search in a Binary Search Tree (Leetcode 700)
 
-[429. N-ary Tree Level Order Traversal](https://leetcode.com/problems/n-ary-tree-level-order-traversal/)
+[700. Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/)
 
-> Given an n-ary tree, return the level order traversal of its nodes' values.
+> You are given the `root` of a binary search tree (BST) and an integer `key`. Search for the node whose value equals `key` and return `true` if it exists, otherwise `false`.
 
 **Example 1:**
-**Input:** root = [1,null,3,2,4,null,5,6]
-**Output:** [[1],[3,2,4],[5,6]]
-
-**Example 2:**
-**Input:** root = [1,null,2,3,4,5,null,null,6,7,null,8,null,9,10,null,null,11,null,12,null,13,null,null,14]
-**Output:** [[1],[2,3,4,5],[6,7,8,9,10],[11,12,13],[14]]
+**Input:** `root = [4,2,7,1,3], key = 2`
+**Output:** `true`
 
 ```java
-import java.util.*;
+public boolean search(Node root, int key) {
+    if (root == null) return false;
+    if (root.data == key) return true;
+    if (key < root.data)
+        return search(root.left, key);
+    else
+        return search(root.right, key);
+}
+```
+
+```python
+class Solution:
+    def searchBST(self, root, val):
+        if not root:
+            return None
+        if root.val == val:
+            return root
+        if val < root.val:
+            return self.searchBST(root.left, val)
+        else:
+            return self.searchBST(root.right, val)
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(h)** |
+| Space | **O(h)** |
+
+- Approach: Recursively search left or right subtree based on whether the key is smaller or greater than current node. Time and space bounds depend on tree height `h` (worst case `O(n)`).
+- Dry run (root=[4,2,7,1,3], key=2):
+  - root=4, key=2 < 4 → go left
+  - root=2, key==2 → return true
+
+---
+
+## Convert Sorted Array to Binary Search Tree (LeetCode 108)
+
+[108. Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/)
+
+> Given an integer array nums where the elements are sorted in ascending order, convert it to a height-balanced binary search tree.
+
+**Example 1:**
+**Input:** nums = [-10,-3,0,5,9]
+**Output:** [0,-3,9,-10,null,5]
+
+**Example 2:**
+**Input:** nums = [1,3]
+**Output:** [3,1]
+
+```java
 class Solution {
-    public List<List<Integer>> levelOrder(Node root) {
-        List<List<Integer>> result = new ArrayList<>();
-        if (root == null) return result;
-        Queue<Node> queue = new LinkedList<>();
-        queue.add(root);
-        while (!queue.isEmpty()) {
-            int size = queue.size();
-            List<Integer> level = new ArrayList<>();
-            for (int i = 0; i < size; i++) {
-                Node node = queue.poll();
-                level.add(node.val);
-                for (Node child : node.children) {
-                    queue.add(child);
-                }
-            }
-            result.add(level);
-        }
-        return result;
+    public TreeNode sortedArrayToBST(int[] nums) {
+        return build(nums, 0, nums.length - 1);
+    }
+
+    private TreeNode build(int[] nums, int l, int r) {
+        if (l > r)
+            return null;
+
+        int mid = (l + r) / 2;
+        TreeNode root = new TreeNode(nums[mid]);
+
+        root.left = build(nums, l, mid - 1);
+        root.right = build(nums, mid + 1, r);
+
+        return root;
     }
 }
 ```
 
 ```python
 class Solution:
-    def levelOrder(self, root: 'Node') -> List[List[int]]:
-        if not root:
-            return []
-        result = []
-        queue = [root]
-        while queue:
-            level = []
-            next_queue = []
-            for node in queue:
-                level.append(node.val)
-                for child in node.children:
-                    next_queue.append(child)
-            result.append(level)
-            queue = next_queue
-        return result
+    def sortedArrayToBST(self, nums):
+        def build(l, r):
+            if l > r: return None
+            mid = (l + r) // 2
+            root = TreeNode(nums[mid])
+            root.left = build(l, mid - 1)
+            root.right = build(mid + 1, r)
+            return root
+
+        return build(0, len(nums) - 1)
+```
+
+| Type  | Value        |
+| ----- | ------------ |
+| Time  | **O(n)**     |
+| Space | **O(log n)** |
+
+- Approach: Divide and conquer. Select the middle element as the root and recursively build the left and right subtrees from the left and right halves of the array.
+- Dry run (nums=[-10,-3,0,5,9]):
+  - mid=2, root=0. Left: build([-10,-3]). Right: build([5,9]).
+  - Left mid=0, root=-10. Right sub of -10 is -3.
+  - Right mid=0, root=5. Right sub of 5 is 9.
+  - Returns tree: [0,-10,5,null,-3,null,9].
+
+---
+
+## Validate Binary Search Tree (leetcode 98)
+
+[98. Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/)
+
+> Given the `root` of a binary tree, *determine if it is a valid binary search tree (BST)*.
+
+> A **valid BST** is defined as follows:
+
+- The left subtree of a node contains only nodes with keys **strictly less than** the node's key.
+- The right subtree of a node contains only nodes with keys **strictly greater than** the node's key.
+- Both the left and right subtrees must also be binary search trees.
+
+![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772346769/tree1_ukhech.jpg](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772346769/tree1_ukhech.jpg)
+
+**Input:** root = [2,1,3]
+**Output:** true
+
+![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772346770/tree2_ruwb2c.jpg](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772346770/tree2_ruwb2c.jpg)
+
+**Input:** root = [5,1,4,null,null,3,6]
+**Output:** false
+
+**Explanation:** The root node's value is 5 but its right child's value is 4.
+
+```java
+class Solution {
+    public boolean isValidBST(TreeNode root) {
+        return validate(root, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+    public boolean validate(TreeNode node, long min, long max) {
+        if (node == null) return true;
+        if (node.val <= min || node.val >= max) {
+            return false;
+        }
+        return validate(node.left, min, node.val) &&
+               validate(node.right, node.val, max);
+    }
+}
+```
+
+```python
+class Solution:
+    def isValidBST(self, root):
+        def validate(node, low, high):
+            if not node:
+                return True
+            if not (low < node.val < high):
+                return False
+            return validate(node.left, low, node.val) and validate(node.right, node.val, high)
+        return validate(root, float('-inf'), float('inf'))
+```
+
+| Metric | Value    |
+| ------ | -------- |
+| Time   | **O(n)** |
+| Space  | **O(h)** |
+
+- Dry run (root=[2,1,3]):
+  - validate(2, -INF, INF) -> true. Left = validate(1, -INF, 2)
+  - validate(1, -INF, 2) -> true.
+  - Right = validate(3, 2, INF) -> true. Returns true.
+
+---
+
+## Kth Smallest Element in a BST (LeetCode 230)
+
+[230. Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
+
+> Given the `root` of a binary search tree, and an integer `k`, return _the_ `kth` _smallest value (**1-indexed**) of all the values of the nodes in the tree_.
+
+**Example 1:**
+
+![](https://assets.leetcode.com/uploads/2021/01/28/kthtree1.jpg)
+
+**Input:** root = [3,1,4,null,2], k = 1
+**Output:** 1
+
+**Example 2:**
+
+![](https://assets.leetcode.com/uploads/2021/01/28/kthtree2.jpg)
+
+**Input:** root = [5,3,6,2,4,null,null,1], k = 3
+**Output:** 3
+
+```java
+class Solution {
+
+    int count = 0;
+    int result = 0;
+    public int kthSmallest(TreeNode root, int k) {
+        inorder(root, k);
+        return result;
+    }
+    private void inorder(TreeNode node, int k) {
+        if (node == null)
+            return;
+        inorder(node.left, k);
+        count++;
+        if (count == k) {
+            result = node.val;
+            return;
+        }
+        inorder(node.right, k);
+    }
+}
+```
+
+```python
+class Solution:
+    def kthSmallest(self, root, k):
+        self.count = 0
+        self.result = 0
+
+        def inorder(node):
+            if not node: return
+            inorder(node.left)
+            self.count += 1
+            if self.count == k:
+                self.result = node.val
+                return
+            inorder(node.right)
+
+        inorder(root)
+        return self.result
 ```
 
 | Type  | Value    |
 | ----- | -------- |
 | Time  | **O(n)** |
-| Space | **O(n)** |
+| Space | **O(h)** |
 
-- Approach: BFS using a queue. Process all nodes at the current level before moving to the next level.
-- Dry run (root = [1,null,3,2,4,null,5,6]):
-  - Level 0: queue=[1]. Process 1, add children 3,2,4. result=[[1]]
-  - Level 1: queue=[3,2,4]. Process all, add children of 3 (5,6). result=[[1],[3,2,4]]
-  - Level 2: queue=[5,6]. Process all. result=[[1],[3,2,4],[5,6]]
+- Approach: Inorder traversal of a BST yields values in sorted order. We traverse left, increment count, and when count matches `k`, we record the result.
+- Dry run (root=[3,1,4,null,2], k=1):
+  - inorder(3). left: inorder(1). left: null.
+  - count++ -> 1.
+  - count==1 -> result=1. Return.
+  - Returns 1.
+
+---

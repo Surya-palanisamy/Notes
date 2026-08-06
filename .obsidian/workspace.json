@@ -11,10 +11,24 @@
             "id": "ca5b6d58636c7a82",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "DSA/DynamicProgramming.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "DynamicProgramming"
             }
           }
         ]
@@ -181,15 +195,15 @@
   },
   "active": "ca5b6d58636c7a82",
   "lastOpenFiles": [
+    "DSA/LinkedList.md",
+    "DSA/Arrays.md",
     "README.md",
     "DSA/DynamicProgramming.md",
-    "DSA/Arrays.md",
     "DSA/Strings.md",
     "Untitled.md",
     "DSA/Algorithms.md",
     "Database/SQL/DBMS.md",
     "Database/README.md",
-    "DSA/LinkedList.md",
     "DSA/Matrix.md"
   ]
 }

@@ -1,3 +1,145 @@
+## Contains Duplicate II (LeetCode 219)
+
+[219. Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/)
+
+> Given an integer array `nums` and an integer `k`, return `true` if there are two **distinct indices** `i` and `j` in the array such that `nums[i] == nums[j]` and `abs(i - j) <= k`.
+
+**Example 1:**
+
+**Input:** nums = [1,2,3,1], k = 3
+**Output:** true
+
+**Example 2:**
+
+**Input:** nums = [1,0,1,1], k = 1
+**Output:** true
+
+**Example 3:**
+
+**Input:** nums = [1,2,3,1,2,3], k = 2
+**Output:** false
+
+```java
+import java.util.*;
+class Solution {
+    public boolean containsNearbyDuplicate(int[] nums, int k) {
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            if (map.containsKey(nums[i]) && i - map.get(nums[i]) <= k) {
+                return true;
+            }
+            map.put(nums[i], i);
+        }
+        return false;
+    }
+}
+```
+
+```python
+class Solution:
+    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:
+        d = {}
+        for i in range(len(nums)):
+            if nums[i] in d and i - d[nums[i]] <= k:
+                return True
+            d[nums[i]] = i
+        return False
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(n)** |
+
+- Approach: Use a HashMap to store the last seen index of each element. Iterate through the array; if the current element is already in the map and the difference between the current index and its stored index is `<= k`, return true. Otherwise, update the index in the map.
+- Dry run (nums = [1,2,3,1], k = 3):
+  - i=0, num=1: map is empty. map = {1: 0}
+  - i=1, num=2: map = {1: 0, 2: 1}
+  - i=2, num=3: map = {1: 0, 2: 1, 3: 2}
+  - i=3, num=1: 1 is in map. 3 - map.get(1) = 3 - 0 = 3 <= 3 -> return true.
+
+---
+
+## Minimum Size Subarray Sum (LeetCode 209)
+
+[209. Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/)
+
+Given an array of positive integers `nums` and a positive integer `target`, return _the **minimal length** of a_ _subarray_ _whose sum is greater than or equal to_ `target`. If there is no such subarray, return `0` instead.
+
+**Example 1:**
+
+**Input:** target = 7, nums = [2,3,1,2,4,3]
+**Output:** 2
+**Explanation:** The subarray [4,3] has the minimal length under the problem constraint.
+
+**Example 2:**
+
+**Input:** target = 4, nums = [1,4,4]
+**Output:** 1
+
+**Example 3:**
+
+**Input:** target = 11, nums = [1,1,1,1,1,1,1,1]
+**Output:** 0
+
+**Constraints:**
+
+- `1 <= target <= 10^9`
+- `1 <= nums.length <= 10^5`
+- `1 <= nums[i] <= 10^4`
+
+```java
+class Solution {
+    public int minSubArrayLen(int target, int[] nums) {
+        int left = 0;
+        int sum = 0;
+        int minLen = Integer.MAX_VALUE;
+        for (int right = 0; right < nums.length; right++) {
+            sum += nums[right];
+            while (sum >= target) {
+                minLen = Math.min(minLen, right - left + 1);
+                sum -= nums[left];
+                left++;
+            }
+        }
+
+        return minLen == Integer.MAX_VALUE ? 0 : minLen;
+    }
+}
+```
+
+```python
+class Solution:
+    def minSubArrayLen(self, target: int, nums: List[int]) -> int:
+        left = 0
+        curr_sum = 0
+        min_len = float('inf')
+        for right in range(len(nums)):
+            curr_sum += nums[right]
+            while curr_sum >= target:
+                min_len = min(min_len, right - left + 1)
+                curr_sum -= nums[left]
+                left += 1
+        return min_len if min_len != float('inf') else 0
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Sliding window. Expand the right pointer to increase the sum. When the sum meets or exceeds the target, shrink from the left to find the minimum window, then continue expanding right.
+- Dry run (target = 7, nums = [2,3,1,2,4,3]):
+  - right=0: sum=2. < 7.
+  - right=1: sum=5. < 7.
+  - right=2: sum=6. < 7.
+  - right=3: sum=8. >= 7 → minLen=4. Shrink: sum=6, left=1. < 7.
+  - right=4: sum=10. >= 7 → minLen=4. Shrink: sum=7, left=2 → minLen=3. Shrink: sum=6, left=3. < 7.
+  - right=5: sum=9. >= 7 → minLen=3. Shrink: sum=7, left=4 → minLen=2. Shrink: sum=3, left=5. < 7.
+  - Return minLen = 2.
+
+---
+
 ## Longest Substring Without Repeating Characters (LeetCode 3)
 
 [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
@@ -212,143 +354,3 @@ class Solution:
   - Continues... final ans=4.
 
 ---
-
-## Minimum Size Subarray Sum (LeetCode 209)
-
-[209. Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/)
-
-Given an array of positive integers `nums` and a positive integer `target`, return _the **minimal length** of a_ _subarray_ _whose sum is greater than or equal to_ `target`. If there is no such subarray, return `0` instead.
-
-**Example 1:**
-
-**Input:** target = 7, nums = [2,3,1,2,4,3]
-**Output:** 2
-**Explanation:** The subarray [4,3] has the minimal length under the problem constraint.
-
-**Example 2:**
-
-**Input:** target = 4, nums = [1,4,4]
-**Output:** 1
-
-**Example 3:**
-
-**Input:** target = 11, nums = [1,1,1,1,1,1,1,1]
-**Output:** 0
-
-**Constraints:**
-
-- `1 <= target <= 10^9`
-- `1 <= nums.length <= 10^5`
-- `1 <= nums[i] <= 10^4`
-
-```java
-class Solution {
-    public int minSubArrayLen(int target, int[] nums) {
-        int left = 0;
-        int sum = 0;
-        int minLen = Integer.MAX_VALUE;
-        for (int right = 0; right < nums.length; right++) {
-            sum += nums[right];
-            while (sum >= target) {
-                minLen = Math.min(minLen, right - left + 1);
-                sum -= nums[left];
-                left++;
-            }
-        }
-
-        return minLen == Integer.MAX_VALUE ? 0 : minLen;
-    }
-}
-```
-
-```python
-class Solution:
-    def minSubArrayLen(self, target: int, nums: List[int]) -> int:
-        left = 0
-        curr_sum = 0
-        min_len = float('inf')
-        for right in range(len(nums)):
-            curr_sum += nums[right]
-            while curr_sum >= target:
-                min_len = min(min_len, right - left + 1)
-                curr_sum -= nums[left]
-                left += 1
-        return min_len if min_len != float('inf') else 0
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(n)** |
-| Space | **O(1)** |
-
-- Approach: Sliding window. Expand the right pointer to increase the sum. When the sum meets or exceeds the target, shrink from the left to find the minimum window, then continue expanding right.
-- Dry run (target = 7, nums = [2,3,1,2,4,3]):
-  - right=0: sum=2. < 7.
-  - right=1: sum=5. < 7.
-  - right=2: sum=6. < 7.
-  - right=3: sum=8. >= 7 → minLen=4. Shrink: sum=6, left=1. < 7.
-  - right=4: sum=10. >= 7 → minLen=4. Shrink: sum=7, left=2 → minLen=3. Shrink: sum=6, left=3. < 7.
-  - right=5: sum=9. >= 7 → minLen=3. Shrink: sum=7, left=4 → minLen=2. Shrink: sum=3, left=5. < 7.
-  - Return minLen = 2.
-
----
-
-## Contains Duplicate II (LeetCode 219)
-
-[219. Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/)
-
-> Given an integer array `nums` and an integer `k`, return `true` if there are two **distinct indices** `i` and `j` in the array such that `nums[i] == nums[j]` and `abs(i - j) <= k`.
-
-**Example 1:**
-
-**Input:** nums = [1,2,3,1], k = 3
-**Output:** true
-
-**Example 2:**
-
-**Input:** nums = [1,0,1,1], k = 1
-**Output:** true
-
-**Example 3:**
-
-**Input:** nums = [1,2,3,1,2,3], k = 2
-**Output:** false
-
-```java
-import java.util.*;
-class Solution {
-    public boolean containsNearbyDuplicate(int[] nums, int k) {
-        Map<Integer, Integer> map = new HashMap<>();
-        for (int i = 0; i < nums.length; i++) {
-            if (map.containsKey(nums[i]) && i - map.get(nums[i]) <= k) {
-                return true;
-            }
-            map.put(nums[i], i);
-        }
-        return false;
-    }
-}
-```
-
-```python
-class Solution:
-    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:
-        d = {}
-        for i in range(len(nums)):
-            if nums[i] in d and i - d[nums[i]] <= k:
-                return True
-            d[nums[i]] = i
-        return False
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(n)** |
-| Space | **O(n)** |
-
-- Approach: Use a HashMap to store the last seen index of each element. Iterate through the array; if the current element is already in the map and the difference between the current index and its stored index is `<= k`, return true. Otherwise, update the index in the map.
-- Dry run (nums = [1,2,3,1], k = 3):
-  - i=0, num=1: map is empty. map = {1: 0}
-  - i=1, num=2: map = {1: 0, 2: 1}
-  - i=2, num=3: map = {1: 0, 2: 1, 3: 2}
-  - i=3, num=1: 1 is in map. 3 - map.get(1) = 3 - 0 = 3 <= 3 -> return true.

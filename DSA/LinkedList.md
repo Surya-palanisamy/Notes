@@ -26,6 +26,8 @@ head=CreateList(arr)
 printList(head)
 ```
 
+---
+
 ## Reverse Linked List (LeetCode 206)
 
 [206. Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/)
@@ -84,73 +86,6 @@ class Solution:
 
 ---
 
-## Detect cycle in linked list (leetcode 141)
-
-[141. Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/)
-
-![Cycle](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772339718/circularlinkedlist_oggopt.png)
-
-> Given `head`, the head of a linked list, determine if the linked list has a cycle in it.
-
-**Example 1:**
-**Input:** `head = [3,2,0,-4], pos = 1`
-**Output:** `true`
-
-**Example 2:**
-**Input:** `head = [1], pos = -1`
-**Output:** `false`
-
-```java
-class Solution {
-    public boolean hasCycle(ListNode head) {
-        if(head==null){
-            return false;
-        }
-        ListNode slow=head;
-        ListNode fast=head;
-        while(fast!=null && fast.next!=null){
-            slow=slow.next;
-            fast=fast.next.next;
-            if(slow==fast){
-                return true;
-            }
-        }
-        return false;
-    }
-}
-```
-
-```python
-class Solution:
-    def hasCycle(self, head):
-        if not head:
-            return False
-
-        slow = fast = head
-        while fast and fast.next:
-            slow = slow.next
-            fast = fast.next.next
-            if slow == fast:
-                return True
-
-        return False
-```
-
-![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772347011/Image-3_t2fcxt.gif](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772347011/Image-3_t2fcxt.gif)
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(n)** |
-| Space | **O(1)** |
-
-- Approach: Use Floyd's Tortoise and Hare algorithm. Move slow pointer
-  by 1 and fast by 2. If they meet, there's a cycle.
-- Dry run (head=[3,2,0,-4], tail connects to index 1):
-  - slow=3, fast=3
-  - slow=2, fast=0
-  - slow=0, fast=2
-  - slow=-4, fast=-4 → cycle detected → true
-
 ## Middle of linked list (leetcode 876)
 
 [876. Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/)
@@ -206,306 +141,6 @@ class Solution:
   - slow=2, fast=3
   - slow=3, fast=5
   - fast.next=null → stop → middle = 3
-
-## Remove nth node from end of linked list (leetcode 19)
-
-[19. Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
-
-> Given the `head` of a linked list, remove the `nth` node from the end of the list and return its head.
-
-**Example 1:**
-**Input:** `head = [1,2,3,4,5], n = 2`
-**Output:** `[1,2,3,5]`
-
-**Example 2:**
-**Input:** `head = [1], n = 1`
-
-```java
-class Solution {
-    public ListNode removeNthFromEnd(ListNode head, int n) {
-        ListNode slow = head;
-        ListNode fast = head;
-        for (int i = 0; i < n; i++) {
-
-            fast = fast.next;
-        }
-        if (fast == null) return head.next;
-        while (fast.next != null) {
-            slow = slow.next;
-            fast = fast.next;
-        }
-        slow.next = slow.next.next;
-        return head;
-    }
-}
-```
-
-```python
-class Solution:
-    def removeNthFromEnd(self, head, n: int):
-        slow = head
-        fast = head
-        # Move fast n steps ahead
-        for _ in range(n):
-            fast = fast.next
-        # Edge case: remove first node
-        if fast is None:
-            return head.next
-        # Move both pointers
-        while fast.next:
-            slow = slow.next
-            fast = fast.next
-        # Delete node
-        slow.next = slow.next.next
-        return head
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(n)** |
-| Space | **O(1)** |
-
-- Approach: Maintain a gap of n between fast and slow pointers. When
-  fast reaches end, slow will be just before the node to remove.
-- Dry run (head=[1,2,3,4,5], n=2):
-  - initial: dummy→1→2→3→4→5
-  - move fast 3 steps → fast at 3
-  - move both:
-    - fast=4 slow=1
-    - fast=5 slow=2
-    - fast=null slow=3
-  - delete slow.next (4)
-  - result: 1→2→3→5
-
-## Find Start of Cycle (LeetCode 142)
-
-[142. Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/)
-
-> Given the `head` of a linked list, return the node where the cycle begins. If there is no cycle, return `null`.
-
-**Example 1:**
-**Input:** `head = [3,2,0,-4], pos = 1`
-**Output:** `tail connects to node index 1`
-
-**Example 2:**
-**Input:** `head = [1,2], pos = 0`
-**Output:** `tail connects to node index 0`
-
-```java
-class Solution {
-    public ListNode detectCycle(ListNode head) {
-        ListNode slow=head;
-        ListNode fast=head;
-        while(fast!=null && fast.next!=null){
-            slow=slow.next;
-            fast=fast.next.next;
-            if(slow==fast){
-                slow=head;
-                while(slow!=fast){
-                    slow=slow.next;
-                    fast=fast.next;
-                }
-                return slow;
-            }
-        }
-        return null;
-    }
-}
-```
-
-```python
-class Solution:
-    def detectCycle(self, head):
-        slow = fast = head
-        while fast and fast.next:
-            slow = slow.next
-            fast = fast.next.next
-            if slow == fast:
-                slow = head
-                while slow != fast:
-                    slow = slow.next
-                    fast = fast.next
-                return slow
-        return None
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(n)** |
-| Space | **O(1)** |
-
-- Approach: Phase 1: Detect cycle with Floyd's algorithm. Phase 2: Reset slow to head, move both one step at a time until they meet at cycle start.
-- Dry run (head=[3,2,0,-4], tail→node 1):
-  - Phase 1: slow=3,fast=3 → slow=2,fast=0 → slow=0,fast=2 → slow=-4,fast=-4 → meet!
-  - Phase 2: slow=head=3, fast=-4. Move both by 1: slow=2, fast=0 → slow=0, fast=2 → slow=2, fast=-4... eventually both meet at node 2 (cycle start).
-
-## Remove cycle from linked list (GeeksforGeeks)
-
-[Remove loop in Linked List](https://www.geeksforgeeks.org/remove-loop-in-linked-list/)
-
-> Given the `head` of a linked list that may contain a cycle, remove the cycle if it exists by setting the `next` pointer of the last node in the cycle to `null`.
-
-**Example 1:**
-**Input:** `head = [1,2,3,4,5], pos=2 (cycle on 3)`
-**Output:** `[1,2,3,4,5]`
-
-```java
-class Solution {
-    public void removeCycle(ListNode head) {
-        if(head==null || head.next==null){
-            return;
-        }
-        ListNode slow=head;
-        ListNode fast=head;
-        boolean hasCycle=false;
-        while(fast!=null && fast.next!=null){
-            slow=slow.next;
-            fast=fast.next.next;
-            if(slow==fast){
-                hasCycle=true;
-                break;
-            }
-        }
-        if(!hasCycle){
-            return;
-        }
-        slow=head;
-        ListNode prev=null;
-        while(slow!=fast){
-            prev=fast;
-            slow=slow.next;
-            fast=fast.next;
-        }
-        prev.next=null;
-}
-}
-```
-
-```python
-class Solution:
-    def removeCycle(self, head):
-        if not head or not head.next:
-            return
-
-        slow = fast = head
-        has_cycle = False
-
-        while fast and fast.next:
-            slow = slow.next
-            fast = fast.next.next
-            if slow == fast:
-                has_cycle = True
-                break
-
-        if not has_cycle:
-            return
-
-        slow = head
-        prev = None
-        while slow != fast:
-            prev = fast
-            slow = slow.next
-            fast = fast.next
-
-        prev.next = None
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(n)** |
-| Space | **O(1)** |
-
-- Approach: Detect cycle with Floyd's algorithm. Once cycle start is found, track the previous node. When slow and fast meet at cycle start, set prev.next = null to break the cycle.
-- Dry run (head = [1,2,3,4,5], 5 → node 3):
-  - Phase 1: Detect meeting point at node 4
-  - Phase 2: Move slow to head, fast stays at meeting
-  - slow=1 fast=4 → slow=2 fast=5 → slow=3 fast=3 → cycle start found
-  - prev=5 (tracked during Phase 2) → prev.next = null
-  - Result: 1 → 2 → 3 → 4 → 5 → null
-
-## Merge Two Sorted Lists (leetcode 21)
-
-[21. Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/)
-
-> You are given the heads of two sorted linked lists `list1` and `list2`.
-
-> Merge the two lists into one **sorted** list. The list should be made by splicing together the nodes of the first two lists.
-
-> Return *the head of the merged linked list*.
-
-Example 1:
-
-**Input:** list1 = [1,2,4], list2 = [1,3,4]
-**Output:** [1,1,2,3,4,4]
-
-**Example 2:**
-
-**Input:** list1 = [], list2 = []
-**Output:** []
-
-**Example 3:**
-
-**Input:** list1 = [], list2 = [0]
-**Output:** [0]
-
-```java
-class Solution {
-    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        ListNode dummy = new ListNode(-1);
-        ListNode current = dummy;
-
-        while (list1 != null && list2 != null) {
-            if (list1.val <= list2.val) {
-                current.next = list1;
-                list1 = list1.next;
-            } else {
-                current.next = list2;
-                list2 = list2.next;
-            }
-            current = current.next;
-        }
-        if (list1 != null) {
-            current.next = list1;
-        } else {
-            current.next = list2;
-        }
-        return dummy.next;
-    }
-}
-```
-
-```python
-class Solution:
-    def mergeTwoLists(self, list1, list2):
-        dummy = ListNode(-1)
-        current = dummy
-
-        while list1 and list2:
-            if list1.val <= list2.val:
-                current.next = list1
-                list1 = list1.next
-            else:
-                current.next = list2
-                list2 = list2.next
-            current = current.next
-
-        current.next = list1 if list1 else list2
-        return dummy.next
-```
-
-| Type             | Value               |
-| ---------------- | ------------------- |
-| Time Complexity  | **O(n + m)**        |
-| Space Complexity | **O(1)** (in-place) |
-
-- Dry run (list1=[1,2,4], list2=[1,3,4]):
-  - Compare 1<=1 → pick list1(1), list1→2
-  - Compare 2>1 → pick list2(1), list2→3
-  - Compare 2<=3 → pick list1(2), list1→4
-  - Compare 4>3 → pick list2(3), list2→4
-  - Compare 4<=4 → pick list1(4), list1→null
-  - list1 null → attach list2(4)
-  - Result: [1,1,2,3,4,4]
 
 ---
 
@@ -648,6 +283,574 @@ class Solution:
   - curr=3. curr.next is 3. Match -> skip the next 3 -> curr.next=null.
   - curr=3. curr.next is null -> loop ends.
   - Returns [1,2,3].
+
+---
+
+## Palindrome Linked List
+
+[234. Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/)
+
+> Given the `head` of a singly linked list, return `true` _if it is a_ _palindrome_ _or_ `false` _otherwise_.
+**Example 1:**
+![](https://assets.leetcode.com/uploads/2021/03/03/pal1linked-list.jpg)
+
+**Input:** head = [1,2,2,1]
+**Output:** true
+
+**Example 2:**
+
+![](https://assets.leetcode.com/uploads/2021/03/03/pal2linked-list.jpg)
+**Input:** head = [1,2]
+**Output:** false
+
+```class Solution {
+    public boolean isPalindrome(ListNode head) {
+        if (head == null || head.next == null) return true;
+
+        // Step 1: Find middle
+        ListNode slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        // Step 2: Reverse second half
+        ListNode prev = null;
+        while (slow != null) {
+            ListNode next = slow.next;
+            slow.next = prev;
+            prev = slow;
+            slow = next;
+        }
+
+        // Step 3: Compare both halves
+        ListNode left = head, right = prev;
+        while (right != null) {
+            if (left.val != right.val) return false;
+            left = left.next;
+            right = right.next;
+        }
+
+        return true;
+    }
+}
+```
+
+---
+[2. Add Two Numbers](https://leetcode.com/problems/add-two-numbers/)
+You are given two **non-empty** linked lists representing two non-negative integers. The digits are stored in **reverse order**, and each of their nodes contains a single digit. Add the two numbers and return the sum as a linked list.
+
+You may assume the two numbers do not contain any leading zero, except the number 0 itself.
+
+**Example 1:**
+
+![](https://assets.leetcode.com/uploads/2020/10/02/addtwonumber1.jpg)
+
+**Input:** l1 = [2,4,3], l2 = [5,6,4]
+**Output:** [7,0,8]
+**Explanation:** 342 + 465 = 807.
+
+**Example 2:**
+
+**Input:** l1 = [0], l2 = [0]
+**Output:** [0]
+
+**Example 3:**
+
+**Input:** l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]
+**Output:** [8,9,9,9,0,0,0,1]
+
+```java
+class Solution {
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        
+        ListNode dummy = new ListNode(0);
+        ListNode curr = dummy;
+        int carry = 0;
+        
+        while(l1 != null || l2 != null || carry != 0){
+            
+            int x = (l1 != null) ? l1.val : 0;
+            int y = (l2 != null) ? l2.val : 0;
+            
+            int sum = x + y + carry;
+            
+            carry = sum / 10;
+            
+            curr.next = new ListNode(sum % 10);
+            curr = curr.next;
+            
+            if(l1 !=w null) l1 = l1.next;
+            if(l2 != null) l2 = l2.next;
+        }
+        
+        return dummy.next;
+    }
+}
+```
+
+---
+
+## Merge Two Sorted Lists (leetcode 21)
+
+[21. Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/)
+
+> You are given the heads of two sorted linked lists `list1` and `list2`.
+
+> Merge the two lists into one **sorted** list. The list should be made by splicing together the nodes of the first two lists.
+
+> Return *the head of the merged linked list*.
+
+Example 1:
+
+**Input:** list1 = [1,2,4], list2 = [1,3,4]
+**Output:** [1,1,2,3,4,4]
+
+**Example 2:**
+
+**Input:** list1 = [], list2 = []
+**Output:** []
+
+**Example 3:**
+
+**Input:** list1 = [], list2 = [0]
+**Output:** [0]
+
+```java
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode dummy = new ListNode(-1);
+        ListNode current = dummy;
+
+        while (list1 != null && list2 != null) {
+            if (list1.val <= list2.val) {
+                current.next = list1;
+                list1 = list1.next;
+            } else {
+                current.next = list2;
+                list2 = list2.next;
+            }
+            current = current.next;
+        }
+        if (list1 != null) {
+            current.next = list1;
+        } else {
+            current.next = list2;
+        }
+        return dummy.next;
+    }
+}
+```
+
+```python
+class Solution:
+    def mergeTwoLists(self, list1, list2):
+        dummy = ListNode(-1)
+        current = dummy
+
+        while list1 and list2:
+            if list1.val <= list2.val:
+                current.next = list1
+                list1 = list1.next
+            else:
+                current.next = list2
+                list2 = list2.next
+            current = current.next
+
+        current.next = list1 if list1 else list2
+        return dummy.next
+```
+
+| Type             | Value               |
+| ---------------- | ------------------- |
+| Time Complexity  | **O(n + m)**        |
+| Space Complexity | **O(1)** (in-place) |
+
+- Dry run (list1=[1,2,4], list2=[1,3,4]):
+  - Compare 1<=1 → pick list1(1), list1→2
+  - Compare 2>1 → pick list2(1), list2→3
+  - Compare 2<=3 → pick list1(2), list1→4
+  - Compare 4>3 → pick list2(3), list2→4
+  - Compare 4<=4 → pick list1(4), list1→null
+  - list1 null → attach list2(4)
+  - Result: [1,1,2,3,4,4]
+
+---
+
+## Detect cycle in linked list (leetcode 141)
+
+[141. Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/)
+
+![Cycle](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772339718/circularlinkedlist_oggopt.png)
+
+> Given `head`, the head of a linked list, determine if the linked list has a cycle in it.
+
+**Example 1:**
+**Input:** `head = [3,2,0,-4], pos = 1`
+**Output:** `true`
+
+**Example 2:**
+**Input:** `head = [1], pos = -1`
+**Output:** `false`
+
+```java
+class Solution {
+    public boolean hasCycle(ListNode head) {
+        if(head==null){
+            return false;
+        }
+        ListNode slow=head;
+        ListNode fast=head;
+        while(fast!=null && fast.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+            if(slow==fast){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+```
+
+```python
+class Solution:
+    def hasCycle(self, head):
+        if not head:
+            return False
+
+        slow = fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if slow == fast:
+                return True
+
+        return False
+```
+
+![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772347011/Image-3_t2fcxt.gif](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772347011/Image-3_t2fcxt.gif)
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Use Floyd's Tortoise and Hare algorithm. Move slow pointer
+  by 1 and fast by 2. If they meet, there's a cycle.
+- Dry run (head=[3,2,0,-4], tail connects to index 1):
+  - slow=3, fast=3
+  - slow=2, fast=0
+  - slow=0, fast=2
+  - slow=-4, fast=-4 → cycle detected → true
+
+---
+
+## Find Start of Cycle (LeetCode 142)
+
+[142. Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/)
+
+> Given the `head` of a linked list, return the node where the cycle begins. If there is no cycle, return `null`.
+
+**Example 1:**
+**Input:** `head = [3,2,0,-4], pos = 1`
+**Output:** `tail connects to node index 1`
+
+**Example 2:**
+**Input:** `head = [1,2], pos = 0`
+**Output:** `tail connects to node index 0`
+
+```java
+class Solution {
+    public ListNode detectCycle(ListNode head) {
+        ListNode slow=head;
+        ListNode fast=head;
+        while(fast!=null && fast.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+            if(slow==fast){
+                slow=head;
+                while(slow!=fast){
+                    slow=slow.next;
+                    fast=fast.next;
+                }
+                return slow;
+            }
+        }
+        return null;
+    }
+}
+```
+
+```python
+class Solution:
+    def detectCycle(self, head):
+        slow = fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if slow == fast:
+                slow = head
+                while slow != fast:
+                    slow = slow.next
+                    fast = fast.next
+                return slow
+        return None
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Phase 1: Detect cycle with Floyd's algorithm. Phase 2: Reset slow to head, move both one step at a time until they meet at cycle start.
+- Dry run (head=[3,2,0,-4], tail→node 1):
+  - Phase 1: slow=3,fast=3 → slow=2,fast=0 → slow=0,fast=2 → slow=-4,fast=-4 → meet!
+  - Phase 2: slow=head=3, fast=-4. Move both by 1: slow=2, fast=0 → slow=0, fast=2 → slow=2, fast=-4... eventually both meet at node 2 (cycle start).
+
+---
+
+## Remove cycle from linked list (GeeksforGeeks)
+
+[Remove loop in Linked List](https://www.geeksforgeeks.org/remove-loop-in-linked-list/)
+
+> Given the `head` of a linked list that may contain a cycle, remove the cycle if it exists by setting the `next` pointer of the last node in the cycle to `null`.
+
+**Example 1:**
+**Input:** `head = [1,2,3,4,5], pos=2 (cycle on 3)`
+**Output:** `[1,2,3,4,5]`
+
+```java
+class Solution {
+    public void removeCycle(ListNode head) {
+        if(head==null || head.next==null){
+            return;
+        }
+        ListNode slow=head;
+        ListNode fast=head;
+        boolean hasCycle=false;
+        while(fast!=null && fast.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+            if(slow==fast){
+                hasCycle=true;
+                break;
+            }
+        }
+        if(!hasCycle){
+            return;
+        }
+        slow=head;
+        ListNode prev=null;
+        while(slow!=fast){
+            prev=fast;
+            slow=slow.next;
+            fast=fast.next;
+        }
+        prev.next=null;
+}
+}
+```
+
+```python
+class Solution:
+    def removeCycle(self, head):
+        if not head or not head.next:
+            return
+
+        slow = fast = head
+        has_cycle = False
+
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if slow == fast:
+                has_cycle = True
+                break
+
+        if not has_cycle:
+            return
+
+        slow = head
+        prev = None
+        while slow != fast:
+            prev = fast
+            slow = slow.next
+            fast = fast.next
+
+        prev.next = None
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Detect cycle with Floyd's algorithm. Once cycle start is found, track the previous node. When slow and fast meet at cycle start, set prev.next = null to break the cycle.
+- Dry run (head = [1,2,3,4,5], 5 → node 3):
+  - Phase 1: Detect meeting point at node 4
+  - Phase 2: Move slow to head, fast stays at meeting
+  - slow=1 fast=4 → slow=2 fast=5 → slow=3 fast=3 → cycle start found
+  - prev=5 (tracked during Phase 2) → prev.next = null
+  - Result: 1 → 2 → 3 → 4 → 5 → null
+
+---
+
+## Remove nth node from end of linked list (leetcode 19)
+
+[19. Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
+
+> Given the `head` of a linked list, remove the `nth` node from the end of the list and return its head.
+
+**Example 1:**
+**Input:** `head = [1,2,3,4,5], n = 2`
+**Output:** `[1,2,3,5]`
+
+**Example 2:**
+**Input:** `head = [1], n = 1`
+
+```java
+class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode slow = head;
+        ListNode fast = head;
+        for (int i = 0; i < n; i++) {
+
+            fast = fast.next;
+        }
+        if (fast == null) return head.next;
+        while (fast.next != null) {
+            slow = slow.next;
+            fast = fast.next;
+        }
+        slow.next = slow.next.next;
+        return head;
+    }
+}
+```
+
+```python
+class Solution:
+    def removeNthFromEnd(self, head, n: int):
+        slow = head
+        fast = head
+        # Move fast n steps ahead
+        for _ in range(n):
+            fast = fast.next
+        # Edge case: remove first node
+        if fast is None:
+            return head.next
+        # Move both pointers
+        while fast.next:
+            slow = slow.next
+            fast = fast.next
+        # Delete node
+        slow.next = slow.next.next
+        return head
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: Maintain a gap of n between fast and slow pointers. When
+  fast reaches end, slow will be just before the node to remove.
+- Dry run (head=[1,2,3,4,5], n=2):
+  - initial: dummy→1→2→3→4→5
+  - move fast 3 steps → fast at 3
+  - move both:
+    - fast=4 slow=1
+    - fast=5 slow=2
+    - fast=null slow=3
+  - delete slow.next (4)
+  - result: 1→2→3→5
+
+---
+
+## Rotate List (LeetCode 61)
+
+[61. Rotate List](https://leetcode.com/problems/rotate-list/)
+
+> Given the `head` of a linked list, rotate the list to the right by `k` places.
+
+**Example 1:**
+
+![](https://assets.leetcode.com/uploads/2020/11/13/rotate1.jpg)
+
+**Input:** head = [1,2,3,4,5], k = 2
+**Output:** [4,5,1,2,3]
+
+**Example 2:**
+
+![](https://assets.leetcode.com/uploads/2020/11/13/roate2.jpg)
+
+**Input:** head = [0,1,2], k = 4
+**Output:** [2,0,1]
+
+```java
+class Solution {
+    public ListNode rotateRight(ListNode head, int k) {
+        if (head == null || head.next == null) return head;
+        int n = 1;
+        ListNode temp = head;
+        while (temp.next != null) {
+            temp = temp.next;
+            n++;
+        }
+        k = k % n;
+        if (k < 1) return head;
+        temp.next = head;
+        int s = n - k;
+        for (int i = 0; i < s; i++) {
+            temp = temp.next;
+        }
+        ListNode newnode = temp.next;
+        temp.next = null;
+        return newnode;
+    }
+}
+```
+
+```python
+class Solution:
+    def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
+        if not head or not head.next:
+            return head
+        
+        n = 1
+        curr = head
+        while curr.next:
+            curr = curr.next
+            n += 1
+            
+        k %= n
+        if k == 0:
+            return head
+            
+        curr.next = head
+        steps_to_new_tail = n - k
+        for _ in range(steps_to_new_tail):
+            curr = curr.next
+            
+        new_head = curr.next
+        curr.next = None
+        return new_head
+```
+
+| Type  | Value    |
+| ----- | -------- |
+| Time  | **O(n)** |
+| Space | **O(1)** |
+
+- Approach: First, find the length `n` of the list and connect the tail to the head to form a cycle. Then, calculate effective rotations `k = k % n`. Finally, move `n - k` steps from the head to find the new tail, break the cycle, and return the new head.
+- Dry run (head=[1,2,3,4,5], k=2):
+  - n=5, link 5 to 1 (5.next = 1)
+  - k = 2 % 5 = 2. Steps to new tail = 5 - 2 = 3.
+  - move curr 3 times: curr=1 -> 2 -> 3 -> 4.
+  - new_head = curr.next = 5.
+  - curr.next = null (4.next = null).
+  - List becomes: 5 -> 1 -> 2 -> 3 -> 4.
 
 ---
 
@@ -935,139 +1138,3 @@ class Solution:
   - Result: [7,8,0,7]
 
 ---
-
-## Rotate List (LeetCode 61)
-
-[61. Rotate List](https://leetcode.com/problems/rotate-list/)
-
-> Given the `head` of a linked list, rotate the list to the right by `k` places.
-
-**Example 1:**
-
-![](https://assets.leetcode.com/uploads/2020/11/13/rotate1.jpg)
-
-**Input:** head = [1,2,3,4,5], k = 2
-**Output:** [4,5,1,2,3]
-
-**Example 2:**
-
-![](https://assets.leetcode.com/uploads/2020/11/13/roate2.jpg)
-
-**Input:** head = [0,1,2], k = 4
-**Output:** [2,0,1]
-
-```java
-class Solution {
-    public ListNode rotateRight(ListNode head, int k) {
-        if (head == null || head.next == null) return head;
-        int n = 1;
-        ListNode temp = head;
-        while (temp.next != null) {
-            temp = temp.next;
-            n++;
-        }
-        k = k % n;
-        if (k < 1) return head;
-        temp.next = head;
-        int s = n - k;
-        for (int i = 0; i < s; i++) {
-            temp = temp.next;
-        }
-        ListNode newnode = temp.next;
-        temp.next = null;
-        return newnode;
-    }
-}
-```
-
-```python
-class Solution:
-    def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
-        if not head or not head.next:
-            return head
-        
-        n = 1
-        curr = head
-        while curr.next:
-            curr = curr.next
-            n += 1
-            
-        k %= n
-        if k == 0:
-            return head
-            
-        curr.next = head
-        steps_to_new_tail = n - k
-        for _ in range(steps_to_new_tail):
-            curr = curr.next
-            
-        new_head = curr.next
-        curr.next = None
-        return new_head
-```
-
-| Type  | Value    |
-| ----- | -------- |
-| Time  | **O(n)** |
-| Space | **O(1)** |
-
-- Approach: First, find the length `n` of the list and connect the tail to the head to form a cycle. Then, calculate effective rotations `k = k % n`. Finally, move `n - k` steps from the head to find the new tail, break the cycle, and return the new head.
-- Dry run (head=[1,2,3,4,5], k=2):
-  - n=5, link 5 to 1 (5.next = 1)
-  - k = 2 % 5 = 2. Steps to new tail = 5 - 2 = 3.
-  - move curr 3 times: curr=1 -> 2 -> 3 -> 4.
-  - new_head = curr.next = 5.
-  - curr.next = null (4.next = null).
-  - List becomes: 5 -> 1 -> 2 -> 3 -> 4.
-
-
----
-## Palindrome Linked List
-
-[234. Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/)
-
-> Given the `head` of a singly linked list, return `true` _if it is a_ _palindrome_ _or_ `false` _otherwise_.
-**Example 1:**
-![](https://assets.leetcode.com/uploads/2021/03/03/pal1linked-list.jpg)
-
-**Input:** head = [1,2,2,1]
-**Output:** true
-
-**Example 2:**
-
-![](https://assets.leetcode.com/uploads/2021/03/03/pal2linked-list.jpg)
-**Input:** head = [1,2]
-**Output:** false
-
-```class Solution {
-    public boolean isPalindrome(ListNode head) {
-        if (head == null || head.next == null) return true;
-
-        // Step 1: Find middle
-        ListNode slow = head, fast = head;
-        while (fast != null && fast.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
-        }
-
-        // Step 2: Reverse second half
-        ListNode prev = null;
-        while (slow != null) {
-            ListNode next = slow.next;
-            slow.next = prev;
-            prev = slow;
-            slow = next;
-        }
-
-        // Step 3: Compare both halves
-        ListNode left = head, right = prev;
-        while (right != null) {
-            if (left.val != right.val) return false;
-            left = left.next;
-            right = right.next;
-        }
-
-        return true;
-    }
-}
-```
