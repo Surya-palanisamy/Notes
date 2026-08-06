@@ -4,6 +4,7 @@ import { marked } from "marked";
 import type { Renderer } from "marked";
 import hljs from "highlight.js";
 import { cache } from "react";
+import markedKatex from "marked-katex-extension";
 
 // Configure marked with highlight.js
 marked.setOptions({
@@ -45,6 +46,7 @@ renderer.code = function (code: string, language: string | undefined) {
   }
   return `<pre><code class="hljs language-${lang}">${highlighted}</code></pre>`;
 };
+marked.use(markedKatex({ nonStandard: true, throwOnError: false }));
 marked.use({ renderer });
 export const getMarkdownContent = cache(async function getMarkdownContent(filePath: string): Promise<{
   content: string;
@@ -119,6 +121,7 @@ export const getMarkdownContent = cache(async function getMarkdownContent(filePa
       const titleAttr = title ? ` title="${title}"` : "";
       return `<img src="${src}" alt="${text}"${titleAttr} />`;
     };
+    marked.use(markedKatex({ nonStandard: true, throwOnError: false }));
     marked.use({ renderer: combinedRenderer });
     const content = marked.parse(fileContent) as string;
     return { content, title, headings };

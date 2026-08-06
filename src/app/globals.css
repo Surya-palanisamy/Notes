@@ -496,6 +496,17 @@
     @apply my-4;
   }
 }
+/* KaTeX math formatting */
+.prose .katex-display {
+  @apply my-6 overflow-x-auto overflow-y-hidden py-2 text-center text-neutral-100;
+  -webkit-overflow-scrolling: touch;
+}
+.light .prose .katex-display {
+  @apply text-neutral-900;
+}
+.prose .katex {
+  font-size: 1.08em;
+}
 /* Responsive container max-width */
 .prose {
   @apply max-w-none;
