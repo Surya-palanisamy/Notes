@@ -30,8 +30,33 @@
               "icon": "lucide-file",
               "title": "DynamicProgramming"
             }
+          },
+          {
+            "id": "ea78acafe6fa735b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sorting.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "Sorting"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -193,14 +218,14 @@
       "bases:Create new base": false
     }
   },
-  "active": "ca5b6d58636c7a82",
+  "active": "ea78acafe6fa735b",
   "lastOpenFiles": [
+    "DSA/DynamicProgramming.md",
+    "Sorting.md",
     "DSA/LinkedList.md",
     "DSA/Arrays.md",
     "README.md",
-    "DSA/DynamicProgramming.md",
     "DSA/Strings.md",
-    "Untitled.md",
     "DSA/Algorithms.md",
     "Database/SQL/DBMS.md",
     "Database/README.md",

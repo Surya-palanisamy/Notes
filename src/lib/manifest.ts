@@ -127,6 +127,7 @@ export function getManifest(): ManifestRoot {
           { name: "Math", path: "DSA/Math.md" },
           { name: "Matrix", path: "DSA/Matrix.md" },
           { name: "Patterns", path: "DSA/Patterns.md" },
+          { name: "Sorting", path: "DSA/Sorting.md" },
           { name: "Stack", path: "DSA/Stack.md" },
           { name: "Strings", path: "DSA/Strings.md" },
           { name: "SlidingWindow", path: "DSA/SlidingWindow.md" },
