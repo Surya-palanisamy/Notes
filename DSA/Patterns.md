@@ -937,7 +937,17 @@ public class Main {
     }
 }
 ```
-
+```python
+n=int(input())
+size=2*n-1
+for i in range(1,size+1):
+	for j in range(1,size+1):
+		mi=min(i,j,n-i-1,n-j-1)
+		print(n-mi,end="")
+	print()
+		
+```
+output:
 ```
 555555555
 544444445
