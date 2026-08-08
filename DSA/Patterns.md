@@ -904,7 +904,7 @@ Output (n=5):
 
 ```
                 1
-            2	6
+            2   6
         3	7	10
     4	8	11	13
 5	9	12	14	15
@@ -917,3 +917,35 @@ Output (n=5):
 
 - Approach: Each row starts with `num = i`. For each subsequent column, add `n - j` to get the next number, forming a diagonal fill pattern.
 - Dry run (n=5): Row 1: num=1. Row 2: num=2, 2+(5-1)=6. Row 3: num=3, 3+(5-1)=7, 7+(5-2)=10. Row 4: num=4, 8, 11, 13. Row 5: num=5, 9, 12, 14, 15.
+
+---
+```java
+public class Main {
+    public static void main(String[] args) {
+        int n = 5;
+        int size = 2 * n - 1;
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                int min = Math.min(
+                    Math.min(i, j),
+                    Math.min(size - 1 - i, size - 1 - j)
+                );
+                System.out.print(n - min);
+            }
+            System.out.println();
+        }
+    }
+}
+```
+
+```
+555555555
+544444445
+543333345
+543222345
+543212345
+543222345
+543333345
+544444445
+555555555
+```
