@@ -7,7 +7,7 @@ export interface ManifestRoot {
   name: string;
   children: ManifestNode[];
 }
-// Read manifest from the original manifest.js
+
 export function getManifest(): ManifestRoot {
   return {
     name: "root",

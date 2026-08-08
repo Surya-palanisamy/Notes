@@ -104,7 +104,7 @@ export const getMarkdownContent = cache(async function getMarkdownContent(filePa
       }
       return `<h${level} id="${id}">${text}</h${level}>`;
     };
-    // Combine renderers
+   
     const combinedRenderer = new marked.Renderer();
     combinedRenderer.code = renderer.code;
     combinedRenderer.heading = headingRenderer.heading;
