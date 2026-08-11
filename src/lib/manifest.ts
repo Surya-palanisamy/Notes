@@ -199,6 +199,7 @@ export function getManifest(): ManifestRoot {
           { name: "Express.js", path: "WebDev/Express.js.md" },
           { name: "Html", path: "WebDev/Html.md" },
           { name: "JavaScript", path: "WebDev/JavaScript.md" },
+          { name: "JavaScript2", path: "WebDev/js2.md" },
           { name: "REST", path: "WebDev/REST.md" },
         ],
       },

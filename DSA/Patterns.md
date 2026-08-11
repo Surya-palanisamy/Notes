@@ -871,7 +871,7 @@ public class Main {
         int n = 5;
 
         for (int i = 1; i <= n; i++) {
-            for (int j = 1; j <= n - i; j++) {
+            for (int j = 1; j <= n - i+1; j++) {
                 System.out.print("    ");
             }
 
@@ -942,7 +942,7 @@ n=int(input())
 size=2*n-1
 for i in range(1,size+1):
 	for j in range(1,size+1):
-		mi=min(i,j,n-i-1,n-j-1)
+		mi=min(i,j,size-i-1,size-j-1)
 		print(n-mi,end="")
 	print()
 		
