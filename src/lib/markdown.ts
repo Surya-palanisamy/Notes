@@ -2,17 +2,56 @@ import fs from "fs";
 import path from "path";
 import { marked } from "marked";
 import type { Renderer } from "marked";
-import hljs from "highlight.js";
+import hljs from "highlight.js/lib/core";
+import javascript from "highlight.js/lib/languages/javascript";
+import typescript from "highlight.js/lib/languages/typescript";
+import python from "highlight.js/lib/languages/python";
+import java from "highlight.js/lib/languages/java";
+import cpp from "highlight.js/lib/languages/cpp";
+import c from "highlight.js/lib/languages/c";
+import sql from "highlight.js/lib/languages/sql";
+import bash from "highlight.js/lib/languages/bash";
+import xml from "highlight.js/lib/languages/xml";
+import css from "highlight.js/lib/languages/css";
+import json from "highlight.js/lib/languages/json";
+import yaml from "highlight.js/lib/languages/yaml";
+import markdown from "highlight.js/lib/languages/markdown";
+import dockerfile from "highlight.js/lib/languages/dockerfile";
+import nginx from "highlight.js/lib/languages/nginx";
 import { cache } from "react";
 import markedKatex from "marked-katex-extension";
 
-// Configure marked with highlight.js
+// Selective hljs registration for minimal bundle size
+hljs.registerLanguage("javascript", javascript);
+hljs.registerLanguage("js", javascript);
+hljs.registerLanguage("typescript", typescript);
+hljs.registerLanguage("ts", typescript);
+hljs.registerLanguage("python", python);
+hljs.registerLanguage("py", python);
+hljs.registerLanguage("java", java);
+hljs.registerLanguage("cpp", cpp);
+hljs.registerLanguage("c++", cpp);
+hljs.registerLanguage("c", c);
+hljs.registerLanguage("sql", sql);
+hljs.registerLanguage("bash", bash);
+hljs.registerLanguage("sh", bash);
+hljs.registerLanguage("zsh", bash);
+hljs.registerLanguage("html", xml);
+hljs.registerLanguage("xml", xml);
+hljs.registerLanguage("css", css);
+hljs.registerLanguage("json", json);
+hljs.registerLanguage("yaml", yaml);
+hljs.registerLanguage("markdown", markdown);
+hljs.registerLanguage("md", markdown);
+hljs.registerLanguage("dockerfile", dockerfile);
+hljs.registerLanguage("nginx", nginx);
+
+// Configure marked with options
 marked.setOptions({
   gfm: true,
   breaks: true,
 });
-// Custom renderer for code highlighting
-const renderer = new marked.Renderer();
+
 const normalizeImageSrc = (href: string | null) => {
   if (!href) return "";
   const trimmed = href.trim();
@@ -36,31 +75,26 @@ const normalizeImageSrc = (href: string | null) => {
   }
   return normalized;
 };
-renderer.code = function (code: string, language: string | undefined) {
-  const lang = language || "";
-  let highlighted: string;
-  if (lang && hljs.getLanguage(lang)) {
-    highlighted = hljs.highlight(code, { language: lang }).value;
-  } else {
-    highlighted = hljs.highlightAuto(code).value;
-  }
-  return `<pre><code class="hljs language-${lang}">${highlighted}</code></pre>`;
-};
-marked.use(markedKatex({ nonStandard: true, throwOnError: false }));
-marked.use({ renderer });
+
+// In-memory cache for parsed markdown contents
+const contentCache = new Map<string, { content: string; title: string; headings: { id: string; text: string; level: number }[] }>();
+
 export const getMarkdownContent = cache(async function getMarkdownContent(filePath: string): Promise<{
   content: string;
   title: string;
   headings: { id: string; text: string; level: number }[];
 }> {
-  // Build the full path to the markdown file
+  if (contentCache.has(filePath)) {
+    return contentCache.get(filePath)!;
+  }
+
   const fullPath = path.join(process.cwd(), filePath);
   try {
-    const fileContent = fs.readFileSync(fullPath, "utf-8");
+    const fileContent = await fs.promises.readFile(fullPath, "utf-8");
+
     // Parse headings for TOC (excluding code blocks)
     const headings: { id: string; text: string; level: number }[] = [];
     const idCountMap = new Map<string, number>();
-    // Remove code blocks to avoid picking up bash comments as headings
     const contentWithoutCodeBlocks = fileContent.replace(/```[\s\S]*?```/g, "");
     const headingRegex = /^(#{1,2})\s+(.+)$/gm;
     let match;
@@ -71,7 +105,6 @@ export const getMarkdownContent = cache(async function getMarkdownContent(filePa
         .toLowerCase()
         .replace(/[^\w\s-]/g, "")
         .replace(/\s+/g, "-");
-      // Handle duplicate IDs by appending a counter
       if (idCountMap.has(id)) {
         const count = idCountMap.get(id)! + 1;
         idCountMap.set(id, count);
@@ -81,20 +114,20 @@ export const getMarkdownContent = cache(async function getMarkdownContent(filePa
       }
       headings.push({ id, text, level });
     }
-    // Extract title from first h1 or filename
+
     const titleMatch = fileContent.match(/^#\s+(.+)$/m);
     const title = titleMatch
       ? titleMatch[1].trim()
       : filePath.split("/").pop()?.replace(".md", "") || "Untitled";
-    // Custom heading renderer to add IDs with duplicate handling
-    const headingRenderer = new marked.Renderer();
+
+    const customRenderer = new marked.Renderer();
     const rendererIdCountMap = new Map<string, number>();
-    headingRenderer.heading = function (text: string, level: number) {
+    
+    customRenderer.heading = function (text: string, level: number) {
       let id = text
         .toLowerCase()
         .replace(/[^\w\s-]/g, "")
         .replace(/\s+/g, "-");
-      // Handle duplicate IDs by appending a counter
       if (rendererIdCountMap.has(id)) {
         const count = rendererIdCountMap.get(id)! + 1;
         rendererIdCountMap.set(id, count);
@@ -104,12 +137,28 @@ export const getMarkdownContent = cache(async function getMarkdownContent(filePa
       }
       return `<h${level} id="${id}">${text}</h${level}>`;
     };
-   
-    const combinedRenderer = new marked.Renderer();
-    combinedRenderer.code = renderer.code;
-    combinedRenderer.heading = headingRenderer.heading;
+
+    customRenderer.code = function (code: string, language: string | undefined) {
+      const lang = language || "";
+      let highlighted: string;
+      if (lang && hljs.getLanguage(lang)) {
+        try {
+          highlighted = hljs.highlight(code, { language: lang }).value;
+        } catch {
+          highlighted = code;
+        }
+      } else {
+        try {
+          highlighted = hljs.highlightAuto(code).value;
+        } catch {
+          highlighted = code;
+        }
+      }
+      return `<pre><code class="hljs language-${lang}">${highlighted}</code></pre>`;
+    };
+
     (
-      combinedRenderer as Renderer & {
+      customRenderer as Renderer & {
         image: (
           href: string | null,
           title: string | null,
@@ -121,10 +170,14 @@ export const getMarkdownContent = cache(async function getMarkdownContent(filePa
       const titleAttr = title ? ` title="${title}"` : "";
       return `<img src="${src}" alt="${text}"${titleAttr} />`;
     };
+
     marked.use(markedKatex({ nonStandard: true, throwOnError: false }));
-    marked.use({ renderer: combinedRenderer });
+    marked.use({ renderer: customRenderer });
+
     const content = marked.parse(fileContent) as string;
-    return { content, title, headings };
+    const result = { content, title, headings };
+    contentCache.set(filePath, result);
+    return result;
   } catch (error) {
     console.error(`Error reading file: ${filePath}`, error);
     return {
@@ -134,6 +187,7 @@ export const getMarkdownContent = cache(async function getMarkdownContent(filePa
     };
   }
 });
+
 export const getAllMarkdownPaths = cache(function getAllMarkdownPaths(): string[] {
   const paths: string[] = [];
   function scanDir(dir: string, basePath = "") {
@@ -149,7 +203,6 @@ export const getAllMarkdownPaths = cache(function getAllMarkdownPaths(): string[
       ) {
         scanDir(fullPath, relativePath);
       } else if (item.endsWith(".md")) {
-        // Convert path to slug format
         paths.push(relativePath.replace(".md", ""));
       }
     }

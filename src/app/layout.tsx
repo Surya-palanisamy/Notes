@@ -8,11 +8,14 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
 });
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  display: "swap",
 });
+
 export const viewport = {
   themeColor: "#0a0a0a",
 };
@@ -89,6 +92,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+      </head>
       <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans`}>
         <ThemeProvider>
           <div className="min-h-screen bg-dark-bg dark:bg-dark-bg light:bg-light-bg transition-colors">
@@ -102,9 +109,9 @@ export default function RootLayout({
         </ThemeProvider>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-N1W7WM3PSP"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}

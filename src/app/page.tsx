@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getManifest, countFiles, formatCategoryName } from "@/lib/manifest";
 
+export const revalidate = 3600;
+
 export default function HomePage() {
   const manifest = getManifest();
   const categories = manifest.children;

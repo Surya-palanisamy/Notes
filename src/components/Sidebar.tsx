@@ -120,6 +120,15 @@ export function Sidebar({ manifest }: SidebarProps) {
     ? decodeURIComponent(pathname.split("/")[2] || "")
     : "";
 
+  const allEntries = useMemo(() => {
+    const activeRoots = manifest.children.filter(
+      (child) => !currentRootTopic || child.name === currentRootTopic,
+    );
+    return activeRoots.flatMap((root) =>
+      getAllEntries({ name: "temp", children: [root] }),
+    );
+  }, [manifest.children, currentRootTopic]);
+
   return (
     <>
       {/* Mobile toggle button */}
@@ -173,37 +182,26 @@ export function Sidebar({ manifest }: SidebarProps) {
         </div>
         {/* Navigation */}
         <nav className="py-2">
-          {(() => {
-            const allEntries = useMemo(() => {
-              const activeRoots = manifest.children.filter(
-                (child) => !currentRootTopic || child.name === currentRootTopic,
+          {allEntries.map(
+            (entry: { name: string; path: string; parentPath: string }) => {
+              const href = `/docs/${entry.path.replace(".md", "").split("/").join("/")}`;
+              const isActive = pathname === href;
+              return (
+                <Link
+                  key={entry.path}
+                  href={href}
+                  className={`block pl-8 pr-4 py-2.5 text-sm transition-colors truncate ${
+                    isActive
+                      ? "text-accent bg-accent-soft font-medium"
+                      : "text-neutral-400 light:text-black hover:text-neutral-200 light:hover:text-black hover:bg-dark-panel-strong dark:hover:bg-dark-panel-strong light:hover:bg-light-panel-strong"
+                  }`}
+                  title={entry.name}
+                >
+                  {entry.name}
+                </Link>
               );
-              return activeRoots.flatMap((root) =>
-                getAllEntries({ name: "temp", children: [root] }),
-              );
-            }, [manifest.children, currentRootTopic]);
-
-            return allEntries.map(
-              (entry: { name: string; path: string; parentPath: string }) => {
-                const href = `/docs/${entry.path.replace(".md", "").split("/").join("/")}`;
-                const isActive = pathname === href;
-                return (
-                  <Link
-                    key={entry.path}
-                    href={href}
-                    className={`block pl-8 pr-4 py-2.5 text-sm transition-colors truncate ${
-                      isActive
-                        ? "text-accent bg-accent-soft font-medium"
-                        : "text-neutral-400 light:text-black hover:text-neutral-200 light:hover:text-black hover:bg-dark-panel-strong dark:hover:bg-dark-panel-strong light:hover:bg-light-panel-strong"
-                    }`}
-                    title={entry.name}
-                  >
-                    {entry.name}
-                  </Link>
-                );
-              },
-            );
-          })()}
+            },
+          )}
         </nav>
         {/* Footer */}
       </aside>

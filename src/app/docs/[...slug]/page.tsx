@@ -18,6 +18,8 @@ function isDirectory(slug: string[], manifest = getManifest()): boolean {
   }
   return !!current.children && current.children.length > 0;
 }
+export const revalidate = 3600;
+
 // Generate static params for all markdown files
 export async function generateStaticParams() {
   const paths = getAllMarkdownPaths();
