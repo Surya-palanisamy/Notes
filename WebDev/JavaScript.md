@@ -1,150 +1,85 @@
-## Getting Started
+# JavaScript
 
-## Introduction
+---
 
-JavaScript is a lightweight, interpreted programming language.
+## 1. Getting Started
 
-## Console
+### Console
 
 ```javascript
-// => Hello world!
 console.log("Hello world!");
-// => Hello CheatSheets.zip
 console.warn("hello %s", "CheatSheets.zip");
-// Prints error message to stderr
 console.error(new Error("Oops!"));
 ```
 
-## Numbers
+### Variables
+
+```javascript
+let x = null;
+let name = "Tammy";
+const found = false;
+var a;
+console.log(a); // => undefined
+```
+
+### Numbers
 
 ```javascript
 let amount = 6;
 let price = 4.99;
 ```
 
-## Variables
-
-```javascript
-let x = null;
-let name = "Tammy";
-const found = false;
-// => Tammy, false, null
-console.log(name, found, x);
-var a;
-console.log(a); // => undefined
-```
-
-## Strings
+### Strings
 
 ```javascript
 let singleQuotes = "Wheres my bandit hat?";
 let doubleQuotes = "Wheres my bandit hat?";
-// this is used to embed expressions or for creating multi-line strings
 let backTicks = `Wheres my bandit hat? ${some_value}`;
-// they can also be mixed,
-// NOTE: if you need the functionality of the backticks, use it as the surrounding quotes
-let mixedQuotes = `hello ${"dear" + name}, "let's have a great day today`;
-// => 21
-console.log(singleQuotes.length);
+console.log(singleQuotes.length); // => 21
 ```
 
-## Arithmetic Operators
-
-```javascript
-5 + 5 = 10     // Addition
-10 - 5 = 5     // Subtraction
-5 * 10 = 50    // Multiplication
-10 / 5 = 2     // Division
-10 % 5 = 0     // Modulo
-```
-
-## Comments
-
-```javascript
-// This line will denote a comment
-/*
-The below configuration must be
-changed before deployment.
-*/
-```
-
-## Assignment Operators
-
-```javascript
-let number = 100;
-// Both statements will add 10
-number = number + 10;
-number += 10;
-console.log(number);
-// => 120
-```
-
-## String Interpolation
+### String Interpolation
 
 ```javascript
 let age = 7;
-// String concatenation
-"Tommy is " + age + " years old.";
-// String interpolation
-`Tommy is ${age} years old.`;
+"Tommy is " + age + " years old."; // Concatenation
+`Tommy is ${age} years old.`; // Interpolation
 ```
 
-## let Keyword
+### Comments
 
 ```javascript
-let count;
-console.log(count); // => undefined
-count = 10;
-console.log(count); // => 10
+// Single line comment
+/*
+  Multi-line
+  comment
+*/
 ```
 
-## const Keyword
+---
+
+## 2. Operators
+
+### Arithmetic
 
 ```javascript
-const numberOfColumns = 4;
-// TypeError: Assignment to constant...
-numberOfColumns = 8;
+5 + 5; // 10  Addition
+10 - 5; // 5   Subtraction
+5 * 10; // 50  Multiplication
+10 / 5; // 2   Division
+10 % 5; // 0   Modulo
 ```
 
-## JavaScript Conditionals
-
-## if Statement
+### Assignment
 
 ```javascript
-const isMailSent = true;
-if (isMailSent) {
-  console.log("Mail sent to recipient");
-}
+let number = 100;
+number = number + 10;
+number += 10;
+console.log(number); // => 120
 ```
 
-## Ternary Operator
-
-```javascript
-// The ternary operator is a concise way to write an if-else statement in a single line: condition ? exprIfTrue : exprIfFalse.
-var x = 1;
-// true, (condition) ? value_if_true : value_if_false
-result = x == 1 ? true : false;
-```
-
-## Operators {.row-span-2}
-
-```javascript
-true || false; // true
-10 > 5 || 10 > 20; // true
-false || false; // false
-10 > 100 || 10 > 20; // false
-```
-
-#### Logical Operator &&
-
-```javascript
-true && true; // true
-1 > 2 && 2 > 1; // false
-true && false; // false
-4 === 4 && 3 > 1; // true
-```
-
-#### Comparison Operators
+### Comparison
 
 ```javascript
 1 > 3; // false
@@ -155,36 +90,26 @@ true && false; // false
 1 === "1"; // false
 ```
 
-#### Logical Operator !
+### Logical
 
 ```javascript
+true || false; // true
+10 > 5 || 10 > 20; // true
+false || false; // false
+
+true && true; // true
+1 > 2 && 2 > 1; // false
+true && false; // false
+
 let lateToWork = true;
-let oppositeValue = !lateToWork;
-// => false
-console.log(oppositeValue);
+let oppositeValue = !lateToWork; // false
 ```
 
-#### Nullish coalescing operator ??
+---
 
-```javascript
-null ?? "I win"; //  'I win'
-undefined ?? "Me too"; //  'Me too'
-false ?? "I lose"; //  false
-0 ?? "I lose again"; //  0
-"" ?? "Damn it"; //  ''
-```
+## 3. Conditionals
 
-#### Optional Chaining ?.
-
-```javascript
-const obj = {
-  name: "John Doe",
-  age: 8,
-};
-console.log(obj?.address);
-```
-
-## else if
+### if / else if / else
 
 ```javascript
 const size = 10;
@@ -197,10 +122,16 @@ if (size > 100) {
 } else {
   console.log("Tiny");
 }
-// Print: Small
 ```
 
-## switch Statement
+### Ternary Operator
+
+```javascript
+var x = 1;
+result = x == 1 ? true : false;
+```
+
+### switch Statement
 
 ```javascript
 const food = "salad";
@@ -216,7 +147,7 @@ switch (food) {
 }
 ```
 
-## Object Lookup
+### Object Lookup
 
 ```javascript
 const food = "salad";
@@ -227,112 +158,20 @@ const foods = {
 console.log(foods[food] || "Enjoy your meal");
 ```
 
-## == vs ===
+---
+
+## 4. Functions
+
+### Function Declaration
 
 ```javascript
-0 == false; // true
-0 === false; // false, different type
-1 == "1"; // true,  automatic type conversion
-1 === "1"; // false, different type
-null == undefined; // true
-null === undefined; // false
-"0" == false; // true
-"0" === false; // false
-```
-
-The `==` just check the value, `===` check both the value and the type.
-
-## JavaScript Functions
-
-## Functions
-
-```javascript
-// Defining the function:
-function sum(num1, num2) {
+function add(num1, num2) {
   return num1 + num2;
 }
-// Calling the function:
-sum(3, 6); // 9
+add(3, 6); // 9
 ```
 
-## Anonymous Functions
-
-```javascript
-// Named function
-function rocketToMars() {
-  return "BOOM!";
-}
-// Anonymous function
-const rocketToMars = function () {
-  return "BOOM!";
-};
-```
-
-## Arrow Functions (ES6) {.row-span-2}
-
-#### With two arguments
-
-```javascript
-const sum = (param1, param2) => {
-  return param1 + param2;
-};
-console.log(sum(2, 5)); // => 7
-```
-
-#### With no arguments
-
-```javascript
-const printHello = () => {
-  console.log("hello");
-};
-printHello(); // => hello
-```
-
-#### With a single argument
-
-```javascript
-const checkWeight = (weight) => {
-  console.log(`Weight : ${weight}`);
-};
-checkWeight(25); // => Weight : 25
-```
-
-#### Concise arrow functions
-
-```javascript
-const multiply = (a, b) => a * b;
-// => 60
-console.log(multiply(2, 30));
-```
-
-[Arrow function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) available
-starting ES2015
-
-## return Keyword
-
-```javascript
-// With return
-function sum(num1, num2) {
-  return num1 + num2;
-}
-// The function doesn't output the sum
-function sum(num1, num2) {
-  num1 + num2;
-}
-```
-
-## Calling Functions
-
-```javascript
-// Defining the function
-function sum(num1, num2) {
-  return num1 + num2;
-}
-// Calling the function
-sum(2, 4); // 6
-```
-
-## Function Expressions
+### Function Expression
 
 ```javascript
 const dog = function () {
@@ -340,26 +179,103 @@ const dog = function () {
 };
 ```
 
-## Function Parameters
+### Arrow Functions (ES6)
 
 ```javascript
-// The parameter is name
-function sayHello(name) {
-  return `Hello, ${name}!`;
-}
+// With two arguments
+const sum = (param1, param2) => {
+  return param1 + param2;
+};
+
+// With no arguments
+const printHello = () => {
+  console.log("hello");
+};
+
+// With a single argument
+const checkWeight = (weight) => {
+  console.log(`Weight : ${weight}`);
+};
+
+// Concise — implicit return
+const multiply = (a, b) => a * b;
 ```
 
-## Function Declaration
+### Return Keyword
 
 ```javascript
-function add(num1, num2) {
+// With return
+function sum(num1, num2) {
   return num1 + num2;
 }
+// Without return — returns undefined
+function sum(num1, num2) {
+  num1 + num2;
+}
 ```
 
-## JavaScript Scope
+### Key Differences
 
-## Scope
+| Feature             | Function | Arrow |
+| ------------------- | -------- | ----- |
+| Own `this`          | ✅       | ❌    |
+| Own `arguments`     | ✅       | ❌    |
+| Can use `new`       | ✅       | ❌    |
+| Hoisted declaration | ✅       | ❌    |
+| Concise syntax      | ❌       | ✅    |
+
+### `arguments` Object
+
+Normal functions have `arguments`:
+
+```javascript
+function test() {
+  console.log(arguments); // [10, 20, 30]
+}
+test(10, 20, 30);
+```
+
+Arrow functions **don't**, but can access an outer function's `arguments`:
+
+```javascript
+function outer() {
+  const inner = () => {
+    console.log(arguments[0]); // 100
+  };
+  inner();
+}
+outer(100);
+```
+
+### Arrow Function Return Trap
+
+```javascript
+(x) => x + 5; // ✅ implicit return
+(x) => {
+  return x + 5;
+}; // ✅ explicit return
+(x) => {
+  x + 5;
+}; // ❌ returns undefined
+```
+
+### Functions as First-Class Citizens
+
+Functions can be stored in variables and passed as arguments:
+
+```javascript
+let plusFive = (number) => {
+  return number + 5;
+};
+let f = plusFive;
+f(9); // 14
+```
+
+---
+
+## 5. Scope
+
+### Function Scope
 
 ```javascript
 function myFunction() {
@@ -369,7 +285,7 @@ function myFunction() {
 // Code here can't use pizzaName
 ```
 
-## Block Scoped Variables
+### Block Scope
 
 ```javascript
 const isLoggedIn = true;
@@ -380,10 +296,9 @@ if (isLoggedIn == true) {
 console.log(statusMessage);
 ```
 
-## Global Variables
+### Global Variables
 
 ```javascript
-// Variable declared globally
 const color = "blue";
 function printColor() {
   console.log(color);
@@ -391,371 +306,301 @@ function printColor() {
 printColor(); // => blue
 ```
 
-## let vs var
+### Scope Chain
+
+```javascript
+let x = 10; // Global
+
+function outer() {
+  let y = 20; // Function scope
+
+  function inner() {
+    let z = 30;
+    console.log(x); // 10
+    console.log(y); // 20
+    console.log(z); // 30
+  }
+
+  inner();
+}
+
+outer();
+```
+
+`inner()` looks in its own scope first, then outer, then global — this is the **scope chain**.
+
+### Lexical Scoping
+
+JavaScript resolves variables based on **where** the function is defined, not where it's called.
+
+```javascript
+let x = 10;
+
+function outer() {
+  let x = 20;
+
+  function inner() {
+    console.log(x); // 20 — found in outer scope
+  }
+
+  inner();
+}
+```
+
+### Shadowing
+
+A variable in an inner scope can have the **same name** as one in an outer scope.
+
+```javascript
+let x = 10;
+
+function test() {
+  let x = 20;
+  console.log(x); // 20 — inner x wins
+}
+
+test();
+console.log(x); // 10 — outer x unchanged
+```
+
+---
+
+## 6. `var` vs `let` vs `const`
+
+### `let` — Block Scoped
+
+```javascript
+let count;
+console.log(count); // => undefined
+count = 10;
+console.log(count); // => 10
+```
+
+### `const` — Block Scoped, Cannot Reassign
+
+```javascript
+const numberOfColumns = 4;
+numberOfColumns = 8; // TypeError: Assignment to constant...
+```
+
+### `let` vs `var` Scope
 
 ```javascript
 for (let i = 0; i < 3; i++) {
-  // This is the Max Scope for 'let'
   // i accessible ✔️
 }
 // i not accessible ❌
-```
 
----
-
-```javascript
 for (var i = 0; i < 3; i++) {
   // i accessible ✔️
 }
-// i accessible ✔️
+// i accessible ✔️ — var leaks out
 ```
 
-`var` is scoped to the nearest function block, and `let` is scoped to the nearest enclosing block.
+> `var` is scoped to the nearest function block. `let` is scoped to the nearest enclosing block.
 
-## Loops with closures
+### Hoisting
 
-```javascript{.wrap}
-// Prints 3 thrice, not what we meant.
-for (var i = 0; i < 3; i++) {
-  setTimeout(_ => console.log(i), 10);
+```javascript
+console.log(a); // undefined
+var a = 10;
+
+console.log(b); // ❌ ReferenceError
+let b = 10;
+```
+
+`var` is hoisted with `undefined`. `let`/`const` are in the **Temporal Dead Zone (TDZ)** until declaration.
+
+```text
+var:       scope starts → a = undefined → a = 10 (usable immediately)
+let/const: scope starts → TDZ → declaration → usable
+```
+
+### Function Hoisting
+
+```javascript
+sayHello(); // ✅ "Hello"
+function sayHello() {
+  console.log("Hello");
 }
+
+sayHello2(); // ❌ ReferenceError
+const sayHello2 = function () {
+  console.log("Hello");
+};
 ```
+
+### `const` with Objects
+
+```javascript
+const user = { name: "Ayrus" };
+user.name = "John"; // ✅ — modifying the object
+user = {}; // ❌ — can't reassign the variable
+```
+
+> **`const` = can't change the reference, but the referenced object can still change.**
 
 ---
 
-```javascript{.wrap}
-// Prints 0, 1 and 2, as expected.
-for (let j = 0; j < 3; j++) {
-  setTimeout(_ => console.log(j), 10);
-}
-```
+## 7. Arrays
 
-The variable has its own copy using `let`, and the variable has shared copy using `var`.
-
-## JavaScript Arrays
-
-## Arrays
+### Creating Arrays
 
 ```javascript
 const fruits = ["apple", "orange", "banana"];
-// Different data types
-const data = [1, "chicken", false];
+const data = [1, "chicken", false]; // Different types
 ```
 
-## Property .length
+### Property & Index
 
 ```javascript
 const numbers = [1, 2, 3, 4];
 numbers.length; // 4
-```
 
-## Index
-
-```javascript
-// Accessing an array element
 const myArray = [100, 200, 300];
 console.log(myArray[0]); // 100
 console.log(myArray[1]); // 200
 ```
 
-## Mutable chart
+### Mutating Methods
 
-|           | add | remove | start | end |
-| :-------- | :-: | :----: | :---: | :-: |
-| `push`    |  ✔  |        |       |  ✔  |
-| `pop`     |     |   ✔    |       |  ✔  |
-| `unshift` |  ✔  |        |   ✔   |     |
-| `shift`   |     |   ✔    |   ✔   |     |
-
-{.show-header}
-
-## Array.push()
+| Method    | Action | Position |
+| --------- | ------ | -------- |
+| `push`    | add    | end      |
+| `pop`     | remove | end      |
+| `unshift` | add    | start    |
+| `shift`   | remove | start    |
 
 ```javascript
-// Adding a single element:
 const cart = ["apple", "orange"];
-cart.push("pear");
-// Adding multiple elements:
-const numbers = [1, 2];
-numbers.push(3, 4, 5);
-```
+cart.push("pear"); // add to end
 
-Add items to the end and returns the new array length.
-
-## Array.pop()
-
-```javascript
 const fruits = ["apple", "orange", "banana"];
-const fruit = fruits.pop(); // 'banana'
-console.log(fruits); // ["apple", "orange"]
-```
+fruits.pop(); // remove from end => "banana"
 
-Remove an item from the end and returns the removed item.
-
-## Array.shift()
-
-```javascript
 let cats = ["Bob", "Willy", "Mini"];
-cats.shift(); // ['Willy', 'Mini']
+cats.shift(); // remove from start => "Bob"
+
+let dogs = ["Bob"];
+dogs.unshift("Willy"); // add to start
 ```
 
-Remove an item from the beginning and returns the removed item.
-
-## Array.unshift()
-
-```javascript
-let cats = ["Bob"];
-// => ['Willy', 'Bob']
-cats.unshift("Willy");
-// => ['Puff', 'George', 'Willy', 'Bob']
-cats.unshift("Puff", "George");
-```
-
-Add items to the beginning and returns the new array length.
-
-## Array.concat()
+### Array.concat()
 
 ```javascript
 const numbers = [3, 2, 1];
-const newFirstNumber = 4;
-// => [ 4, 3, 2, 1 ]
-[newFirstNumber].concat(numbers);
-// => [ 3, 2, 1, 4 ]
-numbers.concat(newFirstNumber);
+[4].concat(numbers); // [4, 3, 2, 1]
+numbers.concat(4); // [3, 2, 1, 4]
 ```
 
-If you want to avoid mutating your original array, you can use concat.
-
-## Destructuring
+### `slice()` vs `splice()`
 
 ```javascript
-const [name, age] = ["John Doe", 8];
-console.log(name);
-console.log(age);
+// slice — copy/extract, original unchanged
+const a = [10, 20, 30, 40, 50];
+a.slice(1, 4); // [20, 30, 40] — end excluded
+
+// splice — modifies original
+const b = [10, 20, 30, 40, 50];
+b.splice(1, 2); // removed: [20, 30], b is now [10, 40, 50]
+
+// splice can also insert
+let c = [10, 20, 50];
+c.splice(2, 0, 30, 40); // [10, 20, 30, 40, 50]
 ```
 
-## JavaScript Set
-
-## Create Set
-
-```javascript
-// Empty Set Object
-const emptySet = new Set();
-// Set Object with values
-const setObj = new Set([1, true, "hi"]);
+```text
+slice  → take a slice 🍕 → original unchanged
+splice → modify/remove    → original changes
 ```
 
-## Add
+### Destructuring
 
 ```javascript
-const emptySet = new Set();
-// add values
-emptySet.add("a"); // 'a'
-emptySet.add(1); // 'a', 1
-emptySet.add(true); // 'a', 1, true
-emptySet.add("a"); // 'a', 1, true
+const [a, b, c] = [10, 20, 30];
+const [, second] = [10, 20, 30]; // skip first
+const [first, ...rest] = [10, 20, 30, 40];
+// first = 10, rest = [20, 30, 40]
 ```
 
-## Delete
+---
+
+## 8. Higher-Order Functions & Iterators
+
+### `map()` — Transform Every Element
 
 ```javascript
-const emptySet = new Set([1, true, "a"]);
-// delete values
-emptySet.delete("a"); // 1, true
-emptySet.delete(true); // 1
-emptySet.delete(1); //
-```
-
-## Has
-
-```javascript
-const setObj = new Set([1, true, "a"]);
-// returns true or false
-setObj.has("a"); // true
-setObj.has(1); // true
-setObj.has(false); // false
-```
-
-## Clear
-
-```javascript
-const setObj = new Set([1, true, "a"]);
-// clears the set
-console.log(setObj); // 1, true, 'a'
-setObj.clear(); //
-```
-
-## Size
-
-```javascript
-const setObj = new Set([1, true, "a"]);
-consoloe.log(setObj.size); // 3
-```
-
-## ForEach
-
-```javascript
-const setObj = new Set([1, true, "a"]);
-setObj.forEach(function (value) {
-  console.log(value);
+const members = ["Taylor", "Donald", "Don"];
+const announcements = members.map((member) => {
+  return member + " joined the contest.";
 });
-// 1
-// true
-// 'a'
 ```
 
-## JavaScript Loops
-
-## While Loop
+### `filter()` — Select Elements
 
 ```javascript
-while (condition) {
-  // code block to be executed
-}
-let i = 0;
-while (i < 5) {
-  console.log(i);
-  i++;
-}
+const randomNumbers = [4, 11, 42, 14, 39];
+const filteredArray = randomNumbers.filter((n) => {
+  return n > 5;
+});
 ```
 
-## Reverse Loop
+### `reduce()` — Combine Into One Value
 
 ```javascript
-const fruits = ["apple", "orange", "banana"];
-for (let i = fruits.length - 1; i >= 0; i--) {
-  console.log(`${i}. ${fruits[i]}`);
-}
-// => 2. banana
-// => 1. orange
-// => 0. apple
+const numbers = [1, 2, 3, 4];
+const sum = numbers.reduce((accumulator, curVal) => {
+  return accumulator + curVal;
+}, 0);
+console.log(sum); // 10
 ```
 
-## Do…While Statement
+Step-by-step:
+
+```text
+       total    n     return
+         0      1  →    1
+         1      2  →    3
+         3      3  →    6
+         6      4  →   10
+```
+
+### `forEach()` — Perform Action on Each
 
 ```javascript
-x = 0;
-i = 0;
-do {
-  x = x + i;
-  console.log(x);
-  i++;
-} while (i < 5);
-// => 0 1 3 6 10
+const numbers = [28, 77, 45, 99, 27];
+numbers.forEach((number) => {
+  console.log(number);
+});
 ```
 
-## For Loop
+### Comparison
+
+| Method      | Purpose                     |
+| ----------- | --------------------------- |
+| `map()`     | **Transform** every element |
+| `filter()`  | **Select** elements         |
+| `reduce()`  | **Combine** into one value  |
+| `forEach()` | **Perform action** on each  |
+
+### Real-World `reduce()`
 
 ```javascript
-for (let i = 0; i < 4; i += 1) {
-  console.log(i);
-}
-// => 0, 1, 2, 3
+const users = [
+  { name: "A", age: 20 },
+  { name: "B", age: 25 },
+];
+
+const result = users.reduce((obj, user) => {
+  obj[user.name] = user.age;
+  return obj;
+}, {});
+// { A: 20, B: 25 }
 ```
 
-## Looping Through Arrays
+### Callbacks
 
-```javascript
-for (let i = 0; i < array.length; i++) {
-  console.log(array[i]);
-}
-// => Every item in the array
-```
-
-## Break
-
-```javascript
-for (let i = 0; i < 99; i += 1) {
-  if (i > 5) {
-    break;
-  }
-  console.log(i);
-}
-// => 0 1 2 3 4 5
-```
-
-## Continue
-
-```javascript
-for (i = 0; i < 10; i++) {
-  if (i === 3) {
-    continue;
-  }
-  text += "The number is " + i + "<br>";
-}
-```
-
-## Nested
-
-```javascript
-for (let i = 0; i < 2; i += 1) {
-  for (let j = 0; j < 3; j += 1) {
-    console.log(`${i}-${j}`);
-  }
-}
-```
-
-## for...in loop
-
-```javascript
-const fruits = ["apple", "orange", "banana"];
-// 1. Print only indexes
-for (let index in fruits) {
-  console.log(index);
-}
-// => 0
-// => 1
-// => 2
-// 2. Print only values
-for (let index in fruits) {
-  console.log(fruits[index]);
-}
-// => apple
-// => orange
-// => banana
-// 3. Print index with value
-for (let index in fruits) {
-  console.log(index, fruits[index]);
-}
-// => 0 apple
-// => 1 orange
-// => 2 banana
-```
-
-## for...of loop
-
-```javascript
-const fruits = ["apple", "orange", "banana"];
-for (let fruit of fruits) {
-  console.log(fruit);
-}
-// => apple
-// => orange
-// => banana
-for (let [index, value] of fruits.entries()) {
-  console.log(index, value);
-}
-// => 0 apple
-// => 1 orange
-// => 2 banana
-```
-
-## JavaScript Iterators {.cols-2}
-
-## Functions Assigned to Variables
-
-```javascript
-let plusFive = (number) => {
-  return number + 5;
-};
-// f is assigned the value of plusFive
-let f = plusFive;
-plusFive(3); // 8
-// Since f has a function value, it can be invoked.
-f(9); // 14
-```
-
-## Callback Functions
+A **callback** is a function passed into another function as an argument.
 
 ```javascript
 const isEven = (n) => {
@@ -765,52 +610,14 @@ let printMsg = (evenFunc, num) => {
   const isNumEven = evenFunc(num);
   console.log(`${num} is an even number: ${isNumEven}.`);
 };
-// Pass in isEven as the callback function
 printMsg(isEven, 4);
-// => 4 is an even number: True.
 ```
 
-## Array.reduce()
+---
 
-```javascript
-const numbers = [1, 2, 3, 4];
-const sum = numbers.reduce((accumulator, curVal) => {
-  return accumulator + curVal;
-});
-console.log(sum); // 10
-```
+## 9. Objects
 
-## Array.map()
-
-```javascript
-const members = ["Taylor", "Donald", "Don", "Natasha", "Bobby"];
-const announcements = members.map((member) => {
-  return member + " joined the contest.";
-});
-console.log(announcements);
-```
-
-## Array.forEach()
-
-```javascript
-const numbers = [28, 77, 45, 99, 27];
-numbers.forEach((number) => {
-  console.log(number);
-});
-```
-
-## Array.filter()
-
-```javascript
-const randomNumbers = [4, 11, 42, 14, 39];
-const filteredArray = randomNumbers.filter((n) => {
-  return n > 5;
-});
-```
-
-## JavaScript Objects {.cols-2}
-
-## Accessing Properties
+### Accessing Properties
 
 ```javascript
 const apple = {
@@ -821,30 +628,14 @@ console.log(apple.color); // => Green
 console.log(apple.price.bulk); // => $3/kg
 ```
 
-## Naming Properties
+### Non-existent Properties
 
 ```javascript
-// Example of invalid key names
-const trainSchedule = {
-  // Invalid because of the space between words.
-  platform num: 10,
-  // Expressions cannot be keys.
-  40 - 10 + 2: 30,
-  // A + sign is invalid unless it is enclosed in quotations.
-  +compartment: 'C'
-}
-```
-
-## Non-existent properties
-
-```javascript
-const classElection = {
-  date: "January 12",
-};
+const classElection = { date: "January 12" };
 console.log(classElection.place); // undefined
 ```
 
-## Mutable {.row-span-2}
+### Mutable
 
 ```javascript
 const student = {
@@ -852,49 +643,52 @@ const student = {
   score: 100,
   grade: "A",
 };
-console.log(student);
-// { name: 'Sheldon', score: 100, grade: 'A' }
 delete student.score;
 student.grade = "F";
-console.log(student);
-// { name: 'Sheldon', grade: 'F' }
-student = {};
-// TypeError: Assignment to constant variable.
+student = {}; // TypeError: Assignment to constant variable.
 ```
 
-## Assignment shorthand syntax
+### Shorthand Creation
 
 ```javascript
-const person = {
-  name: "Tom",
-  age: "22",
-};
-const { name, age } = person;
-console.log(name); // 'Tom'
-console.log(age); // '22'
+const activity = "Surfing";
+const beach = { activity };
+console.log(beach); // { activity: 'Surfing' }
 ```
 
-## Delete operator
+### Destructuring
 
 ```javascript
-const person = {
-  firstName: "Matilda",
-  age: 27,
-  hobby: "knitting",
-  goal: "learning JavaScript",
+const { name, age } = { name: "John Doe", age: 8 };
+console.log(name); // "John Doe"
+
+// Nested destructuring
+const {
+  address: { city },
+} = {
+  address: { city: "Chennai" },
 };
-delete person.hobby; // or delete person[hobby];
-console.log(person);
-/*
-{
-  firstName: "Matilda"
-  age: 27
-  goal: "learning JavaScript"
-}
-*/
 ```
 
-## Objects as arguments
+### Object Rest
+
+```javascript
+const { name, ...details } = {
+  name: "Ayrus",
+  age: 23,
+  city: "Chennai",
+};
+// name = "Ayrus", details = { age: 23, city: "Chennai" }
+```
+
+### Spread Operator
+
+```javascript
+const a = { name: "Ayrus" };
+const b = { ...a, age: 23 }; // shallow copy + add
+```
+
+### Objects as Arguments (Pass by Reference)
 
 ```javascript
 const origNum = 8;
@@ -904,70 +698,11 @@ const changeItUp = (num, obj) => {
   obj.color = "red";
 };
 changeItUp(origNum, origObj);
-// Will output 8 since integers are passed by value.
-console.log(origNum);
-// Will output 'red' since objects are passed
-// by reference and are therefore mutable.
-console.log(origObj.color);
+console.log(origNum); // 8 — primitives passed by value
+console.log(origObj.color); // "red" — objects passed by reference
 ```
 
-## Shorthand object creation
-
-```javascript
-const activity = "Surfing";
-const beach = { activity };
-console.log(beach); // { activity: 'Surfing' }
-```
-
-## this Keyword
-
-```javascript
-const cat = {
-  name: "Pipey",
-  age: 8,
-  whatName() {
-    return this.name;
-  },
-};
-console.log(cat.whatName()); // => Pipey
-```
-
-## Factory functions
-
-```javascript
-// A factory function that accepts 'name',
-// 'age', and 'breed' parameters to return
-// a customized dog object.
-const dogFactory = (name, age, breed) => {
-  return {
-    name: name,
-    age: age,
-    breed: breed,
-    bark() {
-      console.log("Woof!");
-    },
-  };
-};
-```
-
-## Object methods
-
-```javascript
-const engine = {
-  // method shorthand, with one argument
-  start(adverb) {
-    console.log(`The engine starts up ${adverb}...`);
-  },
-  // anonymous arrow function expression with no arguments
-  sputter: () => {
-    console.log("The engine sputters...");
-  },
-};
-engine.start("noisily");
-engine.sputter();
-```
-
-## Getters and setters
+### Getters and Setters
 
 ```javascript
 const myCat = {
@@ -979,64 +714,420 @@ const myCat = {
     this._name = newName;
   },
 };
-// Reference invokes the getter
 console.log(myCat.name);
-// Assignment invokes the setter
 myCat.name = "Yankee";
 ```
 
-## Destructuring
+### Factory Functions
 
 ```javascript
-const obj = {
-  name: "John Doe",
-  age: 8,
+const dogFactory = (name, age, breed) => {
+  return {
+    name,
+    age,
+    breed,
+    bark() {
+      console.log("Woof!");
+    },
+  };
 };
-const { name, age } = obj;
-console.log(name);
-console.log(age);
 ```
 
-## JavaScript Classes
+---
 
-## Static Methods
+## 10. `this` Keyword
+
+### Normal Function — `this` Depends on How It's Called
 
 ```javascript
-class Dog {
-  constructor(name) {
-    this._name = name;
-  }
-  introduce() {
-    console.log("This is " + this._name + " !");
-  }
-  // A static method
-  static bark() {
-    console.log("Woof!");
-  }
-}
-const myDog = new Dog("Buster");
-myDog.introduce();
-// Calling the static method
-Dog.bark();
+const cat = {
+  name: "Pipey",
+  whatName() {
+    return this.name;
+  },
+};
+console.log(cat.whatName()); // => Pipey
 ```
 
-## Class
+But if you extract the function:
 
 ```javascript
-class Song {
-  constructor() {
-    this.title;
-    this.author;
-  }
-  play() {
-    console.log("Song playing!");
-  }
-}
-const mySong = new Song();
-mySong.play();
+const fn = cat.whatName;
+fn(); // undefined — no object before the call
 ```
 
-## Class Constructor
+### Arrow Function — `this` Comes from Surrounding Scope
+
+```javascript
+const person = {
+  name: "Ayrus",
+  greet: () => {
+    console.log(this.name);
+  },
+};
+person.greet(); // undefined — arrow takes outer this
+```
+
+### Golden Rule
+
+> **Normal function → `this` depends on HOW it is called.**
+> **Arrow function → `this` comes from WHERE it is created.**
+
+---
+
+## 11. `call()`, `apply()`, `bind()`
+
+```javascript
+const person = { name: "Ayrus" };
+
+function greet(age, city) {
+  console.log(this.name, age, city);
+}
+
+greet.call(person, 23, "Chennai"); // call — args individually
+greet.apply(person, [23, "Chennai"]); // apply — args as array
+const fn = greet.bind(person, 23, "Chennai"); // bind — returns new fn
+fn();
+```
+
+| Method    | Executes immediately? | Arguments |
+| --------- | --------------------- | --------- |
+| `call()`  | ✅                    | `a, b`    |
+| `apply()` | ✅                    | `[a, b]`  |
+| `bind()`  | ❌                    | `a, b`    |
+
+---
+
+## 12. Closures
+
+A **closure** is a function that remembers variables from its outer scope, even after the outer function has finished.
+
+> **Closure = function + its remembered outer scope**
+
+```javascript
+function outer() {
+  let count = 0;
+  return function () {
+    count++;
+    console.log(count);
+  };
+}
+
+let counter = outer();
+counter(); // 1
+counter(); // 2
+counter(); // 3
+```
+
+### Separate Closure Environments
+
+Every call to the outer function creates a **new** environment.
+
+```javascript
+let a = outer();
+let b = outer();
+a(); // 1
+a(); // 2
+b(); // 1 — separate count
+```
+
+### The Famous Loop Problem
+
+```javascript
+for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 10);
+}
+// 3 3 3 — var shares one i
+
+for (let j = 0; j < 3; j++) {
+  setTimeout(() => console.log(j), 10);
+}
+// 0 1 2 — let creates separate i per iteration
+```
+
+---
+
+## 13. Loops
+
+### for Loop
+
+```javascript
+for (let i = 0; i < 4; i += 1) {
+  console.log(i);
+}
+// => 0, 1, 2, 3
+```
+
+### while Loop
+
+```javascript
+let i = 0;
+while (i < 5) {
+  console.log(i);
+  i++;
+}
+```
+
+### do…while
+
+```javascript
+let x = 0,
+  i = 0;
+do {
+  x = x + i;
+  console.log(x);
+  i++;
+} while (i < 5);
+```
+
+### for...in (Keys/Indexes)
+
+```javascript
+const fruits = ["apple", "orange", "banana"];
+for (let index in fruits) {
+  console.log(index, fruits[index]);
+}
+// 0 apple, 1 orange, 2 banana
+```
+
+### for...of (Values)
+
+```javascript
+const fruits = ["apple", "orange", "banana"];
+for (let fruit of fruits) {
+  console.log(fruit);
+}
+// apple, orange, banana
+```
+
+### break & continue
+
+```javascript
+for (let i = 0; i < 99; i++) {
+  if (i > 5) break; // stop loop
+  console.log(i);
+}
+
+for (let i = 0; i < 10; i++) {
+  if (i === 3) continue; // skip this iteration
+  console.log(i);
+}
+```
+
+---
+
+## 14. Set
+
+```javascript
+const emptySet = new Set();
+const setObj = new Set([1, true, "hi"]);
+
+setObj.add("a");
+setObj.delete("a");
+setObj.has(1); // true
+setObj.size; // number of elements
+setObj.clear(); // remove all
+
+setObj.forEach(function (value) {
+  console.log(value);
+});
+```
+
+### Remove Duplicates from Array
+
+```javascript
+const arr = [1, 2, 2, 3, 3];
+const unique = [...new Set(arr)]; // [1, 2, 3]
+```
+
+---
+
+## 15. Map
+
+A `Map` stores **key → value** pairs with **any** key type.
+
+```javascript
+const map = new Map();
+
+map.set("name", "Ayrus");
+map.set("age", 23);
+
+console.log(map.get("name")); // "Ayrus"
+map.has("name"); // true
+map.delete("name");
+map.clear();
+```
+
+Objects as keys:
+
+```javascript
+const obj = { id: 1 };
+map.set(obj, "User data");
+console.log(map.get(obj)); // "User data"
+```
+
+### When to Use What
+
+```text
+Object → structured entity/data
+Map    → dynamic key-value collection
+Set    → unique values
+```
+
+---
+
+## 16. Type Coercion
+
+### `+` is Special
+
+```javascript
+5 + "5"; // "55" — string concatenation
+5 - "5"; // 0   — numeric conversion
+5 * "5"; // 25  — numeric conversion
+5 / "5"; // 1   — numeric conversion
+```
+
+### Boolean Coercion
+
+```javascript
+Number(true); // 1
+Number(false); // 0
+
+"5" + true; // "5true" — string concatenation wins
+"5" - true; // 4       — numeric: 5 - 1
+true + true; // 2
+```
+
+### Array Coercion
+
+```javascript
+[5] *
+  [2][(5, 2)] * // 10  — "5" → 5, "2" → 2
+  [2]; // NaN — "5,2" → NaN
+```
+
+---
+
+## 17. `==` vs `===`
+
+```javascript
+0 == false; // true  — coercion
+0 === false; // false — different type
+1 == "1"; // true  — coercion
+1 === "1"; // false — different type
+null == undefined; // true  — special rule
+null === undefined; // false
+"0" == false; // true
+"0" === false; // false
+```
+
+> `==` checks value after coercion. `===` checks both value and type. **Prefer `===`.**
+
+### `[] == false` Explained
+
+```text
+[] == false → [] == 0 → "" == 0 → 0 == 0 → true
+```
+
+But `Boolean([])` is `true` — different operation.
+
+---
+
+## 18. Truthy & Falsy
+
+### Falsy Values
+
+```javascript
+(false, 0, -0, 0n, "", null, undefined, NaN);
+```
+
+**Everything else is truthy**, including `[]`, `{}`, `"0"`, `"false"`.
+
+---
+
+## 19. `null` vs `undefined` vs `NaN`
+
+```text
+undefined → value not assigned
+null      → intentionally empty
+NaN       → not a number (but typeof is "number")
+```
+
+```javascript
+typeof undefined; // "undefined"
+typeof null; // "object"  — historical bug
+typeof NaN; // "number"
+NaN === NaN; // false — use Number.isNaN()
+```
+
+---
+
+## 20. Primitive vs Reference
+
+```javascript
+// Primitives — copied by value
+let a = 10;
+let b = a;
+b = 20;
+console.log(a); // 10 — unchanged
+
+// Objects — copied by reference
+let obj1 = { name: "Ayrus" };
+let obj2 = obj1;
+obj2.name = "John";
+console.log(obj1.name); // "John" — changed!
+```
+
+---
+
+## 21. Shallow Copy vs Deep Copy
+
+### Spread — Shallow Copy
+
+```javascript
+let a = { name: "Ayrus", address: { city: "Chennai" } };
+let b = { ...a };
+
+b.address.city = "Mumbai";
+console.log(a.address.city); // "Mumbai" — nested objects shared!
+```
+
+### `structuredClone()` — Deep Copy
+
+```javascript
+let b = structuredClone(a);
+b.address.city = "Mumbai";
+console.log(a.address.city); // "Chennai" — independent
+```
+
+---
+
+## 22. Spread & Rest
+
+### Spread — Unpack
+
+```javascript
+const a = [1, 2, 3];
+const b = [...a]; // copy
+const c = [...a, ...[4, 5]]; // combine
+```
+
+### Rest — Collect
+
+```javascript
+function sum(...numbers) {
+  console.log(numbers); // [10, 20, 30]
+}
+sum(10, 20, 30);
+```
+
+> **Rest must always be the last element.**
+
+---
+
+## 23. Classes
+
+### Class & Constructor
 
 ```javascript
 class Song {
@@ -1044,129 +1135,81 @@ class Song {
     this.title = title;
     this.artist = artist;
   }
-}
-const mySong = new Song("Bohemian Rhapsody", "Queen");
-console.log(mySong.title);
-```
-
-## Class Methods
-
-```javascript
-class Song {
   play() {
     console.log("Playing!");
   }
-  stop() {
-    console.log("Stopping!");
-  }
 }
+const mySong = new Song("Bohemian Rhapsody", "Queen");
 ```
 
-## extends
+### Static Methods
 
 ```javascript
-// Parent class
+class Dog {
+  constructor(name) {
+    this._name = name;
+  }
+  introduce() {
+    console.log("This is " + this._name);
+  }
+  static bark() {
+    console.log("Woof!");
+  }
+}
+Dog.bark(); // static — called on class, not instance
+```
+
+### extends & super
+
+```javascript
 class Media {
   constructor(info) {
     this.publishDate = info.publishDate;
     this.name = info.name;
   }
 }
-// Child class
 class Song extends Media {
   constructor(songData) {
     super(songData);
     this.artist = songData.artist;
   }
 }
-const mySong = new Song({
-  artist: "Queen",
-  name: "Bohemian Rhapsody",
-  publishDate: 1975,
-});
 ```
 
-## JavaScript Modules {.cols-2}
+---
 
-## Export
+## 24. Prototypes & Prototype Chain
 
-```javascript
-// myMath.js
-// Default export
-export default function add(x, y) {
-  return x + y;
-}
-// Normal export
-export function subtract(x, y) {
-  return x - y;
-}
-// Multiple exports
-function multiply(x, y) {
-  return x * y;
-}
-function duplicate(x) {
-  return x * 2;
-}
-export { multiply, duplicate };
-```
-
-## Import
+If JavaScript can't find a property on an object, it looks up the **prototype chain**.
 
 ```javascript
-// main.js
-import add, { subtract, multiply, duplicate } from './myMath.js';
-console.log(add(6, 2)); // 8
-console.log(subtract(6, 2)) // 4
-console.log(multiply(6, 2)); // 12
-console.log(duplicate(5)) // 10
-// index.html
-<script type="module" src="main.js"></script>
-```
+function Person(name) {
+  this.name = name;
+}
 
-## Export Module
-
-```javascript
-// myMath.js
-function add(x, y) {
-  return x + y;
-}
-function subtract(x, y) {
-  return x - y;
-}
-function multiply(x, y) {
-  return x * y;
-}
-function duplicate(x) {
-  return x * 2;
-}
-// Multiple exports in node.js
-module.exports = {
-  add,
-  subtract,
-  multiply,
-  duplicate,
+Person.prototype.greet = function () {
+  console.log("Hello " + this.name);
 };
+
+const a = new Person("Ayrus");
+a.greet(); // Hello Ayrus
 ```
 
-## Require Module
+> **Own property wins over prototype property.**
 
-```javascript
-// main.js
-const myMath = require("./myMath.js");
-console.log(myMath.add(6, 2)); // 8
-console.log(myMath.subtract(6, 2)); // 4
-console.log(myMath.multiply(6, 2)); // 12
-console.log(myMath.duplicate(5)); // 10
+---
+
+## 25. Promises
+
+### 3 States
+
+```text
+Pending → Fulfilled ✅ or Rejected ❌
 ```
-
-## JavaScript Promises {.cols-2}
-
-## Promise states {.row-span-2}
 
 ```javascript
 const promise = new Promise((resolve, reject) => {
   const res = true;
-  // An asynchronous operation.
   if (res) {
     resolve("Resolved!");
   } else {
@@ -1179,16 +1222,54 @@ promise.then(
 );
 ```
 
-## Executor function
+### `.then()` and `.catch()`
 
 ```javascript
-const executorFn = (resolve, reject) => {
-  resolve("Resolved!");
-};
-const promise = new Promise(executorFn);
+promise.then((res) => console.log(res)).catch((err) => console.error(err));
 ```
 
-## setTimeout()
+```text
+resolve() → .then()  ✅
+reject()  → .catch() ❌
+```
+
+### Promise Chaining
+
+The value returned from one `.then()` becomes the input to the next.
+
+```javascript
+Promise.resolve(10)
+  .then((x) => x + 5) // 15
+  .then((x) => x * 2) // 30
+  .then((x) => console.log(x)); // 30
+```
+
+Error in chain — skips to `.catch()`:
+
+```javascript
+Promise.resolve(10)
+  .then((x) => {
+    throw new Error("Oops");
+  })
+  .then(() => console.log("skipped"))
+  .catch((err) => console.log(err.message)); // "Oops"
+```
+
+### Promise.all() & Promise.allSettled()
+
+```javascript
+// All must resolve
+Promise.all([promise1, promise2]).then((res) => {
+  console.log(res); // [result1, result2]
+});
+
+// All settle (resolve or reject)
+Promise.allSettled([promise1, promise2]).then((res) => {
+  console.log(res[0].status); // "fulfilled" or "rejected"
+});
+```
+
+### setTimeout()
 
 ```javascript
 const loginAlert = () => {
@@ -1197,272 +1278,160 @@ const loginAlert = () => {
 setTimeout(loginAlert, 6000);
 ```
 
-## .then() method
+---
+
+## 26. Async / Await
+
+### `async` — Always Returns a Promise
 
 ```javascript
-const promise = new Promise((resolve, reject) => {
-  setTimeout(() => {
-    resolve("Result");
-  }, 200);
-});
-promise.then(
-  (res) => {
-    console.log(res);
-  },
-  (err) => {
-    console.error(err);
-  },
-);
+async function greet() {
+  return "Hello";
+}
+greet().then((value) => console.log(value)); // "Hello"
 ```
 
-## Promise.catch()
+### `await` — Wait for Promise
 
 ```javascript
-const promise = new Promise((resolve, reject) => {
-  setTimeout(() => {
-    reject(Error("Promise Rejected Unconditionally."));
-  }, 1000);
-});
-promise.then((res) => {
-  console.log(value);
-});
-promise.catch((err) => {
-  console.error(err);
-});
+async function main() {
+  const result = await getData();
+  console.log(result);
+}
 ```
 
-## Promise.all()
+### Execution Order
 
 ```javascript
-const promise1 = new Promise((resolve, reject) => {
-  setTimeout(() => {
-    resolve(3);
-  }, 300);
-});
-const promise2 = new Promise((resolve, reject) => {
-  setTimeout(() => {
-    resolve(2);
-  }, 200);
-});
-Promise.all([promise1, promise2]).then((res) => {
-  console.log(res[0]);
-  console.log(res[1]);
-});
+console.log("A");
+async function test() {
+  let x = await Promise.resolve(10);
+  console.log(x + 5);
+}
+test();
+console.log("B");
+// Output: A, B, 15
 ```
 
-## Promise.allSettled()
+`await` pauses the async function but **doesn't block** JavaScript.
+
+### Error Handling with try/catch
 
 ```javascript
-const promise1 = Promise.resolve(3);
-const promise2 = new Promise((resolve, reject) => {
-  setTimeout(() => {
-    reject(2);
-  }, 100);
-});
-Promise.allSettled([promise1, promise2]).then((res) => {
-  console.log(res[0].status);
-  console.log(res[1].status);
-});
-```
-
-## Avoiding nested Promise and .then()
-
-```javascript
-const promise = new Promise((resolve, reject) => {
-  setTimeout(() => {
-    resolve("*");
-  }, 1000);
-});
-const twoStars = (star) => {
-  return star + star;
-};
-const oneDot = (star) => {
-  return star + ".";
-};
-const print = (val) => {
-  console.log(val);
-};
-// Chaining them all together
-promise.then(twoStars).then(oneDot).then(print);
-```
-
-## Creating
-
-```javascript
-const executorFn = (resolve, reject) => {
-  console.log("The executor function of the promise!");
-};
-const promise = new Promise(executorFn);
-```
-
-## Chaining multiple .then()
-
-```javascript
-const promise = new Promise((resolve) =>
-  setTimeout(() => resolve("dAlan"), 100),
-);
-promise
-  .then((res) => {
-    return res === "Alan"
-      ? Promise.resolve("Hey Alan!")
-      : Promise.reject("Who are you?");
-  })
-  .then(
-    (res) => {
-      console.log(res);
-    },
-    (err) => {
-      console.error(err);
-    },
-  );
-```
-
-## Fake http Request with Promise
-
-```javascript
-const mock = (success, timeout = 1000) => {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      if (success) {
-        resolve({ status: 200, data: {} });
-      } else {
-        reject({ message: "Error" });
-      }
-    }, timeout);
-  });
-};
-const someEvent = async () => {
+async function getData() {
   try {
-    await mock(true, 1000);
-  } catch (e) {
-    console.log(e.message);
+    const response = await fetch(url);
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.log("Something went wrong");
   }
-};
-```
-
-## JavaScript Async-Await {.cols-2}
-
-## Asynchronous
-
-```javascript
-function helloWorld() {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve("Hello World!");
-    }, 2000);
-  });
 }
-const msg = async function () {
-  //Async Function Expression
-  const msg = await helloWorld();
-  console.log("Message:", msg);
-};
-const msg1 = async () => {
-  //Async Arrow Function
-  const msg = await helloWorld();
-  console.log("Message:", msg);
-};
-msg(); // Message: Hello World! <-- after 2 seconds
-msg1(); // Message: Hello World! <-- after 2 seconds
 ```
 
-## Resolving Promises
+---
+
+## 27. Error Handling
 
 ```javascript
-let pro1 = Promise.resolve(5);
-let pro2 = 44;
-let pro3 = new Promise(function (resolve, reject) {
-  setTimeout(resolve, 100, "foo");
-});
-Promise.all([pro1, pro2, pro3]).then(function (values) {
-  console.log(values);
-});
-// expected => Array [5, 44, "foo"]
-```
-
-## Async Await Promises
-
-```javascript
-function helloWorld() {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve("Hello World!");
-    }, 2000);
-  });
-}
-async function msg() {
-  const msg = await helloWorld();
-  console.log("Message:", msg);
-}
-msg(); // Message: Hello World! <-- after 2 seconds
-```
-
-## Error Handling
-
-```javascript
-let json = '{ "age": 30 }'; // incomplete data
 try {
-  let user = JSON.parse(json); // <-- no errors
-  console.log(user.name); // no name!
+  let user = JSON.parse('{ "age": 30 }');
+  console.log(user.name); // undefined
 } catch (e) {
   console.error("Invalid JSON data!");
 }
 ```
 
-## Aysnc await operator
+### throw
 
 ```javascript
-function helloWorld() {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve("Hello World!");
-    }, 2000);
-  });
+function divide(a, b) {
+  if (b === 0) {
+    throw new Error("Cannot divide by zero");
+  }
+  return a / b;
 }
-async function msg() {
-  const msg = await helloWorld();
-  console.log("Message:", msg);
+
+try {
+  divide(10, 0);
+} catch (error) {
+  console.log(error.message); // "Cannot divide by zero"
 }
-msg(); // Message: Hello World! <-- after 2 seconds
 ```
 
-## JavaScript Requests
+`throw` immediately stops the function. Properties: `error.message`, `error.name`, `error.stack`.
 
-## JSON
+---
+
+## 28. Modules
+
+### ES Modules — export / import
+
+```javascript
+// myMath.js
+export default function add(x, y) {
+  return x + y;
+}
+export function subtract(x, y) {
+  return x - y;
+}
+```
+
+```javascript
+// main.js
+import add, { subtract } from "./myMath.js";
+```
+
+```javascript
+export { add }       → import { add }     // Named — needs { }
+export default add   → import add         // Default — no { }
+```
+
+### CommonJS — module.exports / require
+
+```javascript
+// myMath.js
+module.exports = { add, subtract, multiply };
+
+// main.js
+const myMath = require("./myMath.js");
+console.log(myMath.add(6, 2)); // 8
+```
+
+---
+
+## 29. Fetch API & HTTP Requests
+
+### JSON
 
 ```json
-const jsonObj = {
+{
   "name": "Rick",
   "id": "11A",
   "level": 4
-};
+}
 ```
 
-Also see: [JSON cheatsheet](/json)
-
-## XMLHttpRequest
+### XMLHttpRequest
 
 ```javascript
 const xhr = new XMLHttpRequest();
 xhr.open("GET", "mysite.com/getjson");
 ```
 
-`XMLHttpRequest` is a browser-level API that enables the client to script data transfers via JavaScript, NOT part of the
-JavaScript language.
-
-## GET
+### GET
 
 ```javascript
 const req = new XMLHttpRequest();
 req.responseType = "json";
 req.open("GET", "/getdata?id=65");
 req.onload = () => {
-  console.log(xhr.response);
+  console.log(req.response);
 };
 req.send();
 ```
 
-## POST {.row-span-2}
+### POST
 
 ```javascript
 const data = {
@@ -1474,84 +1443,42 @@ const xhr = new XMLHttpRequest();
 xhr.open("POST", "/inventory/add");
 xhr.responseType = "json";
 xhr.send(JSON.stringify(data));
-xhr.onload = () => {
-  console.log(xhr.response);
-};
 ```
 
-## fetch api {.row-span-2}
+### Fetch API
 
 ```javascript
-fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-type': 'application/json',
-      'apikey': apiKey
-    },
-    body: data
-  }).then(response => {
+// GET
+const response = await fetch("/api/users");
+const data = await response.json();
+
+// POST
+const response = await fetch("/api/users", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ name: "Ayrus", age: 23 }),
+});
+```
+
+### Important: Check `response.ok`
+
+```javascript
+fetch(url)
+  .then((response) => {
     if (response.ok) {
       return response.json();
     }
-    throw new Error('Request failed!');
-  }, networkError => {
-    console.log(networkError.message)
+    throw new Error("Request failed!");
   })
-}
+  .then((jsonResponse) => console.log(jsonResponse));
 ```
 
-## JSON Formatted
-
-```javascript
-fetch("url-that-returns-JSON")
-  .then((response) => response.json())
-  .then((jsonResponse) => {
-    console.log(jsonResponse);
-  });
-```
-
-## promise url parameter fetch api
-
-```javascript
-fetch('url')
-.then(
-  response  => {
-    console.log(response);
-  },
- rejection => {
-    console.error(rejection.message);
-);
-```
-
-## Fetch API Function
-
-```javascript
-fetch("https://api-xxx.com/endpoint", {
-  method: "POST",
-  body: JSON.stringify({ id: "200" }),
-})
-  .then(
-    (response) => {
-      if (response.ok) {
-        return response.json();
-      }
-      throw new Error("Request failed!");
-    },
-    (networkError) => {
-      console.log(networkError.message);
-    },
-  )
-  .then((jsonResponse) => {
-    console.log(jsonResponse);
-  });
-```
-
-## async await syntax {.col-span-2}
+### Async Await with Fetch
 
 ```javascript
 const getSuggestions = async () => {
-  const wordQuery = inputField.value;
-  const endpoint = `${url}${queryParams}${wordQuery}`;
   try {
     const response = await fetch(endpoint, { cache: "no-cache" });
     if (response.ok) {
@@ -1561,4 +1488,215 @@ const getSuggestions = async () => {
     console.log(error);
   }
 };
+```
+
+---
+
+## 30. DOM Manipulation
+
+### Selecting Elements
+
+```javascript
+document.getElementById("title");
+document.querySelector("#title"); // id
+document.querySelector(".text"); // class
+document.querySelectorAll("p"); // all matching
+```
+
+### Modifying Elements
+
+```javascript
+const title = document.querySelector("#title");
+title.textContent = "JavaScript";
+title.style.color = "red";
+title.classList.add("active");
+title.classList.remove("active");
+title.classList.toggle("active");
+```
+
+### `textContent` vs `innerHTML`
+
+```javascript
+box.textContent = "<h1>Hello</h1>"; // plain text
+box.innerHTML = "<h1>Hello</h1>"; // parsed HTML
+```
+
+---
+
+## 31. Events, Bubbling & Delegation
+
+### addEventListener
+
+```javascript
+btn.addEventListener("click", (event) => {
+  console.log(event.type); // "click"
+  console.log(event.target); // clicked element
+});
+```
+
+### Event Bubbling
+
+Events travel **upward** from target through ancestors.
+
+```javascript
+parent.addEventListener("click", () => console.log("Parent"));
+child.addEventListener("click", () => console.log("Child"));
+// Click child → "Child" then "Parent"
+```
+
+### Event Delegation
+
+One listener on the parent handles all children:
+
+```javascript
+list.addEventListener("click", (event) => {
+  if (event.target.tagName === "LI") {
+    console.log(event.target.textContent);
+  }
+});
+```
+
+### `preventDefault()` vs `stopPropagation()`
+
+| Method              | Stops what?                 |
+| ------------------- | --------------------------- |
+| `preventDefault()`  | Browser's default action    |
+| `stopPropagation()` | Event traveling through DOM |
+
+---
+
+## 32. Optional Chaining & Nullish Coalescing
+
+### Optional Chaining `?.`
+
+```javascript
+const obj = { name: "John Doe", age: 8 };
+console.log(obj?.address); // undefined (no error)
+console.log(obj.address?.city); // undefined (no error)
+```
+
+### Nullish Coalescing `??`
+
+```javascript
+null ?? "I win"; // "I win"
+undefined ?? "Me too"; // "Me too"
+false ?? "I lose"; // false — not null/undefined
+0 ?? "I lose again"; // 0
+```
+
+### `??` vs `||`
+
+```javascript
+let age = 0;
+console.log(age || 18); // 18 — 0 is falsy
+console.log(age ?? 18); // 0  — 0 is not null/undefined
+```
+
+### `&&` and `||` Return Values
+
+```javascript
+0 || 10; // 10
+"Hello" || "World"; // "Hello"
+true && "Hello"; // "Hello"
+false && "Hello"; // false
+isLoggedIn && showDashboard(); // conditional execution
+```
+
+---
+
+## 33. Debouncing & Throttling
+
+### Debounce — Wait Until They Stop
+
+```javascript
+function debounce(fn, delay) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+}
+```
+
+Use case: Search input — wait until user stops typing.
+
+### Throttle — Limit Frequency
+
+Allow function to run at most once per interval.
+
+Use case: Scroll events.
+
+| Feature | Debounce         | Throttle        |
+| ------- | ---------------- | --------------- |
+| Idea    | Wait for silence | Limit frequency |
+| Search  | ⭐⭐⭐           | —               |
+| Scroll  | —                | ⭐⭐⭐          |
+
+---
+
+## 34. localStorage & sessionStorage
+
+```javascript
+localStorage.setItem("name", "Ayrus");
+localStorage.getItem("name"); // "Ayrus"
+localStorage.removeItem("name");
+localStorage.clear();
+```
+
+### Stores Strings Only
+
+```javascript
+const user = { name: "Ayrus", age: 23 };
+localStorage.setItem("user", JSON.stringify(user));
+const data = JSON.parse(localStorage.getItem("user"));
+```
+
+### Comparison
+
+| Feature                       | `localStorage` | `sessionStorage` |
+| ----------------------------- | -------------- | ---------------- |
+| Survives page refresh?        | ✅             | ✅               |
+| Survives closing browser/tab? | ✅             | ❌               |
+
+---
+
+## 35. Object Reference & Equality
+
+```javascript
+{} === {}       // false — different objects
+[] === []       // false — different arrays
+[1] === [1]     // false — different references
+
+const a = [1, 2];
+const b = a;
+a === b         // true — same reference
+```
+
+```text
+Object → reference comparison
+Primitive → value comparison
+```
+
+---
+
+## 36. IIFE
+
+A function that runs immediately after it's defined:
+
+```javascript
+(function () {
+  let x = 10;
+  console.log(x); // 10
+})();
+// x is not accessible here
+```
+
+Creates a **private scope** — essential before `let`/`const` existed.
+
+---
+
+## 🧠 Learning Path
+
+```text
+Variables → Scope → Execution Context → Call Stack → Closures → Async JavaScript → Event Loop
 ```

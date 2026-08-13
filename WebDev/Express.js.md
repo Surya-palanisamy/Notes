@@ -60,7 +60,7 @@ Options:
   -f, --force force non-empty directories
 ```
 
-Create Expess Project With Pug
+Create Express Project With Pug
 
 ```bash
 express --view=pug myapp
@@ -182,13 +182,16 @@ app.listen(PORT, () =>
 7. req.xhr
 8. req.originalUrl
 9. req.cookies
-   > Methods
+
+> Methods
+
 10. req.accepts()
 11. req.get()
 12. req.is()
 13. req.param()
 14. req.range()
-    > route params
+
+> Route Params
 
 ```js
 app.get("/users/:id", (req, res) => {
@@ -224,7 +227,6 @@ app.get("/", function (req, res) {
 1. res.app
 2. res.locals
 3. res.headersSent
-   > Methods
 4. res.send() -> send a response
 5. res.json() -> Send a Json response
 6. res.redirect() -> Redirect the client to a different URL.
@@ -280,20 +282,18 @@ app.post('/write', (req, res) => {
   const { content } = req.body;
   fs.writeFile('output.txt', content, (err) => {
     if (err) {
-      return res.status(500).json({ error: 'Failed to write
-file' });
+      return res.status(500).json({ error: 'Failed to write file' });
     }
     res.json({ message: 'File written successfully!' });
   });
 });
 const PORT = 3000;
-app.listen(PORT, () => console.log(`Server running on
-http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
 ```
 
 ---
 
-> Url Encoded for Forms
+> URL Encoded for Forms
 
 ```js
 const express = require("express");
@@ -306,8 +306,7 @@ app.post("/form", (req, res) => {
 });
 const PORT = 3000;
 app.listen(PORT, () =>
-  console.log(`Server running
-on http://localhost:${PORT}`),
+  console.log(`Server running on http://localhost:${PORT}`),
 );
 ```
 
@@ -395,7 +394,7 @@ app.all("/secret", (req, res, next) => {
 
 ---
 
-#### 12. Enable / Disable Features
+## 12. Enable / Disable Features
 
 ```js
 app.disable("trust proxy");
@@ -416,7 +415,7 @@ app.listen(3000);
 
 ---
 
-## 15. Middleware Example
+## 14. Middleware Example
 
 ```js
 function logOriginalUrl(req, res, next) {
@@ -435,7 +434,7 @@ app.get("/user/:id", log, (req, res) => {
 
 ---
 
-## 16. Body parser
+## 15. Body Parser
 
 - npm install body-parser
 
@@ -450,7 +449,7 @@ app.post("/login", (req, res) => {
 
 ---
 
-## 17. Template Engine (Pug)
+## 16. Template Engine (Pug)
 
 Enable PUG
 
@@ -481,7 +480,7 @@ app.get("/", (req, res) => {
 
 ---
 
-## 18. cookies
+## 17. Cookies
 
 ```js
 const express = require("express");
@@ -508,7 +507,7 @@ app.get("/delete-cookie", (req, res) => {
 
 ---
 
-## 19 . Hashing password
+## 18. Hashing Password
 
 ```js
 const bcrypt = require("bcryptjs");
@@ -530,7 +529,7 @@ const bcrypt = require("bcryptjs");
 
 ---
 
-## 20. JWT
+## 19. JWT
 
 ```js
 const jwt = require("jsonwebtoken");
@@ -551,7 +550,7 @@ console.log(tokenss);
 
 ---
 
-## 21.Connect to MongoDB
+## 20. Connect to MongoDB
 
 ---
 
@@ -634,11 +633,9 @@ deleteUserById("user@gmail.com");
 ```js
 async function updateUserByEmail(email, newData) {
   try {
-    const result = await User.updateOne({ email: email }, { $set:
-newData });
+    const result = await User.updateOne({ email: email }, { $set: newData });
     console.log("Update Result:", result);
-    // You cannot access User._id here as `updateOne` does not
-return the document itself
+    // You cannot access User._id here as `updateOne` does not return the document itself
   } catch (error) {
     console.error("Error updating user:", error);
   }
@@ -675,7 +672,7 @@ updateMultipleUsers();
 
 ---
 
-## 22. Morgan
+## 21. Morgan
 
 Morgan.js is a middleware for Express.js that logs HTTP requests, making it easier to debug, monitor performance, and track user activity in your application. Morgan.js is an HTTP request logger middleware for Node.js and Express.js. It captures incoming HTTP requests and logs useful details such as:
 
@@ -712,7 +709,7 @@ app.get("/", (req, res) => {
   res.send("Hello, World!");
 });
 app.listen(PORT, () => {
-  console.log(`Server running on PORT: \${PORT}`);
+  console.log(`Server running on PORT: ${PORT}`);
 });
 ```
 
@@ -732,9 +729,9 @@ Morgan provides several predefined formats:
 
 ---
 
-#### 22.API Folders structures for vercel
+## 22. API Folder Structure for Vercel
 
-```java
+```text
 Project_Folder/
 │
 ├── api/ # Serverless function endpoints

@@ -28,15 +28,15 @@ The server never says "remember the last user from Request 1" - each request is 
 
 ## Why is REST Popular?
 
-Simple to understand  
- Uses standard HTTP—no special protocols  
- Scalable—servers don't store session data  
- Cacheable—responses can be reused  
- Works across different platforms and languages
+- Simple to understand
+- Uses standard HTTP—no special protocols
+- Scalable—servers don't store session data
+- Cacheable—responses can be reused
+- Works across different platforms and languages
 
 ---
 
-## 🔑 Core Principles (REST Constraints)
+## Core Principles (REST Constraints)
 
 ## 1. Client–Server
 
@@ -141,7 +141,9 @@ Rarely used in modern REST APIs
 - **PUT** → Replacing data multiple times = same result
 - **DELETE** → Deleting same item twice = already gone
 - ❌ **POST** → Creates new resource each time
-  **Safe:** Request doesn't change server data
+
+**Safe:** Request doesn't change server data
+
 - **GET** → Only reads, never modifies
 - ❌ **POST/PUT/PATCH/DELETE** → Changes server state
 
@@ -312,7 +314,7 @@ DELETE /api/users/5
 
 ## Good Practices with Real Examples
 
-** Use nouns, not verbs**
+**Use nouns, not verbs**
 
 ```
 GOOD:
@@ -327,7 +329,7 @@ DELETE /deleteUser/5       # Redundant verb
 GET    /fetchAllProducts   # Verb (fetch) is unnecessary
 ```
 
-** Use plural resources**
+**Use plural resources**
 
 ```
 GOOD:
@@ -339,7 +341,7 @@ BAD:
 /product            (singular - inconsistent)
 ```
 
-** Use hierarchy for relationships**
+**Use hierarchy for relationships**
 
 ```
 GOOD:
@@ -351,7 +353,7 @@ GET    /orders?user=5                     (flatter, less relationships)
 GET    /getUserOrders/5                   (using verbs)
 ```
 
-** Use query params for filtering, not paths**
+**Use query params for filtering, not paths**
 
 ```
 GOOD:
@@ -1488,7 +1490,8 @@ curl "https://api.example.com/users?page=2&limit=5"
 - Use HTTPS always
 - Validate input data
 - Implement proper error responses
-  ❌ **Don'ts:**
+
+❌ **Don'ts:**
 - Don't mix GET and POST for same operation
 - Don't ignore caching headers
 - Don't leak sensitive info in URLs
