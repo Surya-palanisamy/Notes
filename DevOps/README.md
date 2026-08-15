@@ -4,30 +4,39 @@
 
 ## 📚 Topics
 
-## Containerization & Orchestration
+### Containerization & Orchestration
 
-| File   | Description                                               |
-| :----- | :-------------------------------------------------------- |
-| Docker | Container basics, Dockerfile, images, volumes, networking |
+| File                      | Description                                               |
+| :------------------------ | :-------------------------------------------------------- |
+| [Docker](Docker.md)       | Container basics, Dockerfile, images, volumes, networking |
 
-## Infrastructure as Code
+### Infrastructure as Code
 
-| File                               | Description                               |
-| :--------------------------------- | :---------------------------------------- |
-| Ansible                            | Configuration management and automation   |
-| Terraform vs Ansible vs Kubernetes | Comparison of IaC and orchestration tools |
+| File                                                                  | Description                               |
+| :-------------------------------------------------------------------- | :---------------------------------------- |
+| [Ansible](Ansible.md)                                                 | Agentless automation, configuration management, playbooks |
+| [Terraform vs Ansible vs Kubernetes](Terraform-vs-Ansible-vs-Kubernetes.md) | Comparison of IaC and orchestration tools |
 
-## Web Servers & Reverse Proxy
+### Web Servers & Reverse Proxy
 
-| File  | Description                               |
-| :---- | :---------------------------------------- |
-| Nginx | Web server, reverse proxy, load balancing |
+| File                | Description                                          |
+| :------------------ | :--------------------------------------------------- |
+| [Nginx](Nginx.md)   | Web server, reverse proxy, load balancing, SSL setup |
+
+### Linux & System Administration
+
+| File                                   | Description                                          |
+| :------------------------------------- | :--------------------------------------------------- |
+| [Linux](Linux.md)                      | Core concepts, file system, commands, permissions    |
+| [Systemd](Systemd-Linux.md)            | Init system, service management, unit files          |
+| [SSH](Ssh.md)                          | Secure remote access, key auth, tunneling, config    |
+| [Zsh Setup](zshrc.md)                  | Zsh installation, Oh My Zsh, plugins, aliases        |
 
 ---
 
 ## 🎯 Key Concepts
 
-## DevOps Principles
+### DevOps Principles
 
 1. **Continuous Integration (CI)** - Automated building and testing
 2. **Continuous Delivery (CD)** - Automated deployment pipelines

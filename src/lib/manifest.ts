@@ -17,15 +17,15 @@ export function getManifest(): ManifestRoot {
         children: [
           {
             name: "README",
-            path: "ComputerNetworks/README.md" 
+            path: "ComputerNetworks/README.md",
           },
-          { 
+          {
             name: "All",
-            path: "ComputerNetworks/All.md" 
+            path: "ComputerNetworks/All.md",
           },
-          { 
+          {
             name: "DNS",
-            path: "ComputerNetworks/DNS.md" 
+            path: "ComputerNetworks/DNS.md",
           },
           {
             name: "Email-Protocols",
@@ -35,16 +35,14 @@ export function getManifest(): ManifestRoot {
             name: "Encryption-SSL-TLS",
             path: "ComputerNetworks/Encryption-SSL-TLS.md",
           },
-          { name: "FTP",
-            path: "ComputerNetworks/FTP.md"
+          { name: "FTP", path: "ComputerNetworks/FTP.md" },
+          {
+            name: "HTTP-and-Web",
+            path: "ComputerNetworks/HTTP-and-Web.md",
           },
           {
-            name: "HTTP-and-Web", 
-            path: "ComputerNetworks/HTTP-and-Web.md"
-          },
-          { 
-            name: "IP-Addressing", 
-            path: "ComputerNetworks/IP-Addressing.md" 
+            name: "IP-Addressing",
+            path: "ComputerNetworks/IP-Addressing.md",
           },
           {
             name: "Network-Security",
@@ -54,19 +52,17 @@ export function getManifest(): ManifestRoot {
             name: "Network-Services",
             path: "ComputerNetworks/Network-Services.md",
           },
-          { 
-            name: "OSI-TCP-Model", 
-            path: "ComputerNetworks/OSI-TCP-Model.md"
-
-           },
-          { 
-            name: "Quick-QA", 
-            path: "ComputerNetworks/Quick-QA.md" 
+          {
+            name: "OSI-TCP-Model",
+            path: "ComputerNetworks/OSI-TCP-Model.md",
           },
-          { 
-            name: "Routing", 
-            path: "ComputerNetworks/Routing.md" 
-
+          {
+            name: "Quick-QA",
+            path: "ComputerNetworks/Quick-QA.md",
+          },
+          {
+            name: "Routing",
+            path: "ComputerNetworks/Routing.md",
           },
           {
             name: "Transport-Protocols",
@@ -84,16 +80,11 @@ export function getManifest(): ManifestRoot {
           { name: "README", path: "Database/README.md" },
           {
             name: "NoSQL",
-            children: [
-          
-              { name: "MongoDB", path: "Database/NoSQL/MongoDB.md" },
-            
-            ],
+            children: [{ name: "MongoDB", path: "Database/NoSQL/MongoDB.md" }],
           },
           {
             name: "SQL",
             children: [
-            
               { name: "DBMS", path: "Database/SQL/DBMS.md" },
               { name: "SQL", path: "Database/SQL/SQL.md" },
             ],
@@ -106,7 +97,11 @@ export function getManifest(): ManifestRoot {
           { name: "README", path: "DevOps/README.md" },
           { name: "Ansible", path: "DevOps/Ansible.md" },
           { name: "Docker", path: "DevOps/Docker.md" },
+          { name: "Linux", path: "DevOps/Linux.md" },
           { name: "Nginx", path: "DevOps/Nginx.md" },
+          { name: "SSH", path: "DevOps/Ssh.md" },
+          { name: "Systemd-Linux", path: "DevOps/Systemd-Linux.md" },
+          { name: "Zshrc", path: "DevOps/zshrc.md" },
           {
             name: "Terraform-vs-Ansible-vs-Kubernetes",
             path: "DevOps/Terraform-vs-Ansible-vs-Kubernetes.md",
@@ -134,16 +129,7 @@ export function getManifest(): ManifestRoot {
           { name: "Trees", path: "DSA/Trees.md" },
         ],
       },
-      {
-        name: "Linux",
-        children: [
-          { name: "README", path: "Linux/README.md" },
-          { name: "Linux", path: "Linux/Linux.md" },
-          { name: "Ssh", path: "Linux/Ssh.md" },
-          { name: "Systemd-Linux", path: "Linux/Systemd-Linux.md" },
-          { name: "zshrc", path: "Linux/zshrc.md" },
-        ],
-      },
+
       {
         name: "OperatingSystems",
         children: [
