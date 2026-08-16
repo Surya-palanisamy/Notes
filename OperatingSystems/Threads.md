@@ -106,11 +106,21 @@
 
 ## Many-to-One Model
 
-```
-User Threads:    T1  T2  T3  T4
-                  \  |  |  /
-                   \ | | /
-Kernel Thread:      KT1
+```mermaid
+flowchart TD
+    subgraph UserSpace["User Space"]
+        T1["T1"]
+        T2["T2"]
+        T3["T3"]
+        T4["T4"]
+    end
+    subgraph KernelSpace["Kernel Space"]
+        KT1["KT1"]
+    end
+    T1 --> KT1
+    T2 --> KT1
+    T3 --> KT1
+    T4 --> KT1
 ```
 
 - Many user threads → One kernel thread
@@ -121,10 +131,24 @@ Kernel Thread:      KT1
 
 ## One-to-One Model
 
-```
-User Threads:    T1    T2    T3    T4
-                  |     |     |     |
-Kernel Threads: KT1   KT2   KT3   KT4
+```mermaid
+flowchart TD
+    subgraph UserSpace["User Space"]
+        T1["T1"]
+        T2["T2"]
+        T3["T3"]
+        T4["T4"]
+    end
+    subgraph KernelSpace["Kernel Space"]
+        KT1["KT1"]
+        KT2["KT2"]
+        KT3["KT3"]
+        KT4["KT4"]
+    end
+    T1 --> KT1
+    T2 --> KT2
+    T3 --> KT3
+    T4 --> KT4
 ```
 
 - Each user thread → One kernel thread
@@ -135,11 +159,27 @@ Kernel Threads: KT1   KT2   KT3   KT4
 
 ## Many-to-Many Model
 
-```
-User Threads:    T1  T2  T3  T4  T5
-                  \  |   X   |  /
-                   \ | / \ | /
-Kernel Threads:    KT1   KT2   KT3
+```mermaid
+flowchart TD
+    subgraph UserSpace["User Space"]
+        T1["T1"]
+        T2["T2"]
+        T3["T3"]
+        T4["T4"]
+        T5["T5"]
+    end
+    subgraph KernelSpace["Kernel Space"]
+        KT1["KT1"]
+        KT2["KT2"]
+        KT3["KT3"]
+    end
+    T1 --> KT1
+    T2 --> KT1
+    T2 --> KT2
+    T3 --> KT2
+    T4 --> KT2
+    T4 --> KT3
+    T5 --> KT3
 ```
 
 - Many user threads → Many kernel threads
@@ -224,26 +264,17 @@ int main() {
 
 ## Thread States
 
-```
-                    ┌─────────────────┐
-                    │      NEW        │
-                    └────────┬────────┘
-                             │ start()
-                             ▼
-       ┌────────────────────────────────────────┐
-       │               RUNNABLE                  │
-       │  ┌──────────┐      ┌──────────┐        │
-       │  │  READY   │◄────►│ RUNNING  │        │
-       │  └──────────┘      └──────────┘        │
-       └────────┬───────────────┬───────────────┘
-                │               │
-    I/O, sleep, │               │ run() completes
-    wait, lock  │               │
-                ▼               ▼
-       ┌──────────────┐   ┌──────────────┐
-       │   BLOCKED/   │   │  TERMINATED  │
-       │   WAITING    │   │              │
-       └──────────────┘   └──────────────┘
+```mermaid
+flowchart TD
+    New(["🆕 NEW"]) -->|"start()"| Runnable
+
+    subgraph Runnable["🏃 RUNNABLE"]
+        Ready["📋 READY"] <-->|"dispatch / yield"| Running["⚙️ RUNNING"]
+    end
+
+    Running -->|"I/O, sleep, wait, lock"| Blocked["⏳ BLOCKED / WAITING"]
+    Blocked -->|"event / lock acquired"| Ready
+    Running -->|"run() completes"| Terminated(["🛑 TERMINATED"])
 ```
 
 | State         | Description                             |

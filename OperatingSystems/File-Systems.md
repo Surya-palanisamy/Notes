@@ -143,21 +143,14 @@ A directory is a container for organizing files.
 
 ## Tree-Structured Directory
 
-```
-            ┌────┐
-            │ /  │ (root)
-            └─┬──┘
-        ┌─────┼─────┐
-        ▼     ▼     ▼
-      ┌───┐ ┌───┐ ┌───┐
-      │bin│ │usr│ │etc│
-      └───┘ └─┬─┘ └───┘
-              │
-          ┌───┴───┐
-          ▼       ▼
-        ┌───┐   ┌───┐
-        │lib│   │doc│
-        └───┘   └───┘
+```mermaid
+flowchart TD
+    Root["📁 / (root)"]
+    Root --> Bin["📁 bin"]
+    Root --> Usr["📁 usr"]
+    Root --> Etc["📁 etc"]
+    Usr --> Lib["📁 lib"]
+    Usr --> Doc["📁 doc"]
 ```
 
 **Features:**
@@ -209,13 +202,11 @@ All blocks of file are stored together.
 
 Each block contains pointer to next block.
 
-```
-Directory: File A → Block 9
-                      ↓
-┌──────────────┐   ┌──────────────┐   ┌──────────────┐
-│ Block 9      │──►│ Block 16     │──►│ Block 1      │──► NULL
-│ Data + Next  │   │ Data + Next  │   │ Data + Next  │
-└──────────────┘   └──────────────┘   └──────────────┘
+```mermaid
+flowchart LR
+    Dir["📁 Directory Entry<br/>File A → Start: Block 9"] --> B9["📦 Block 9<br/>Data + Next: 16"]
+    B9 --> B16["📦 Block 16<br/>Data + Next: 1"]
+    B16 --> B1["📦 Block 1<br/>Data + Next: NULL"]
 ```
 
 **Directory Entry:** (Start block, End block)
@@ -246,16 +237,18 @@ File: 1 → 3 → 5 → eof
 
 Each file has an index block containing pointers to data blocks.
 
-```
-┌──────────────┐
-│  Index Block │
-├──────────────┤
-│ 9            │───► Data Block 9
-│ 16           │───► Data Block 16
-│ 1            │───► Data Block 1
-│ 10           │───► Data Block 10
-│ -1           │     (null)
-└──────────────┘
+```mermaid
+flowchart LR
+    subgraph IB["Index Block"]
+        P1["Pointer 0: 9"]
+        P2["Pointer 1: 16"]
+        P3["Pointer 2: 1"]
+        P4["Pointer 3: 10"]
+    end
+    P1 --> D9["📦 Data Block 9"]
+    P2 --> D16["📦 Data Block 16"]
+    P3 --> D1["📦 Data Block 1"]
+    P4 --> D10["📦 Data Block 10"]
 ```
 
 **Directory Entry:** (Index block number)
@@ -269,38 +262,38 @@ Each file has an index block containing pointers to data blocks.
 
 For larger files, use multiple levels of index blocks.
 
-```
-┌───────────────┐
-│ Outer Index   │
-│  Block        │
-├───────────────┤
-│ ──────────────┼───► ┌───────────────┐
-│               │     │ Inner Index   │───► Data blocks
-│ ──────────────┼───► └───────────────┘
-│               │     ┌───────────────┐
-│               │     │ Inner Index   │───► Data blocks
-└───────────────┘     └───────────────┘
+```mermaid
+flowchart LR
+    subgraph Outer["Outer Index Block"]
+        O1["Pointer 0"]
+        O2["Pointer 1"]
+    end
+    subgraph Inner1["Inner Index Block 1"]
+        I1["Pointer 0..k"]
+    end
+    subgraph Inner2["Inner Index Block 2"]
+        I2["Pointer 0..k"]
+    end
+    O1 --> Inner1 --> D1["📦 Data Blocks"]
+    O2 --> Inner2 --> D2["📦 Data Blocks"]
 ```
 
 ## Combined Scheme (Unix Inode)
 
-```
-┌─────────────────────────────┐
-│          Inode              │
-├─────────────────────────────┤
-│ Mode, Owner, Size, Times    │
-├─────────────────────────────┤
-│ Direct Block 0   ───────────┼──► Data
-│ Direct Block 1   ───────────┼──► Data
-│ ...                         │
-│ Direct Block 11  ───────────┼──► Data
-├─────────────────────────────┤
-│ Single Indirect ────────────┼──► Index Block ──► Data
-├─────────────────────────────┤
-│ Double Indirect ────────────┼──► Index ──► Index ──► Data
-├─────────────────────────────┤
-│ Triple Indirect ────────────┼──► Index ──► Index ──► Index ──► Data
-└─────────────────────────────┘
+```mermaid
+flowchart LR
+    subgraph Inode["Unix Inode"]
+        Meta["Metadata (Mode, Owner, Size)"]
+        D0["Direct Blocks (0..11)"]
+        SI["Single Indirect"]
+        DI["Double Indirect"]
+        TI["Triple Indirect"]
+    end
+
+    D0 --> Data1["📦 Direct Data Blocks"]
+    SI --> IB1["Index Block"] --> Data2["📦 Data Blocks"]
+    DI --> IB2["Index Block"] --> IB3["Index Block"] --> Data3["📦 Data Blocks"]
+    TI --> IB4["Index Block"] --> IB5["Index Block"] --> IB6["Index Block"] --> Data4["📦 Data Blocks"]
 ```
 
 ---
@@ -326,8 +319,9 @@ Bitmap: 0 0 1 1 0 1 0 0 1 1 ...
 
 Link all free blocks together.
 
-```
-Free List Head → Block 2 → Block 3 → Block 5 → Block 8 → NULL
+```mermaid
+flowchart LR
+    Head["Free List Head"] --> B2["Block 2"] --> B3["Block 3"] --> B5["Block 5"] --> B8["Block 8"] --> Null["NULL"]
 ```
 
 **Pros:** No wasted space

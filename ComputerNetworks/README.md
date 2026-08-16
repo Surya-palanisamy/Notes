@@ -59,3 +59,46 @@
 | IMAP    | 143  |
 
 ---
+
+## 🌐 Networking Protocol Map
+
+```mermaid
+flowchart TD
+    subgraph AppLayer["🌐 Application Layer"]
+        HTTP["HTTP / HTTPS (Web)"]
+        DNS["DNS (Name Resolution)"]
+        Email["SMTP / POP3 / IMAP (Mail)"]
+        FTP["FTP / SFTP (File Transfer)"]
+        SSH["SSH (Remote Shell)"]
+    end
+
+    subgraph TransportLayer["🚚 Transport Layer"]
+        TCP["TCP (Reliable / 3-Way Handshake)"]
+        UDP["UDP (Fast / Connectionless)"]
+    end
+
+    subgraph InternetLayer["🗺️ Internet / Network Layer"]
+        IP["IPv4 / IPv6 (Addressing & NAT)"]
+        Routing["OSPF (IGP) / BGP (EGP)"]
+        ICMP["ICMP (Ping / Traceroute)"]
+    end
+
+    subgraph LinkLayer["🔌 Network Access / Data Link / Physical"]
+        Eth["Ethernet / Wi-Fi (MAC Framing)"]
+        Hardware["Cables / Fiber / NICs / Switches"]
+    end
+
+    HTTP --> TCP
+    FTP --> TCP
+    SSH --> TCP
+    Email --> TCP
+    DNS --> UDP
+    DNS --> TCP
+
+    TCP --> IP
+    UDP --> IP
+    Routing --> IP
+    ICMP --> IP
+
+    IP --> Eth --> Hardware
+```

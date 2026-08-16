@@ -41,6 +41,8 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
     const addButtons = () => {
       const blocks = container.querySelectorAll("pre");
       blocks.forEach((pre) => {
+        // Skip pre elements inside mermaid-rendered output
+        if (pre.closest(".mermaid")) return;
         if (pre.parentElement?.classList.contains("code-block-wrapper")) return;
         const wrapper = document.createElement("div");
         wrapper.className = "code-block-wrapper relative group my-5";
@@ -55,6 +57,41 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
         button.innerHTML = COPY_ICON;
         wrapper.appendChild(button);
       });
+    };
+
+    // Render Mermaid diagrams
+    const renderMermaid = async () => {
+      const mermaidDivs = container.querySelectorAll<HTMLElement>(".mermaid");
+      if (mermaidDivs.length === 0) return;
+
+      const mermaid = (await import("mermaid")).default;
+      const isDark = document.documentElement.classList.contains("dark") ||
+        document.documentElement.getAttribute("data-theme") === "dark" ||
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: isDark ? "dark" : "default",
+        securityLevel: "loose",
+        fontFamily: "inherit",
+      });
+
+      for (let i = 0; i < mermaidDivs.length; i++) {
+        const div = mermaidDivs[i];
+        const graphDefinition = div.textContent || "";
+        if (!graphDefinition.trim()) continue;
+
+        try {
+          const id = `mermaid-diagram-${Date.now()}-${i}`;
+          const { svg } = await mermaid.render(id, graphDefinition);
+          div.innerHTML = svg;
+          div.classList.add("mermaid-rendered");
+        } catch (err) {
+          console.error("Mermaid render error:", err);
+          // Show fallback with the raw diagram code
+          div.innerHTML = `<pre style="color: #f87171; padding: 1rem; border: 1px solid #f87171; border-radius: 0.5rem;"><code>${graphDefinition}</code></pre>`;
+        }
+      }
     };
 
     const groupCodeBlocks = () => {
@@ -157,8 +194,12 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
       });
     };
 
-    addButtons();
-    groupCodeBlocks();
+    // Render mermaid diagrams first, then add copy buttons and group code blocks
+    renderMermaid().then(() => {
+      addButtons();
+      groupCodeBlocks();
+    });
+
     container.addEventListener("click", handleClick);
     return () => {
       container.removeEventListener("click", handleClick);

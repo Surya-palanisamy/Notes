@@ -58,6 +58,21 @@ A proxy acts as a **middleman** between user and internet.
 | Speed            | Faster          | Slightly slower         |
 | Use Case         | Basic anonymity | Full privacy & security |
 
+```mermaid
+flowchart TD
+    subgraph Direct["Normal / Direct Connection"]
+        U1["👤 User"] -->|"Unencrypted Plaintext (ISP & Wi-Fi Sniffers see everything)"| W1["🌐 Website"]
+    end
+
+    subgraph ProxyFlow["Proxy Connection"]
+        U2["👤 User"] -->|"Unencrypted Request"| P["🛡️ Proxy Server (Hides User IP)"] -->|"Forwards Request"| W2["🌐 Website"]
+    end
+
+    subgraph VPNFlow["VPN Connection"]
+        U3["👤 User"] ==>|"🔐 Encrypted Tunnel (ISP cannot inspect)"| V["🛡️ VPN Server (Changes IP & Decrypts)"] -->|"Requests"| W3["🌐 Website"]
+    end
+```
+
 ---
 
 ## 5. SSL/TLS

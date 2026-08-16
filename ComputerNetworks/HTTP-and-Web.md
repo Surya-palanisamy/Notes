@@ -156,6 +156,23 @@ Examples:
 | HOL Blocking | Yes       | No       |
 ## 9. What Happens When You Type google.com in Browser?
 
+```mermaid
+sequenceDiagram
+    participant User as 👤 User
+    participant Browser as 🌐 Browser
+    participant DNS as 📡 DNS Resolver
+    participant Server as 🖥️ Web Server (Port 443)
+
+    User->>Browser: Types "google.com" & hits Enter
+    Browser->>DNS: 1. DNS Resolution (What's IP for google.com?)
+    DNS-->>Browser: Returns IP: 142.250.183.14
+    Browser->>Server: 2. TCP 3-Way Handshake (SYN → SYN-ACK → ACK)
+    Browser->>Server: 3. TLS 1.3 Handshake (ClientHello, Certificate, Key Exchange)
+    Browser->>Server: 4. HTTP GET / Request
+    Server-->>Browser: 5. HTTP 200 OK + HTML / CSS / JS Payload
+    Note over Browser: 6. DOM Tree Construction & UI Rendering
+```
+
 1. **DNS Resolution** — Domain resolves to IP
 2. **TCP Connection** — Browser connects to server
 3. **TLS Handshake** — HTTPS encryption established
@@ -166,6 +183,21 @@ Examples:
 ---
 
 ## 10. WebSocket
+
+```mermaid
+sequenceDiagram
+    participant C as 📱 Client
+    participant S as 🖥️ Server
+
+    Note over C,S: HTTP Request-Response (Half-Duplex)
+    C->>S: GET /data (HTTP)
+    S-->>C: 200 OK Response (Connection Closes)
+
+    Note over C,S: WebSocket (Full-Duplex Persistent Stream)
+    C->>S: HTTP Upgrade: websocket
+    S-->>C: 101 Switching Protocols
+    C<<-->>S: ⚡ Bidirectional Low-Latency Stream (Chat, Trades, Live Game)
+```
 
 Allows **real-time two-way communication**.
 Unlike HTTP which is request-response only, WebSocket keeps a persistent connection.

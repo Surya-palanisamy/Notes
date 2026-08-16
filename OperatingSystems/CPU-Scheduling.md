@@ -36,6 +36,95 @@ CPU Scheduling is the process of determining which process will own the CPU for 
 
 ---
 
+## Types of Process Schedulers
+
+Operating systems use three distinct types of schedulers to manage process lifecycle and resource utilization across storage, memory, and CPU:
+
+```mermaid
+flowchart TD
+    subgraph Disk["💾 Secondary Storage / Disk"]
+        JP["📦 Job Pool / New Tasks"]
+        Swap["🔄 Swap Area / Suspended Tasks"]
+    end
+
+    subgraph Memory["🧠 Main Memory (RAM)"]
+        Ready["📋 Ready Queue"]
+        Wait["⏳ Waiting / Blocked Queue"]
+    end
+
+    CPU["⚙️ CPU (Execution)"]
+    Term(["🛑 Terminated"])
+
+    JP -->|"Long-Term Scheduler<br/>(Admit / Job Scheduling)"| Ready
+    Ready -->|"Short-Term Scheduler<br/>(Dispatch / CPU Scheduling)"| CPU
+    CPU -->|"Exit"| Term
+    CPU -->|"I/O or Event Wait"| Wait
+    Wait -->|"I/O Completion"| Ready
+    CPU -->|"Time Slice Expired / Interrupt"| Ready
+
+    Ready -.->|"Medium-Term Scheduler<br/>(Swap Out)"| Swap
+    Wait -.->|"Medium-Term Scheduler<br/>(Swap Out)"| Swap
+    Swap -.->|"Medium-Term Scheduler<br/>(Swap In)"| Ready
+```
+
+---
+
+### 1. Long-Term Scheduler (Job Scheduler)
+
+- **Primary Role:** Selects processes from the **Job Pool** on secondary storage (disk) and loads them into **Main Memory (Ready Queue)**.
+- **Execution Frequency:** Executes relatively **infrequently** (seconds or minutes).
+- **Controls Degree of Multiprogramming:** Directly sets the total number of active processes residing in main memory at any given time.
+- **Mix Balancing:** Ensures a stable balance between:
+  - **I/O-Bound Processes:** Spend more time doing I/O than computations (e.g., file transfer, interactive UI).
+  - **CPU-Bound Processes:** Spend more time performing heavy caculations (e.g., matrix multiplication, video encoding).
+  - If all jobs are CPU-bound: I/O queue sits idle, device utilization drops.
+  - If all jobs are I/O-bound: Ready queue is empty, CPU sits idle.
+- **Modern OS Status:** Minimal or absent in modern time-sharing OS (like Linux or Windows), where new processes are immediately placed into memory upon creation.
+
+---
+
+### 2. Short-Term Scheduler (CPU Scheduler)
+
+- **Primary Role:** Selects a process from the **Ready Queue** in main memory and allocates the **CPU** for execution.
+- **Execution Frequency:** Executes extremely **frequently** (every 10–100 milliseconds).
+- **Speed Requirement:** Must be blazing fast ($\approx$ microseconds) to minimize CPU scheduling overhead and prevent CPU starvation.
+- **Working with the Dispatcher:**
+  - While the scheduler *selects* which process runs next, the **Dispatcher** gives actual control of the CPU to that selected process.
+  - Dispatcher responsibilities:
+    1. Saving old process context and restoring new process context (**Context Switch**).
+    2. Switching mode from kernel mode to user mode.
+    3. Jumping to the appropriate location in the user program to restart it.
+  - **Dispatch Latency:** The time taken by the dispatcher to stop one process and start another.
+
+---
+
+### 3. Medium-Term Scheduler (Swapper)
+
+- **Primary Role:** Removes processes temporarily from main memory to secondary storage (**Swap Out**) and brings them back (**Swap In**).
+- **Execution Frequency:** Executes at **intermediate frequency** (when memory pressure or thrashing occurs).
+- **Reduces Degree of Multiprogramming:** Temporarily lowers memory contention when physical RAM is overloaded.
+- **Handles Suspended States:**
+  - **Suspend Ready:** Process was ready to run but swapped out to disk due to memory pressure.
+  - **Suspend Blocked:** Process was waiting for an event/I/O and swapped out to disk.
+- **Benefit:** Frees up contiguous RAM pages for active processes, dramatically reducing page faults and preventing system thrashing.
+
+---
+
+### Comparison of Schedulers
+
+| Feature | Long-Term Scheduler | Medium-Term Scheduler | Short-Term Scheduler |
+| :--- | :--- | :--- | :--- |
+| **Alternate Name** | Job Scheduler | Swapper | CPU Scheduler |
+| **Execution Speed** | Slowest | Medium | Fastest (microseconds) |
+| **Frequency** | Infrequent (seconds/minutes) | Intermediate | Very Frequent (milliseconds) |
+| **Location** | Disk $\to$ Main Memory | Main Memory $\leftrightarrow$ Disk | Main Memory $\to$ CPU |
+| **Degree of Multiprogramming** | **Controls / Regulates** | **Reduces / Balances** | **No effect** |
+| **Selection Goal** | Maintain I/O vs CPU balance | Alleviate RAM pressure & thrashing | Maximize CPU utilization & throughput |
+| **State Transitions** | `New` $\to$ `Ready` | `Ready/Wait` $\leftrightarrow$ `Suspended` | `Ready` $\to$ `Running` |
+| **Presence in Modern OS** | Rare / Minimal (Batch systems) | Common (Virtual memory paging/swapping) | Universal (All operating systems) |
+
+---
+
 ## Types of Scheduling
 
 ## Preemptive Scheduling
@@ -191,34 +280,62 @@ Response Ratio = (Waiting Time + Burst Time) / Burst Time
 
 ## 7. Multilevel Queue Scheduling
 
-**Concept:** Ready queue is divided into multiple queues based on process properties.
-**Example Queues:**
+**Concept:** Ready queue is divided into multiple separate queues based on process properties (e.g., priority, memory size, process type).
 
-1. System processes (highest priority)
-2. Interactive processes
-3. Batch processes (lowest priority)
-   **Characteristics:**
+```mermaid
+flowchart TD
+    subgraph Queues["Priority Hierarchical Queues"]
+        Q1["👑 System Processes (Highest Priority) → FCFS / RR"]
+        Q2["💬 Interactive Processes → Round Robin (q=4)"]
+        Q3["🎮 Interactive Editing Processes → Round Robin (q=8)"]
+        Q4["📦 Batch Processes (Lowest Priority) → FCFS"]
+    end
 
-- Each queue has its own scheduling algorithm
-- Processes stay in assigned queue permanently
-- Scheduling between queues (usually priority-based)
+    Q1 --> CPU["⚙️ CPU Execution"]
+    Q2 --> CPU
+    Q3 --> CPU
+    Q4 --> CPU
+```
+
+**Characteristics:**
+
+- Each queue has its own scheduling algorithm.
+- Processes stay in their assigned queue permanently (no movement between queues).
+- Scheduling between queues is fixed-priority preemptive scheduling (e.g., serve Queue 1 entirely before Queue 2) or time-sliced across queues.
 
 ---
 
-## 8. Multilevel Feedback Queue Scheduling
+## 8. Multilevel Feedback Queue Scheduling (MLFQ)
 
-**Concept:** Processes can move between queues based on behavior and aging.
+**Concept:** Processes can dynamically move between queues based on their CPU-burst behavior and aging.
+
+```mermaid
+flowchart TD
+    New["🆕 New Process"] --> Q0["Queue 0: Round Robin (Quantum = 8ms)"]
+    Q0 -->|"If CPU burst > 8ms"| Q1["Queue 1: Round Robin (Quantum = 16ms)"]
+    Q1 -->|"If CPU burst > 16ms"| Q2["Queue 2: FCFS (Long batch tasks)"]
+
+    Q2 -.->|"Aging: Waiting too long (Prevent Starvation)"| Q1
+    Q1 -.->|"Aging: Waiting too long"| Q0
+
+    Q0 --> CPU["⚙️ CPU"]
+    Q1 --> CPU
+    Q2 --> CPU
+```
+
 **Characteristics:**
 
-- Most flexible scheduling algorithm
-- Processes move to lower queue if they use full quantum
-- I/O bound processes stay in higher queues
-- Prevents starvation through aging
-  **Parameters:**
+- Most flexible and general-purpose CPU scheduling algorithm.
+- I/O-bound processes stay in high-priority short-quantum queues.
+- CPU-intensive processes automatically sink to lower-priority long-quantum/FCFS queues.
+- **Prevents starvation** by upgrading aging processes that wait too long in lower queues.
+
+**Key Parameters:**
 - Number of queues
 - Scheduling algorithm for each queue
-- Method to upgrade/demote processes
-- Method to determine initial queue
+- Criteria to upgrade a process to a higher queue (Aging)
+- Criteria to demote a process to a lower queue
+- Method to select entry queue for incoming processes
 
 ---
 
@@ -285,25 +402,81 @@ SRTF is optimal for minimizing average waiting time.
 ## Practice Problem
 
 **Given:**
-| Process | AT | BT |
-|---------|----|----|
-| P1 | 0 | 5 |
-| P2 | 1 | 3 |
-| P3 | 2 | 8 |
-| P4 | 3 | 6 |
-**Calculate average waiting time for FCFS, SJF, and RR (quantum=2).**
 
-<details
-<summarySolution</summary
-**FCFS:** Average WT = (0 + 4 + 6 + 11) / 4 = 5.25
-**SJF:** Average WT = (0 + 4 + 14 + 5) / 4 = 5.75
-**RR (q=2):** Average WT = (9 + 5 + 14 + 11) / 4 = 9.75
-</details
+| Process | AT | BT |
+| :--- | :--- | :--- | :--- | :--- |
+| **P1** | 0 | 5 |
+| **P2** | 1 | 3 |
+| **P3** | 2 | 8 |
+| **P4** | 3 | 6 |
+
+*Calculate completion time (CT), turnaround time (TAT), waiting time (WT), and average waiting time for FCFS, SJF (Non-preemptive), and Round Robin ($q=2$).*
+
+<details>
+<summary><b>🔍 View Step-by-Step Solution & Gantt Charts</b></summary>
+
+### 1. First Come First Serve (FCFS)
+
+**Gantt Chart:**
+`| P1 (0–5) | P2 (5–8) | P3 (8–16) | P4 (16–22) |`
+
+| Process | AT | BT | CT | TAT (CT - AT) | WT (TAT - BT) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **P1** | 0 | 5 | 5 | $5 - 0 = 5$ | $5 - 5 = 0$ |
+| **P2** | 1 | 3 | 8 | $8 - 1 = 7$ | $7 - 3 = 4$ |
+| **P3** | 2 | 8 | 16 | $16 - 2 = 14$ | $14 - 8 = 6$ |
+| **P4** | 3 | 6 | 22 | $22 - 3 = 19$ | $19 - 6 = 13$ |
+
+- **Average Turnaround Time:** $\frac{5 + 7 + 14 + 19}{4} = \frac{45}{4} = \mathbf{11.25\text{ ms}}$
+- **Average Waiting Time:** $\frac{0 + 4 + 6 + 13}{4} = \frac{23}{4} = \mathbf{5.75\text{ ms}}$
+
 ---
-## Key Takeaways
-1. **FCFS** is simple but suffers from convoy effect
-2. **SJF/SRTF** are optimal but can cause starvation
-3. **Round Robin** is fair and good for time-sharing
-4. **Priority** needs aging to prevent starvation
-5. **Multilevel Feedback Queue** is most flexible
-6. Choice of algorithm depends on system requirements
+
+### 2. Shortest Job First (SJF - Non-Preemptive)
+
+- At $t=0$: Only **P1** is in the ready queue $\to$ executes until $t=5$.
+- At $t=5$: **P2** (BT=3), **P3** (BT=8), **P4** (BT=6) are ready $\to$ shortest is **P2** (runs $5 \to 8$).
+- At $t=8$: **P4** (BT=6) and **P3** (BT=8) are ready $\to$ shortest is **P4** (runs $8 \to 14$).
+- At $t=14$: **P3** (BT=8) executes ($14 \to 22$).
+
+**Gantt Chart:**
+`| P1 (0–5) | P2 (5–8) | P4 (8–14) | P3 (14–22) |`
+
+| Process | AT | BT | CT | TAT (CT - AT) | WT (TAT - BT) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **P1** | 0 | 5 | 5 | $5 - 0 = 5$ | $5 - 5 = 0$ |
+| **P2** | 1 | 3 | 8 | $8 - 1 = 7$ | $7 - 3 = 4$ |
+| **P3** | 2 | 8 | 22 | $22 - 2 = 20$ | $20 - 8 = 12$ |
+| **P4** | 3 | 6 | 14 | $14 - 3 = 11$ | $11 - 6 = 5$ |
+
+- **Average Turnaround Time:** $\frac{5 + 7 + 20 + 11}{4} = \frac{43}{4} = \mathbf{10.75\text{ ms}}$
+- **Average Waiting Time:** $\frac{0 + 4 + 12 + 5}{4} = \frac{21}{4} = \mathbf{5.25\text{ ms}}$
+
+---
+
+### 3. Round Robin (RR, Time Quantum $q = 2$)
+
+**Execution Flow & Ready Queue:**
+- $t=0 \to 2$: P1 runs ($2\text{ms}$), rem=3. Ready queue: `[P2, P3, P1]`
+- $t=2 \to 4$: P2 runs ($2\text{ms}$), rem=1. Ready queue: `[P3, P1, P4, P2]`
+- $t=4 \to 6$: P3 runs ($2\text{ms}$), rem=6. Ready queue: `[P1, P4, P2, P3]`
+- $t=6 \to 8$: P1 runs ($2\text{ms}$), rem=1. Ready queue: `[P4, P2, P3, P1]`
+- $t=8 \to 10$: P4 runs ($2\text{ms}$), rem=4. Ready queue: `[P2, P3, P1, P4]`
+- $t=10 \to 11$: P2 runs ($1\text{ms}$), **P2 completes at $t=11$**. Ready queue: `[P3, P1, P4]`
+- $t=11 \to 13$: P3 runs ($2\text{ms}$), rem=4. Ready queue: `[P1, P4, P3]`
+- $t=13 \to 14$: P1 runs ($1\text{ms}$), **P1 completes at $t=14$**. Ready queue: `[P4, P3]`
+- $t=14 \to 16$: P4 runs ($2\text{ms}$), rem=2. Ready queue: `[P3, P4]`
+- $t=16 \to 18$: P3 runs ($2\text{ms}$), rem=2. Ready queue: `[P4, P3]`
+- $t=18 \to 20$: P4 runs ($2\text{ms}$), **P4 completes at $t=20$**. Ready queue: `[P3]`
+- $t=20 \to 22$: P3 runs ($2\text{ms}$), **P3 completes at $t=22$**.
+
+**Gantt Chart:**
+`| P1(0-2) | P2(2-4) | P3(4-6) | P1(6-8) | P4(8-10) | P2(10-11) | P3(11-13) | P1(13-14) | P4(14-16) | P3(16-18) | P4(18-20) | P3(20-22) |`
+
+| Process | AT | BT | CT | TAT (CT - AT) | WT (TAT - BT) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **P1** | 0 | 5 | 14 | $14 - 0 = 14$ | $14 - 5 = 9$ |
+| **P2** | 1 | 3 | 11 | $11 - 1 = 10$ | $10 - 3 = 7$ |
+| **P3** | 2 | 8 | 22 | $22 - 2 = 20$ | $20 - 8 = 12$ |
+| **P4** | 3 | 6 | 20 | $2
+

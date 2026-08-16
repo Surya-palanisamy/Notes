@@ -52,6 +52,19 @@ ssh user@server "uptime" ssh user@server "ls -l /var/www"
 
 ## 🚀 Copy Public Key to Server (Passwordless Login)
 
+```mermaid
+sequenceDiagram
+    participant Client as 💻 SSH Client (Private Key)
+    participant Server as 🖥️ Remote Server (authorized_keys)
+
+    Client->>Server: 1. Initiate SSH Connection (user@server)
+    Server->>Client: 2. Sends challenge encrypted with Client's Public Key
+    Note over Client: 3. Decrypts challenge using local Private Key
+    Client->>Server: 4. Returns decrypted response / digital signature
+    Note over Server: 5. Verifies signature against ~/.ssh/authorized_keys
+    Server-->>Client: ✅ Access Granted (Encrypted Session Established)
+```
+
 ```bash
 ssh-copy-id username@server
 ```

@@ -1201,10 +1201,43 @@ a.greet(); // Hello Ayrus
 
 ## 25. Promises
 
-### 3 States
+```mermaid
+stateDiagram-v2
+    [*] --> Pending
+    Pending --> Fulfilled : resolve(value) ✅
+    Pending --> Rejected : reject(error) ❌
+    Fulfilled --> [*] : .then()
+    Rejected --> [*] : .catch()
+```
 
-```text
-Pending → Fulfilled ✅ or Rejected ❌
+---
+
+### JavaScript Event Loop Architecture
+
+```mermaid
+flowchart TD
+    subgraph Engine["⚡ JavaScript Engine (V8)"]
+        CS["📚 Call Stack<br/><i>(LIFO - Synchronous Execution)</i>"]
+        Heap["🧠 Memory Heap<br/><i>(Objects & Variables)</i>"]
+    end
+
+    subgraph WebAPIs["🌐 Browser / Node APIs"]
+        Timer["setTimeout / setInterval"]
+        Fetch["fetch() / AJAX HTTP"]
+        DOM["DOM Events (click, scroll)"]
+    end
+
+    subgraph Queues["📬 Asynchronous Task Queues"]
+        Micro["⭐ Microtask Queue (High Priority)<br/>• Promise.then() / .catch()<br/>• queueMicrotask()<br/>• MutationObserver"]
+        Macro["📋 Macrotask / Callback Queue<br/>• setTimeout / setInterval<br/>• I/O / setImmediate"]
+    end
+
+    CS -->|"Offloads Async"| WebAPIs
+    WebAPIs -->|"Promise resolves"| Micro
+    WebAPIs -->|"Timer expires / Event fires"| Macro
+
+    Micro -->|"Event Loop pushes when Stack is empty"| CS
+    Macro -->|"Event Loop pushes after all Microtasks clear"| CS
 ```
 
 ```javascript

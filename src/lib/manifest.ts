@@ -196,6 +196,47 @@ export function getManifest(): ManifestRoot {
           { name: "OOPs", path: "Java/OOP.md" },
         ],
       },
+      {
+        name: "SystemDesign",
+        children: [
+          { name: "README", path: "SystemDesign/README.md" },
+          { name: "All", path: "SystemDesign/all.md" },
+          {
+            name: "Networking-Fundamentals",
+            path: "SystemDesign/Networking-Fundamentals.md",
+          },
+          {
+            name: "Client-Server-Architecture",
+            path: "SystemDesign/Client-Server-Architecture.md",
+          },
+          { name: "Databases", path: "SystemDesign/Databases.md" },
+          {
+            name: "Database-Scaling",
+            path: "SystemDesign/Database-Scaling.md",
+          },
+          { name: "Caching", path: "SystemDesign/Caching.md" },
+          { name: "Load-Balancers", path: "SystemDesign/Load-Balancers.md" },
+          { name: "Message-Queues", path: "SystemDesign/Message-Queues.md" },
+          {
+            name: "Distributed-Systems",
+            path: "SystemDesign/Distributed-Systems.md",
+          },
+          { name: "Storage", path: "SystemDesign/Storage.md" },
+          { name: "CDN", path: "SystemDesign/CDN.md" },
+          { name: "Microservices", path: "SystemDesign/Microservices.md" },
+          {
+            name: "Reliability-and-Fault-Tolerance",
+            path: "SystemDesign/Reliability-and-Fault-Tolerance.md",
+          },
+          { name: "Security", path: "SystemDesign/Security.md" },
+          { name: "Observability", path: "SystemDesign/Observability.md" },
+          { name: "RateLimiting", path: "SystemDesign/RateLimiting.md" },
+          {
+            name: "Interview-Framework",
+            path: "SystemDesign/Interview-Framework.md",
+          },
+        ],
+      },
     ],
   };
 }

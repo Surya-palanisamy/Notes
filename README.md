@@ -43,6 +43,7 @@
 | **Java** | Core Java, OOP concepts |
 | **DevOps** | Docker, Ansible, Terraform, Nginx, SSH, systemd, Linux administration |
 | **Web Development** | HTML, CSS, JavaScript, Express.js, REST APIs |
+| **System Design** | Scalability, Caching, Load Balancers, Kafka, Microservices, Databases, CAP theorem |
 | **Tools** | Git & GitHub, Neovim, Markdown |
 
 ## 🚀 Getting Started

@@ -55,16 +55,12 @@ A directed graph to describe deadlocks:
 
 ### Example
 
-```
-     ┌────┐         ┌────┐
-     │ P1 │ ───────►│ R1 │
-     └────┘         └────┘
-        ▲              │
-        │              │
-        │              ▼
-     ┌────┐         ┌────┐
-     │ R2 │◄─────── │ P2 │
-     └────┘         └────┘
+```mermaid
+flowchart LR
+    P1(("⚙️ P1")) -->|"Requests"| R1["📦 R1"]
+    R1 -->|"Assigned to"| P2(("⚙️ P2"))
+    P2 -->|"Requests"| R2["📦 R2"]
+    R2 -->|"Assigned to"| P1
 ```
 
 ## Deadlock Detection using RAG
@@ -114,9 +110,11 @@ System has advance information about resource needs. Uses this to decide if requ
 
 A state is **safe** if system can allocate resources to each process in some order and still avoid deadlock.
 
-```
-Safe State → No Deadlock (guaranteed)
-Unsafe State → Possible Deadlock (not guaranteed)
+```mermaid
+flowchart TD
+    State{"System State"}
+    State -->|"Safe State"| Safe["✅ No Deadlock (Guaranteed)"]
+    State -->|"Unsafe State"| Unsafe["⚠️ Possible Deadlock (Not Guaranteed)"]
 ```
 
 #### Safe Sequence

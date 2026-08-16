@@ -140,6 +140,12 @@ export const getMarkdownContent = cache(async function getMarkdownContent(filePa
 
     customRenderer.code = function (code: string, language: string | undefined) {
       const lang = language || "";
+
+      // Mermaid diagrams: output raw markup for client-side rendering
+      if (lang === "mermaid") {
+        return `<div class="mermaid">${code}</div>`;
+      }
+
       let highlighted: string;
       if (lang && hljs.getLanguage(lang)) {
         try {

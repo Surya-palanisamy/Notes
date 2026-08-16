@@ -16,25 +16,15 @@ The I/O subsystem consists of:
 
 ## Components
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                         CPU                             │
-└──────────────────────────┬──────────────────────────────┘
-                           │
-                    ┌──────┴──────┐
-                    │    Bus      │
-                    └──────┬──────┘
-          ┌────────────────┼────────────────┐
-          │                │                │
-    ┌─────┴─────┐    ┌─────┴─────┐    ┌─────┴─────┐
-    │Controller │    │Controller │    │Controller │
-    │  (Disk)   │    │ (Network) │    │ (Display) │
-    └─────┬─────┘    └─────┬─────┘    └─────┬─────┘
-          │                │                │
-    ┌─────┴─────┐    ┌─────┴─────┐    ┌─────┴─────┐
-    │   Disk    │    │    NIC    │    │  Monitor  │
-    │   Drive   │    │           │    │           │
-    └───────────┘    └───────────┘    └───────────┘
+```mermaid
+flowchart TD
+    CPU["🖥️ CPU"] <--> Bus["🚏 System Bus"]
+    Bus <--> C1["🎮 Disk Controller"]
+    Bus <--> C2["🌐 Network Controller"]
+    Bus <--> C3["🖥️ Display Controller"]
+    C1 <--> D1["💾 Disk Drive"]
+    C2 <--> D2["📡 NIC"]
+    C3 <--> D3["📺 Monitor"]
 ```
 
 ## Device Controllers
@@ -84,22 +74,16 @@ read_data();
 - CPU can do other work while waiting
 - More efficient than polling
 
-```
-┌──────────┐                    ┌──────────┐
-│   CPU    │                    │  Device  │
-└────┬─────┘                    └────┬─────┘
-     │                               │
-     │ 1. Issue I/O command ────────►│
-     │                               │
-     │ 2. Do other work              │
-     │                               │
-     │◄──────── 3. Interrupt ────────│
-     │                               │
-     │ 4. Handle interrupt           │
-     │    Transfer data              │
-     │                               │
-     │ 5. Resume normal work         │
-     └───────────────────────────────┘
+```mermaid
+sequenceDiagram
+    participant CPU as 🖥️ CPU
+    participant Dev as 🖨️ Device
+
+    CPU->>Dev: 1. Issue I/O Command
+    Note over CPU: 2. Do other productive work
+    Dev-->>CPU: 3. Interrupt Signal
+    Note over CPU: 4. Handle Interrupt & Transfer Data
+    Note over CPU: 5. Resume Normal Execution
 ```
 
 **Interrupt Handling Steps:**
@@ -121,16 +105,11 @@ read_data();
 - CPU only involved at start and end
 - Best for large data transfers
 
-```
-┌──────────┐     ┌──────────┐     ┌──────────┐
-│   CPU    │     │   DMA    │     │  Memory  │
-│          │────►│Controller│────►│          │
-└──────────┘     └────┬─────┘     └──────────┘
-                      │
-                      │
-                ┌─────┴─────┐
-                │  Device   │
-                └───────────┘
+```mermaid
+flowchart LR
+    CPU["🖥️ CPU"] -->|"Initiates"| DMA["🎛️ DMA Controller"]
+    DMA <-->|"Direct High-Speed Transfer"| RAM["🧠 Main Memory"]
+    DMA <-->|"Data Transfer"| Dev["💾 Device"]
 ```
 
 **DMA Transfer Steps:**
@@ -151,18 +130,15 @@ read_data();
 
 ## I/O Software Layers
 
-```
-┌─────────────────────────────────────────┐
-│         User-Level I/O Software         │  ← User programs, libraries
-├─────────────────────────────────────────┤
-│    Device-Independent I/O Software      │  ← OS kernel (buffering, caching)
-├─────────────────────────────────────────┤
-│           Device Drivers                │  ← Device-specific code
-├─────────────────────────────────────────┤
-│        Interrupt Handlers               │  ← Low-level interrupt processing
-├─────────────────────────────────────────┤
-│              Hardware                   │  ← Physical devices
-└─────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    L1["👤 User-Level I/O Software<br/><i>(User programs, libraries)</i>"]
+    L2["⚙️ Device-Independent I/O Software<br/><i>(OS kernel: buffering, caching)</i>"]
+    L3["🔌 Device Drivers<br/><i>(Device-specific code)</i>"]
+    L4["⚡ Interrupt Handlers<br/><i>(Low-level interrupt processing)</i>"]
+    L5["🖥️ Hardware<br/><i>(Physical devices)</i>"]
+
+    L1 --> L2 --> L3 --> L4 --> L5
 ```
 
 ## Device Drivers
@@ -196,18 +172,18 @@ Temporary storage area for data being transferred.
 
 ## Buffering Strategies
 
-```
-No Buffering:
-User ←────────────────────── Device
-Single Buffering:
-User ←───── [Buffer] ←────── Device
-Double Buffering:
-User ←───── [Buffer 1] ←──── Device
-            [Buffer 2] ←──── Device
-            (alternating)
-Circular Buffering:
-User ←───── [B1][B2][B3][B4] ←── Device
-            (circular queue)
+```mermaid
+flowchart LR
+    subgraph Single["Single Buffering"]
+        D1["Device"] --> B1["[Buffer]"] --> U1["User"]
+    end
+    subgraph Double["Double Buffering"]
+        D2["Device"] --> BA["[Buffer 1] (Fill)"]
+        BB["[Buffer 2] (Read)"] --> U2["User"]
+    end
+    subgraph Circular["Circular Buffering"]
+        D3["Device"] --> BC["[B1] → [B2] → [B3] → [B4]"] --> U3["User"]
+    end
 ```
 
 | Strategy | Advantage                  | Disadvantage       |
@@ -245,17 +221,12 @@ Keeping copies of frequently accessed data in fast storage.
 - Buffering for slow, non-sharable devices
 - Classic example: Print spooling
 
-```
-┌─────────┐     ┌────────────┐     ┌─────────┐
-│ Process │────►│   Spool    │────►│ Printer │
-│   1     │     │   Queue    │     │         │
-├─────────┤     │ (on disk)  │     │         │
-│ Process │────►│            │     │         │
-│   2     │     └────────────┘     └─────────┘
-├─────────┤
-│ Process │
-│   3     │
-└─────────┘
+```mermaid
+flowchart LR
+    P1["Process 1"] --> Spool["🗄️ Spool Queue<br/><i>(on disk)</i>"]
+    P2["Process 2"] --> Spool
+    P3["Process 3"] --> Spool
+    Spool --> Printer["🖨️ Printer"]
 ```
 
 **Benefits:**

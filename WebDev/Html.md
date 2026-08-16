@@ -18,6 +18,24 @@
 </html>
 ```
 
+```mermaid
+flowchart TD
+    Doc["📄 Document Node (HTML)"]
+    Doc --> Head["📁 head"]
+    Doc --> Body["📁 body"]
+
+    Head --> Meta["⚙️ meta charset='UTF-8'"]
+    Head --> Viewport["📱 meta viewport"]
+    Head --> Title["🏷️ title ('HTML5 Boilerplate')"]
+
+    Body --> Header["🔝 header"]
+    Body --> Main["📄 main"]
+    Body --> Footer["🔻 footer"]
+
+    Main --> H1["<h1>Hello, world!</h1>"]
+    Main --> P["<p>Paragraph content...</p>"]
+```
+
 Try it live: https://jsfiddle.net/Fechin/1e4wz20b/
 
 ## Comments

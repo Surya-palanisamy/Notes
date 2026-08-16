@@ -162,13 +162,33 @@ Represents network mask.
 
 ## 9. NAT (Network Address Translation)
 
-NAT converts Private IP ↔ Public IP
+NAT converts Private IP ↔ Public IP to allow multiple devices on a private LAN to share a single public IPv4 address.
+
+```mermaid
+flowchart LR
+    subgraph LAN["🏠 Home / Office LAN (Private IPs)"]
+        D1["💻 Device 1<br/>192.168.1.10:5200"]
+        D2["📱 Device 2<br/>192.168.1.11:5201"]
+    end
+
+    subgraph Router["🌐 Gateway Router (NAT / PAT)"]
+        NAT["NAT Translation Table<br/>192.168.1.10:5200 ↔ 203.0.113.5:40001<br/>192.168.1.11:5201 ↔ 203.0.113.5:40002"]
+    end
+
+    subgraph Internet["☁️ Internet"]
+        Server["🖥️ Web Server<br/>142.250.183.14:443"]
+    end
+
+    D1 --> Router
+    D2 --> Router
+    Router -->|"Public IP: 203.0.113.5"| Server
+```
 
 ### Uses
 
-- Security
-- Limited IPv4 saving
-- Home routers
+- Security (Internal IPs hidden)
+- Preserves limited IPv4 address space
+- Standard for home and enterprise routers
 
 ### Types of NAT
 

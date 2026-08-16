@@ -25,6 +25,26 @@ Routing protocols decide HOW routers choose paths.
 
 ## Two Main Categories
 
+```mermaid
+flowchart TD
+    subgraph AS1["🏢 Autonomous System 1 (AS 100 - e.g., Enterprise LAN)"]
+        R1["Router A"] <-->|"OSPF (IGP)"| R2["Router B"]
+        R2 <-->|"OSPF (IGP)"| Border1["🚪 Border Router 1"]
+    end
+
+    subgraph AS2["🌐 Autonomous System 2 (AS 200 - ISP Backbone)"]
+        Border2["🚪 Border Router 2"] <-->|"OSPF / IS-IS"| Core["Core ISP Routers"]
+        Core <--> Border3["🚪 Border Router 3"]
+    end
+
+    subgraph AS3["🏢 Autonomous System 3 (AS 32934 - Facebook DC)"]
+        Border4["🚪 Border Router 4"] <-->|"OSPF"| WebServer["🖥️ Facebook Web Servers"]
+    end
+
+    Border1 <==>|"BGP (EGP - AS-PATH: 100 → 200)"| Border2
+    Border3 <==>|"BGP (EGP - AS-PATH: 200 → 32934)"| Border4
+```
+
 | Type                            | Example | Used For           |
 | :------------------------------ | :------ | :----------------- |
 | Interior Gateway Protocol (IGP) | OSPF    | Inside one network |
@@ -47,7 +67,9 @@ Routing protocols decide HOW routers choose paths.
 
 ## Goal
 
-## Find the best path inside a single network.
+Find the best path inside a single network.
+
+---
 
 ## BGP – Border Gateway Protocol
 
@@ -109,8 +131,9 @@ An Autonomous System is a large network under single administrative control.
 
 ## Example AS-PATH
 
-```
-AS100 → AS200 → AS32934
+```mermaid
+flowchart LR
+    AS100["🏢 AS100 (Client ISP)"] --> AS200["🌐 AS200 (Transit Provider)"] --> AS32934["🏢 AS32934 (Facebook)"]
 ```
 
 ---
@@ -119,21 +142,16 @@ AS100 → AS200 → AS32934
 
 ## Example: `ping facebook.com`
 
-**Steps:**
-
-1. **DNS Resolution**
-   - Domain name is converted to IP address
-   - Example: facebook.com → 57.144.56.1
-2. **ICMP Packet Creation**
-   - System creates an ICMP Echo Request packet
-3. **Routing Table Lookup**
-   - OS checks where to send packet next
-4. **ARP Resolution**
-   - Finds MAC address of the gateway
-5. **Packet Sent to Router**
-6. **Routers Forward Packet Across Internet**
-7. **Facebook Server Responds**
-8. **Reply Returns to Your Device**
+```mermaid
+flowchart TD
+    D1["1. DNS Lookup: facebook.com → 57.144.56.1"] --> D2["2. Build ICMP Echo Request Packet"]
+    D2 --> D3["3. Check Routing Table (Gateway: 192.168.1.1)"]
+    D3 --> D4["4. ARP Resolution (Find Gateway MAC)"]
+    D4 --> D5["5. Forward to Default Router"]
+    D5 --> D6["6. Internet Routers Forward Across BGP Paths"]
+    D6 --> D7["7. Facebook Server Receives & Sends ICMP Echo Reply"]
+    D7 --> D8["8. Reply Delivered to Local Device (Calculates RTT ms)"]
+```
 
 ---
 

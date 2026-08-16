@@ -11,6 +11,19 @@
 | Portability    | Good                 | Excellent             |
 | Use Case       | Monolithic / Legacy  | Microservices / Cloud |
 
+```mermaid
+flowchart TD
+    subgraph VM["💻 Virtual Machine Architecture"]
+        direction TB
+        App1["Apps & Bin/Libs"] --> GOS["Guest OS"] --> Hyp["Hypervisor (Type 1/2)"] --> HW1["🖥️ Host Hardware"]
+    end
+
+    subgraph Container["🐳 Container Architecture"]
+        direction TB
+        App2["Apps & Bin/Libs"] --> DKR["Docker Engine (Namespaces & Cgroups)"] --> HOS["Host OS (Shared Kernel)"] --> HW2["🖥️ Host Hardware"]
+    end
+```
+
 ---
 
 ## Real-World Examples
@@ -187,31 +200,31 @@ sudo chroot /path/to/new/root /bin/bash
 
 ### 🔹 5. How Docker Puts It All Together
 
-```
-     docker run -d --name web -p 80:80 --memory=256m nginx
-                           │
-                           ▼
-    ┌──────────────────────────────────────────┐
-    │          Docker Engine (dockerd)         │
-    │                                          │
-    │   1. Pull image (layered filesystem)     │
-    │   2. Create container (containerd)       │
-    │   3. Set up namespaces (isolation)       │
-    │   4. Configure cgroups (resource limits) │
-    │   5. Mount overlay filesystem            │
-    │   6. Set up networking (veth pairs)      │
-    │   7. Start process (via runc)            │
-    └──────────────────────────────────────────┘
-                           │
-                           ▼
-    ┌──────────────────────────────────────────┐
-    │          Container Runtime (runc)        │
-    │                                          │
-    │  Uses clone() with namespace flags       │
-    │  Applies cgroup limits                   │
-    │  Calls pivot_root / chroot               │
-    │  Executes the entrypoint (e.g., nginx)   │
-    └──────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    Cmd["CLI: <code>docker run -d --name web -p 80:80 --memory=256m nginx</code>"] --> Daemon
+
+    subgraph Daemon["🐳 Docker Engine (dockerd / containerd)"]
+        direction TB
+        S1["1. Pull Image (Layered RootFS)"]
+        S2["2. Create Container Metadata"]
+        S3["3. Configure Linux Namespaces (Isolation)"]
+        S4["4. Configure Cgroups (256MB RAM Limit)"]
+        S5["5. Mount Overlay2 Union Filesystem"]
+        S6["6. Set Up Virtual Ethernet (veth pair)"]
+        S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    end
+
+    Daemon --> Runc
+
+    subgraph Runc["⚙️ Container Runtime (runc / OCI)"]
+        direction TB
+        R1["Calls <code>clone()</code> with Namespace flags"]
+        R2["Applies Cgroup resource limits"]
+        R3["Calls <code>pivot_root()</code>"]
+        R4["Executes Entrypoint (Nginx Process)"]
+        R1 --> R2 --> R3 --> R4
+    end
 ```
 
 ![Docker Components](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1786466508/Screenshot_2026-08-11_214041_aufm9h.png)

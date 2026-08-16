@@ -25,24 +25,16 @@ Virtual memory is a memory management technique that provides an abstraction of 
 
 ## Virtual Address Space
 
-```
-┌─────────────────────────┐ High Address
-│         Stack           │ ↓ (grows downward)
-│           ↓             │
-├─────────────────────────┤
-│                         │
-│     (Free Space)        │
-│                         │
-├─────────────────────────┤
-│           ↑             │
-│         Heap            │ ↑ (grows upward)
-├─────────────────────────┤
-│         BSS             │ (Uninitialized data)
-├─────────────────────────┤
-│         Data            │ (Initialized data)
-├─────────────────────────┤
-│         Text            │ (Code)
-└─────────────────────────┘ Low Address (0)
+```mermaid
+flowchart TD
+    Stack["📚 Stack <i>(Grows downward ↓)</i>"]
+    Free["⬜ Free Memory / Hole"]
+    Heap["🏗️ Heap <i>(Grows upward ↑)</i>"]
+    BSS["📦 BSS <i>(Uninitialized data)</i>"]
+    Data["📊 Data <i>(Initialized data)</i>"]
+    Text["💻 Text <i>(Program code)</i>"]
+
+    Stack --- Free --- Heap --- BSS --- Data --- Text
 ```
 
 ---
@@ -68,42 +60,15 @@ A page is loaded into memory only when it is needed (demanded).
 6. Update page table
 7. Restart the instruction
 
-```
-┌──────────────┐
-│   Process    │
-│   requests   │
-│    page      │
-└──────┬───────┘
-       │
-       ▼
-┌──────────────┐     Valid &      ┌──────────────┐
-│ Check Page   │    In Memory     │   Access     │
-│    Table     ├─────────────────►│    Page      │
-└──────┬───────┘                  └──────────────┘
-       │ Page Fault
-       ▼
-┌──────────────┐
-│  Find Free   │
-│    Frame     │
-└──────┬───────┘
-       │
-       ▼
-┌──────────────┐
-│  Read Page   │
-│  from Disk   │
-└──────┬───────┘
-       │
-       ▼
-┌──────────────┐
-│ Update Page  │
-│    Table     │
-└──────┬───────┘
-       │
-       ▼
-┌──────────────┐
-│   Restart    │
-│ Instruction  │
-└──────────────┘
+```mermaid
+flowchart TD
+    Req["👤 Process requests page"] --> PT{"🔍 Check Page Table"}
+    PT -->|"Valid & In Memory"| Access["✅ Access Page"]
+    PT -->|"Page Fault"| Free{"Free frame available?"}
+    Free -->|"Yes"| Read["💾 Read Page from Disk into Frame"]
+    Free -->|"No"| Replace["🔄 Page Replacement (e.g., LRU)"] --> Read
+    Read --> Update["📝 Update Page Table (Set Valid bit)"]
+    Update --> Restart["▶️ Restart Instruction"]
 ```
 
 ---
@@ -264,19 +229,16 @@ Total Page Faults = 8
 - If reference bit = 1, give second chance (clear bit, move to end)
 - If reference bit = 0, replace page
 
-```
-        ┌───┐
-   ┌────┤ 0 │◄──── Clock pointer
-   │    └───┘
-   │    ┌───┐
-   │    │ 1 │  If ref=1, clear and advance
-   │    └───┘
-   │    ┌───┐
-   │    │ 0 │  If ref=0, replace this page
-   │    └───┘
-   │    ┌───┐
-   └────┤ 1 │
-        └───┘
+```mermaid
+flowchart TD
+    subgraph Clock["Clock / Second Chance Circular Queue"]
+        P0["Page 0 (ref=0) ◄── 🕒 Clock Pointer"]
+        P1["Page 1 (ref=1)"]
+        P2["Page 2 (ref=0)"]
+        P3["Page 3 (ref=1)"]
+    end
+    P0 -->|"If ref=0"| Replace["🔄 Replace Page 0"]
+    P1 -->|"If ref=1"| Clear["Clear ref to 0 & Advance Pointer"]
 ```
 
 #### Enhanced Second Chance

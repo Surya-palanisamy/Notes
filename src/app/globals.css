@@ -664,3 +664,30 @@ td {
   padding-top: 1.25rem !important;
   background-color: transparent !important;
 }
+
+/* Mermaid diagram styling */
+.prose .mermaid {
+  @apply my-6 py-6 px-4 rounded-xl overflow-x-auto;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-overflow-scrolling: touch;
+}
+.prose .mermaid-rendered {
+  min-height: 60px;
+}
+.prose .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+.light .prose .mermaid {
+  background-color: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+@media (max-width: 640px) {
+  .prose .mermaid {
+    @apply my-4 py-4 px-3 rounded-lg;
+  }
+}

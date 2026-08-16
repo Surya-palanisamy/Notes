@@ -15,36 +15,19 @@ System calls provide the interface between a running program and the operating s
 
 ## Execution Flow
 
-```
-User Application
-       │
-       │ 1. Makes system call (e.g., read())
-       ▼
-┌──────────────────┐
-│   Library Call   │  (e.g., libc wrapper)
-│   (User Mode)    │
-└────────┬─────────┘
-         │ 2. Trap instruction / Software interrupt
-         ▼
-┌──────────────────┐
-│   Mode Switch    │  User Mode → Kernel Mode
-│   (Hardware)     │
-└────────┬─────────┘
-         │ 3. System call handler
-         ▼
-┌──────────────────┐
-│   Kernel        │
-│   (Kernel Mode)  │  4. Execute system call
-└────────┬─────────┘
-         │ 5. Return result
-         ▼
-┌──────────────────┐
-│   Mode Switch    │  Kernel Mode → User Mode
-│   (Hardware)     │
-└────────┬─────────┘
-         │
-         ▼
-   User Application (continues)
+```mermaid
+sequenceDiagram
+    participant User as 👤 User Application (User Mode)
+    participant Lib as 📚 Library (libc wrapper)
+    participant HW as ⚙️ Hardware (Mode Switch)
+    participant Kernel as 🛡️ Kernel (Kernel Mode)
+
+    User->>Lib: 1. Makes system call (e.g., read())
+    Lib->>HW: 2. Trap / Software Interrupt
+    HW->>Kernel: 3. Mode Switch (User → Kernel, Ring 0)
+    Note over Kernel: 4. Execute system call handler
+    Kernel->>HW: 5. Return result
+    HW->>User: 6. Mode Switch (Kernel → User, Ring 3)
 ```
 
 ## Steps in Detail
@@ -323,10 +306,11 @@ Mode switching is expensive:
 
 Many C library functions are wrappers around system calls:
 
-```
-printf()  →  write()  →  sys_write
-fopen()   →  open()   →  sys_open
-malloc()  →  brk()/mmap()  →  sys_brk/sys_mmap
+```mermaid
+flowchart LR
+    P["printf()"] --> W["write()"] --> SW["sys_write"]
+    F["fopen()"] --> O["open()"] --> SO["sys_open"]
+    M["malloc()"] --> B["brk() / mmap()"] --> SB["sys_brk / sys_mmap"]
 ```
 
 ## Why Use Library Functions?

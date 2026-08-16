@@ -14,23 +14,50 @@ The TCP/IP model is the practical model used on the internet.
 | 2     | Internet       | IP, ICMP, ARP          |
 | 1     | Network Access | Ethernet, WiFi         |
 
+```mermaid
+flowchart LR
+    subgraph OSI["OSI 7-Layer Model"]
+        direction TB
+        L7["7. Application"]
+        L6["6. Presentation"]
+        L5["5. Session"]
+        L4["4. Transport"]
+        L3["3. Network"]
+        L2["2. Data Link"]
+        L1["1. Physical"]
+        L7 --> L6 --> L5 --> L4 --> L3 --> L2 --> L1
+    end
+
+    subgraph TCPIP["TCP/IP 4-Layer Model"]
+        direction TB
+        T4["Application Layer<br/><i>(HTTP, FTP, DNS, SMTP)</i>"]
+        T3["Transport Layer<br/><i>(TCP, UDP)</i>"]
+        T2["Internet Layer<br/><i>(IP, ICMP, ARP)</i>"]
+        T1["Network Access Layer<br/><i>(Ethernet, Wi-Fi)</i>"]
+        T4 --> T3 --> T2 --> T1
+    end
+
+    L7 -.-> T4
+    L6 -.-> T4
+    L5 -.-> T4
+    L4 -.-> T3
+    L3 -.-> T2
+    L2 -.-> T1
+    L1 -.-> T1
+```
+
 ---
 
-## 2. OSI Model (7 Layers)
+## 3. Data Encapsulation & Protocol Data Units (PDU)
 
-The OSI (Open Systems Interconnection) model is a conceptual framework for understanding network communications.
-
-| Layer | Name         | Function                        | Examples            |
-| ----- | ------------ | ------------------------------- | ------------------- |
-| 7     | Application  | What the user sees              | HTTP, FTP, SMTP     |
-| 6     | Presentation | Encryption, data format         | JPEG, MP4, SSL      |
-| 5     | Session      | Establishing/managing sessions  | NetBIOS, RPC        |
-| 4     | Transport    | Reliable delivery, flow control | TCP, UDP            |
-| 3     | Network      | IP addressing, routing          | IP, ICMP, Routers   |
-| 2     | Data Link    | MAC addresses, frame handling   | Ethernet, Switches  |
-| 1     | Physical     | Physical transmission           | Cables, Fiber, Hubs |
-
-![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772292324/osi-layers_iskfmf.png](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772292324/osi-layers_iskfmf.png)
+```mermaid
+flowchart TD
+    D["📄 User Data"] -->|"Add App Header"| PDU1["📦 Data / Message (Application Layer)"]
+    PDU1 -->|"Add TCP/UDP Header (Ports)"| PDU2["📦 Segment (Transport Layer)"]
+    PDU2 -->|"Add IP Header (Source/Dest IP)"| PDU3["📦 Packet (Network Layer)"]
+    PDU3 -->|"Add MAC Header + Trailer (FCS)"| PDU4["📦 Frame (Data Link Layer)"]
+    PDU4 -->|"Convert to Signals"| PDU5["⚡ 01010101 Bits (Physical Layer)"]
+```
 
 ---
 

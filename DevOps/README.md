@@ -48,11 +48,11 @@
 
 ## 🔄 DevOps Pipeline
 
-```
-┌─────────┐    ┌─────────┐    ┌─────────┐    ┌─────────┐    ┌─────────┐
-│  Code   │ -> │  Build  │ -> │  Test   │ -> │ Deploy  │ -> │ Monitor │
-└─────────┘    └─────────┘    └─────────┘    └─────────┘    └─────────┘
-     │              │              │              │              │
-   Git/VCS      Docker        Automated       Ansible/        Logs/
-                             Testing         Kubernetes      Metrics
+```mermaid
+flowchart LR
+    Code["💻 Code<br/><i>(Git / GitHub)</i>"] --> Build["📦 Build<br/><i>(Docker / CI)</i>"]
+    Build --> Test["🧪 Test<br/><i>(Automated Suites)</i>"]
+    Test --> Deploy["🚀 Deploy<br/><i>(Ansible / K8s)</i>"]
+    Deploy --> Monitor["📊 Monitor<br/><i>(Prometheus / Grafana)</i>"]
+    Monitor -.->|"Feedback Loop"| Code
 ```

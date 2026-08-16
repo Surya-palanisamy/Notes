@@ -41,17 +41,40 @@ A comprehensive guide to web development technologies, covering frontend and bac
 
 ## CSS Box Model
 
+```mermaid
+flowchart TD
+    subgraph Margin["Margin (Outer Spacing)"]
+        subgraph Border["Border (Visible boundary)"]
+            subgraph Padding["Padding (Inner Spacing)"]
+                subgraph Content["Content (Text / Image / Children)"]
+                    Text["📦 Width × Height"]
+                end
+            end
+        end
+    end
 ```
-┌─────────────────────────────────────┐
-│              Margin                 │
-│   ┌─────────────────────────────┐   │
-│   │          Border             │   │
-│   │   ┌─────────────────────┐   │   │
-│   │   │      Padding        │   │   │
-│   │   │   ┌─────────────┐   │   │   │
-│   │   │   │   Content   │   │   │   │
-│   │   │   └─────────────┘   │   │   │
-│   │   └─────────────────────┘   │   │
-│   └─────────────────────────────┘   │
-└─────────────────────────────────────┘
+
+---
+
+## 🌐 Full-Stack Web Architecture
+
+```mermaid
+flowchart LR
+    subgraph Frontend["🎨 Frontend (Client Browser)"]
+        HTML["📄 HTML5 (Structure)"]
+        CSS["🎨 CSS3 (Styling & Layout)"]
+        JS["⚡ JavaScript (DOM & State)"]
+    end
+
+    subgraph Backend["⚙️ Backend (Server Runtime)"]
+        Express["🚂 Express.js (Router & Middleware)"]
+        API["📡 REST API Endpoints"]
+    end
+
+    subgraph Storage["🗄️ Database / Data Layer"]
+        DB["💾 MongoDB / PostgreSQL"]
+    end
+
+    Frontend <==>|"HTTP / JSON (fetch / axios)"| Backend
+    Backend <==>|"ORM / Driver Query"| Storage
 ```

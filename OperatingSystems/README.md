@@ -58,26 +58,26 @@ Operating System (OS) is system software that manages computer hardware, softwar
 
 ## 🔄 OS Architecture
 
-```
-┌─────────────────────────────────────────┐
-│           User Applications             │
-├─────────────────────────────────────────┤
-│              System Calls               │
-├─────────────────────────────────────────┤
-│                                         │
-│         Operating System Kernel         │
-│  ┌─────────┬──────────┬──────────────┐  │
-│  │ Process │  Memory  │    File      │  │
-│  │   Mgmt  │   Mgmt   │   System     │  │
-│  ├─────────┼──────────┼──────────────┤  │
-│  │   I/O   │ Security │   Device     │  │
-│  │   Mgmt  │          │   Drivers    │  │
-│  └─────────┴──────────┴──────────────┘  │
-│                                         │
-├─────────────────────────────────────────┤
-│              Hardware                   │
-│    (CPU, Memory, I/O Devices, Disk)     │
-└─────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    App["👥 User Applications"]
+    SC["🚪 System Calls Interface"]
+
+    subgraph OS["🛡️ Operating System Kernel"]
+        direction TB
+        PM["Process Management"]
+        MM["Memory Management"]
+        FS["File System"]
+        IO["I/O Management"]
+        SEC["Security & Protection"]
+        DD["Device Drivers"]
+    end
+
+    HW["🖥️ Hardware (CPU, Memory, I/O Devices, Disk)"]
+
+    App --> SC
+    SC --> OS
+    OS --> HW
 ```
 
 ---

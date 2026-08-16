@@ -16,22 +16,15 @@ Memory management is responsible for:
 
 ## Memory Hierarchy
 
-```
-         ┌─────────────────────┐
-         │     Registers       │  ← Fastest, Smallest, Most Expensive
-         ├─────────────────────┤
-         │       Cache         │
-         │   (L1, L2, L3)      │
-         ├─────────────────────┤
-         │    Main Memory      │
-         │       (RAM)         │
-         ├─────────────────────┤
-         │   Secondary Storage │
-         │   (SSD/HDD)         │
-         ├─────────────────────┤
-         │   Tertiary Storage  │  ← Slowest, Largest, Cheapest
-         │   (Tape, Cloud)     │
-         └─────────────────────┘
+```mermaid
+flowchart TD
+    Reg["⚡ Registers<br/><i>(Fastest, Smallest, Most Expensive)</i>"]
+    Cache["🏎️ Cache (L1, L2, L3)"]
+    RAM["🧠 Main Memory (RAM)"]
+    Sec["💾 Secondary Storage (SSD / HDD)"]
+    Tert["☁️ Tertiary Storage (Tape / Cloud)<br/><i>(Slowest, Largest, Cheapest)</i>"]
+
+    Reg --> Cache --> RAM --> Sec --> Tert
 ```
 
 ---
@@ -138,12 +131,10 @@ Logical Address consists of:
 1. **Page Number (p)** - Index into page table
 2. **Page Offset (d)** - Offset within the page
 
-```
-Logical Address: [ Page Number | Page Offset ]
-                       ↓
-                 Page Table
-                       ↓
-Physical Address: [ Frame Number | Frame Offset ]
+```mermaid
+flowchart TD
+    LA["Logical Address:<br/>[ Page Number <b>p</b> | Page Offset <b>d</b> ]"] --> PT["📖 Page Table<br/><i>(Maps p → f)</i>"]
+    PT --> PA["Physical Address:<br/>[ Frame Number <b>f</b> | Frame Offset <b>d</b> ]"]
 ```
 
 ## Page Table
@@ -210,13 +201,13 @@ For large address spaces, single-level page table becomes too large.
 
 ## Two-Level Paging
 
-```
-Logical Address: [ Outer Page # | Inner Page # | Page Offset ]
-                       ↓               ↓
-                 Outer Page       Inner Page
-                   Table            Table
-                                      ↓
-                               Frame Number
+```mermaid
+flowchart TD
+    LA["Logical Address:<br/>[ Outer Page # <b>p1</b> | Inner Page # <b>p2</b> | Offset <b>d</b> ]"]
+    LA -->|"p1"| OPT["📖 Outer Page Table"]
+    OPT -->|"Points to"| IPT["📖 Inner Page Table"]
+    LA -->|"p2"| IPT
+    IPT -->|"f"| PA["Physical Address:<br/>[ Frame Number <b>f</b> | Offset <b>d</b> ]"]
 ```
 
 **Advantage:** Only load needed page tables into memory
@@ -261,13 +252,12 @@ Each entry contains:
 
 ## Address Translation
 
-```
-Logical Address: [ Segment Number | Offset ]
-                        ↓
-                  Segment Table
-                   [Base, Limit]
-                        ↓
-Physical Address = Base + Offset (if Offset < Limit)
+```mermaid
+flowchart TD
+    LA["Logical Address:<br/>[ Segment Number <b>s</b> | Offset <b>d</b> ]"] --> ST["📋 Segment Table<br/>[ Base | Limit ]"]
+    ST --> Check{"Offset d < Limit ?"}
+    Check -->|"Yes"| PA["✅ Physical Address = Base + Offset"]
+    Check -->|"No"| Trap["🚨 Trap: Addressing Error"]
 ```
 
 ---

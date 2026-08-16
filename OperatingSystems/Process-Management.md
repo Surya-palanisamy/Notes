@@ -50,26 +50,14 @@ The PCB is a data structure maintained by the OS for every process. It contains:
 
 A process goes through various states during its lifecycle:
 
-```
-                    ┌──────────────┐
-      admitted      │              │    exit
-    ───────────────►│   RUNNING    ├──────────────►
-                    │              │
-                    └──────┬───────┘
-                           │
-           ┌───────────────┼───────────────┐
-           │ interrupt     │  I/O or       │
-           ▼               │  event wait   ▼
-    ┌──────────────┐       │        ┌──────────────┐
-    │              │       │        │              │
-    │    READY     │◄──────┘        │   WAITING    │
-    │              │                │              │
-    └──────────────┘                └──────────────┘
-           ▲        scheduler             │
-           │        dispatch              │
-           │                              │
-           └──────────────────────────────┘
-                   I/O or event completion
+```mermaid
+flowchart TD
+    New(["🆕 NEW"]) -->|"admitted"| Ready["📋 READY"]
+    Ready -->|"scheduler dispatch"| Running["⚙️ RUNNING"]
+    Running -->|"exit"| Terminated(["🛑 TERMINATED"])
+    Running -->|"interrupt"| Ready
+    Running -->|"I/O or event wait"| Waiting["⏳ WAITING"]
+    Waiting -->|"I/O or event completion"| Ready
 ```
 
 ## Five State Model

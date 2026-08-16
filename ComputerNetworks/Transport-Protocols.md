@@ -12,6 +12,25 @@ TCP is a **connection-oriented** protocol that ensures reliable data delivery.
 - Error checking and correction
 - Flow control
 
+```mermaid
+sequenceDiagram
+    participant C as 💻 Client
+    participant S as 🖥️ Server
+
+    Note over C,S: 🤝 TCP 3-Way Handshake (Connection Establishment)
+    C->>S: 1. SYN (seq=x)
+    S->>C: 2. SYN-ACK (seq=y, ack=x+1)
+    C->>S: 3. ACK (ack=y+1)
+    Note over C,S: ✅ Connection Established (Reliable Full-Duplex Data Transfer)
+
+    Note over C,S: 👋 TCP 4-Way Connection Teardown
+    C->>S: 1. FIN (seq=u)
+    S->>C: 2. ACK (ack=u+1)
+    S->>C: 3. FIN (seq=v)
+    C->>S: 4. ACK (ack=v+1)
+    Note over C,S: 🛑 Connection Closed
+```
+
 ## Use Cases
 
 - Web browsing (HTTP/HTTPS)
@@ -57,6 +76,7 @@ UDP is a **connectionless** protocol that prioritizes speed over reliability.
 | Use Case       | Web, Email, File Transfer | Games, Streaming, VoIP |
 
 ![https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772292351/TCP_bgxntl.gif](https://res.cloudinary.com/dwdbp4qpe/image/upload/v1772292351/TCP_bgxntl.gif)
+
 ## Default Ports
 
 Ports act as doorways for network communication. Each service uses a specific port number.
@@ -141,4 +161,3 @@ Packets can be lost during transfer due to:
   **Lower latency = Faster response**
 
 ---
-

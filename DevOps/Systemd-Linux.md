@@ -36,6 +36,15 @@ systemd is the modern init system and service manager used in Linux systems such
 
 ## Boot flow
 
+```mermaid
+flowchart TD
+    K["🐧 1. Linux Kernel Boots"] --> Init["⚙️ 2. Executes /sbin/init (systemd - PID 1)"]
+    Init --> Target["🎯 3. Loads Default Target (multi-user.target / graphical.target)"]
+    Target --> Dep["🔍 4. Resolves Unit Dependencies (Requires / After)"]
+    Dep --> Parallel["⚡ 5. Starts Services in Parallel (Sockets / Timers / Daemons)"]
+    Parallel --> Usable["✅ 6. System Reaches Operational State (Login Prompt)"]
+```
+
 1. Kernel boots
 2. Kernel executes /sbin/init → systemd
 3. systemd loads default target

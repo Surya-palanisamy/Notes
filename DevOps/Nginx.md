@@ -48,8 +48,15 @@ sudo ln -s /etc/nginx/sites-available/example /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
 ```
----
 ## Reverse Proxy
+
+```mermaid
+flowchart LR
+    Client["🌐 Client (Browser / App)"] -->|"HTTPS / Port 443"| Nginx["⚙️ NGINX Reverse Proxy<br/>(SSL Termination, Rate Limit, Cache)"]
+    Nginx -->|"proxy_pass :5000"| App1["🚀 Node.js / Python Backend (:5000)"]
+    Nginx -->|"proxy_pass :8080"| App2["☕ Java / Spring Backend (:8080)"]
+```
+
 ```nginx
 server {
   listen 80;
@@ -67,6 +74,15 @@ server {
 **Use when:** React / Node / Python backend deployed
 ---
 ## Load Balancing
+
+```mermaid
+flowchart LR
+    Users["👥 Incoming Traffic"] --> Nginx["⚖️ NGINX Load Balancer"]
+    Nginx -->|"Round Robin / Least Conn"| S1["🖥️ Server 1 (:3000)"]
+    Nginx -->|"Round Robin / Least Conn"| S2["🖥️ Server 2 (:3001)"]
+    Nginx -->|"Round Robin / Least Conn"| S3["🖥️ Server 3 (:3002)"]
+```
+
 ## Round Robin (default)
 ```nginx
 upstream backend_servers {

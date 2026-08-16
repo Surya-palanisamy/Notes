@@ -46,8 +46,11 @@ SMTP is a protocol used to SEND emails from a client to a mail server and betwee
 
 ### SMTP Communication Model
 
-```
-User → SMTP Client → SMTP Server → Destination SMTP Server → Receiver
+```mermaid
+flowchart LR
+    Sender["👤 Sender (User)"] -->|"SMTP (Port 587)"| SendMTA["📤 Sending Mail Server<br/>(e.g., smtp.gmail.com)"]
+    SendMTA -->|"SMTP (Port 25)"| RecvMTA["📥 Receiving Mail Server<br/>(e.g., mail.yahoo.com)"]
+    RecvMTA -->|"IMAP (Port 993) /<br/>POP3 (Port 995)"| Receiver["👤 Receiver (User)"]
 ```
 
 ---

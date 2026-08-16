@@ -6,22 +6,20 @@
 
 ## Physical Structure
 
-```
-                    ┌─────── Spindle
-                    │
-            ┌───────┴───────┐
-            │    Platter    │ ◄── Magnetic disk surface
-            │   ┌───────┐   │
-            │   │       │   │
-            │   │   •   │   │ ◄── Track (concentric circle)
-            │   │       │   │
-            │   └───────┘   │
-            └───────────────┘
-                    │
-                    ▼
-              Read/Write Head
-                    │
-              Disk Arm (Actuator)
+```mermaid
+flowchart TD
+    Spindle["🔄 Spindle (Central Axis)"]
+    Platter["💿 Platter (Magnetic Disk Surface)"]
+    Track["⭕ Track (Concentric Rings)"]
+    Sector["📐 Sector (Smallest Storage Block)"]
+    Head["🔍 Read/Write Head"]
+    Arm["🦾 Disk Arm (Actuator)"]
+
+    Spindle --- Platter
+    Platter --- Track
+    Track --- Sector
+    Arm --- Head
+    Head -.->|"Reads/Writes"| Platter
 ```
 
 ## Key Components
@@ -259,21 +257,15 @@ Disk 4: Pa | A5 | A9 | Pc
 
 #### RAID 10 (1+0, Mirrored Stripes)
 
-```
-       ┌─────────────┐
-       │   RAID 0    │
-       │  (Stripe)   │
-       └──────┬──────┘
-              │
-    ┌─────────┴─────────┐
-    │                   │
-┌───┴───┐           ┌───┴───┐
-│RAID 1 │           │RAID 1 │
-│Mirror │           │Mirror │
-└───┬───┘           └───┬───┘
-    │                   │
-  ┌─┴─┐               ┌─┴─┐
-  D1  D2              D3  D4
+```mermaid
+flowchart TD
+    R0["⚡ RAID 0 (Stripe)"]
+    R0 --> R1A["🪞 RAID 1 (Mirror)"]
+    R0 --> R1B["🪞 RAID 1 (Mirror)"]
+    R1A --> D1["💾 Disk 1"]
+    R1A --> D2["💾 Disk 2 (Copy)"]
+    R1B --> D3["💾 Disk 3"]
+    R1B --> D4["💾 Disk 4 (Copy)"]
 ```
 
 - **Combines:** RAID 0 + RAID 1

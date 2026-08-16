@@ -33,22 +33,19 @@ Processes need to communicate for:
 
 ## 1. Shared Memory
 
-```
-┌─────────────┐                    ┌─────────────┐
-│  Process A  │                    │  Process B  │
-│             │                    │             │
-│  ┌───────┐  │                    │  ┌───────┐  │
-│  │ Code  │  │                    │  │ Code  │  │
-│  ├───────┤  │                    │  ├───────┤  │
-│  │ Data  │  │                    │  │ Data  │  │
-│  └───────┘  │                    │  └───────┘  │
-│      │      │                    │      │      │
-└──────┼──────┘                    └──────┼──────┘
-       │                                  │
-       │     ┌──────────────────┐         │
-       └────►│  Shared Memory   │◄────────┘
-             │   Region         │
-             └──────────────────┘
+```mermaid
+flowchart TD
+    subgraph PA["Process A"]
+        CA["Code & Data"]
+    end
+    subgraph PB["Process B"]
+        CB["Code & Data"]
+    end
+    subgraph Memory["Shared Memory Region"]
+        SM["🧠 Shared Data Buffer"]
+    end
+    CA <-->|"Read / Write"| SM
+    CB <-->|"Read / Write"| SM
 ```
 
 **Characteristics:**
@@ -90,14 +87,10 @@ int main() {
 
 ## 2. Message Passing
 
-```
-┌─────────────┐                    ┌─────────────┐
-│  Process A  │                    │  Process B  │
-│             │                    │             │
-│  send(msg) ─┼───────────────────►├─ recv(msg)  │
-│             │      Message       │             │
-│             │      Queue         │             │
-└─────────────┘                    └─────────────┘
+```mermaid
+flowchart LR
+    PA["Process A<br/><code>send(msg)</code>"] -->|"Enqueues"| MQ["📨 Kernel Message Queue"]
+    MQ -->|"Dequeues"| PB["Process B<br/><code>recv(msg)</code>"]
 ```
 
 **Characteristics:**
@@ -177,11 +170,9 @@ Unidirectional communication channel between related processes.
 
 #### Ordinary Pipes (Anonymous Pipes)
 
-```
-┌──────────┐         ┌──────────┐         ┌──────────┐
-│  Parent  │─write──►│   Pipe   │─read───►│  Child   │
-│          │         │  Buffer  │         │          │
-└──────────┘         └──────────┘         └──────────┘
+```mermaid
+flowchart LR
+    Parent["👨‍👦 Parent Process"] -->|"write"| Pipe["🚰 Pipe Buffer (FIFO)"] -->|"read"| Child["👶 Child Process"]
 ```
 
 **Characteristics:**
@@ -241,13 +232,15 @@ close(fd);
 
 Linked list of messages stored in kernel.
 
-```
-┌────────────────────────────────────────────┐
-│              Message Queue                 │
-├────────┬────────┬────────┬────────┬────────┤
-│  Msg1  │  Msg2  │  Msg3  │  Msg4  │  ...   │
-│ Type:1 │ Type:2 │ Type:1 │ Type:3 │        │
-└────────┴────────┴────────┴────────┴────────┘
+```mermaid
+flowchart LR
+    subgraph MQ["Message Queue (Kernel)"]
+        M1["Msg 1<br/>Type: 1"]
+        M2["Msg 2<br/>Type: 2"]
+        M3["Msg 3<br/>Type: 1"]
+        M4["Msg 4<br/>Type: 3"]
+    end
+    M1 --- M2 --- M3 --- M4
 ```
 
 **Characteristics:**
@@ -295,16 +288,17 @@ int main() {
 
 Endpoint for communication, can be used for network or local communication.
 
-```
-┌─────────────┐                      ┌─────────────┐
-│   Client    │                      │   Server    │
-│             │                      │             │
-│  socket()   │                      │  socket()   │
-│  connect()──┼──────────────────────┼──bind()     │
-│  send()     │                      │  listen()   │
-│  recv()     │                      │  accept()   │
-│  close()    │                      │  send/recv  │
-└─────────────┘                      └─────────────┘
+```mermaid
+sequenceDiagram
+    participant C as 📱 Client
+    participant S as 🖥️ Server
+
+    Note over S: socket(), bind(), listen()
+    C->>S: connect() / 3-Way Handshake
+    Note over S: accept()
+    C->>S: send() [Data]
+    S-->>C: send() [Response]
+    C->>S: close()
 ```
 
 **Socket Types:**
@@ -419,8 +413,9 @@ close(fd);
 
 Classic IPC synchronization problem.
 
-```
-Producer ──► [Buffer] ──► Consumer
+```mermaid
+flowchart LR
+    Producer["🏭 Producer"] -->|"Insert Item"| Buffer["📦 Bounded Buffer"] -->|"Remove Item"| Consumer["🛒 Consumer"]
 ```
 
 **Bounded Buffer Solution:**

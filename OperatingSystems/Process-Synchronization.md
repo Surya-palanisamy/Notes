@@ -18,14 +18,11 @@ The **Critical Section** is a code segment where shared resources are accessed.
 
 ## Structure of a Process
 
-```
-Entry Section       ← Request to enter critical section
-    ↓
-Critical Section    ← Access shared resources
-    ↓
-Exit Section        ← Release critical section
-    ↓
-Remainder Section   ← Non-critical code
+```mermaid
+flowchart TD
+    ES["🚪 Entry Section<br/><i>(Request to enter critical section)</i>"] --> CS["🔒 Critical Section<br/><i>(Access shared resources)</i>"]
+    CS --> XS["🔓 Exit Section<br/><i>(Release critical section)</i>"]
+    XS --> RS["📝 Remainder Section<br/><i>(Non-critical code)</i>"]
 ```
 
 ## Requirements for Solution
@@ -311,13 +308,18 @@ signal(mutex);
 
 **Problem:** 5 philosophers sit around a table. Each needs two forks to eat. Forks are shared between adjacent philosophers.
 
-```
-        P0
-    F4      F0
-  P4          P1
-    F3      F1
-      P3  P2
-        F2
+```mermaid
+flowchart TD
+    P0["👴 Philosopher 0"] --- F0["🍴 Fork 0"]
+    F0 --- P1["👴 Philosopher 1"]
+    P1 --- F1["🍴 Fork 1"]
+    F1 --- P2["👴 Philosopher 2"]
+    P2 --- F2["🍴 Fork 2"]
+    F2 --- P3["👴 Philosopher 3"]
+    P3 --- F3["🍴 Fork 3"]
+    F3 --- P4["👴 Philosopher 4"]
+    P4 --- F4["🍴 Fork 4"]
+    F4 --- P0
 ```
 
 **Naive Solution (Deadlock Prone):**

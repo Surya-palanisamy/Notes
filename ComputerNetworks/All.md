@@ -4,23 +4,10 @@ A complete, structured, and comprehensive reference guide covering fundamental t
 
 ---
 
-## 📚 Table of Contents
-
-1. [Module 1: Computer Networks Fundamentals & Layered Models](#module-1-computer-networks-fundamentals--layered-models)
-2. [Module 2: Application Layer Protocols & Web Services](#module-2-application-layer-protocols--web-services)
-3. [Module 3: Transport Layer & Flow/Congestion Control](#module-3-transport-layer--flowcongestion-control)
-4. [Module 4: Network Layer, IP Addressing & QoS](#module-4-network-layer-ip-addressing--qos)
-5. [Module 5: Routing Algorithms, Router Architecture & SDN](#module-5-routing-algorithms-router-architecture--sdn)
-6. [Module 6: Data Link Layer, Error Control & Media Access](#module-6-data-link-layer-error-control--media-access)
-7. [Module 7: Network Infrastructure Protocols & Wireless Networks](#module-7-network-infrastructure-protocols--wireless-networks)
-8. [Module 8: Physical Layer & Network Security](#module-8-physical-layer--network-security)
-9. [Module 9: Formula Cheat Sheet, Mnemonics & Worked Exam Problems](#module-9-formula-cheat-sheet-mnemonics--worked-exam-problems)
-
----
-
 ## Module 1: Computer Networks Fundamentals & Layered Models
 
 ### 1. What is a Computer Network?
+
 A **Computer Network** is an interconnected collection of autonomous devices (nodes) that communicate with each other over transmission media using a set of rules called **protocols**.
 
 - **Primary Objectives:** Resource sharing (hardware, software, data), reliable communication, load balancing, cost efficiency, scalability.
@@ -35,13 +22,13 @@ A **Computer Network** is an interconnected collection of autonomous devices (no
 
 ### 2. Network Classifications by Geographic Scale
 
-| Network Type | Full Name | Geographic Scope | Typical Bandwidth | Example / Use Case |
-| :--- | :--- | :--- | :--- | :--- |
-| **PAN** | Personal Area Network | ~10 meters | High (Wireless) | Bluetooth devices, Smartwatch to Phone |
-| **LAN** | Local Area Network | Building / Room / Campus (~1 km) | Very High (1–10 Gbps) | Home WiFi, College Lab, Office Network |
-| **CAN** | Campus Area Network | Multiple adjacent buildings | High | University Campus, Corporate Park |
-| **MAN** | Metropolitan Area Network | City / Metropolitan Area (~50 km) | Medium-High | Cable TV Network, City-wide Fibre |
-| **WAN** | Wide Area Network | Country / Global | Variable | The Internet, Enterprise Cross-Country WAN |
+| Network Type | Full Name                 | Geographic Scope                  | Typical Bandwidth     | Example / Use Case                         |
+| :----------- | :------------------------ | :-------------------------------- | :-------------------- | :----------------------------------------- |
+| **PAN**      | Personal Area Network     | ~10 meters                        | High (Wireless)       | Bluetooth devices, Smartwatch to Phone     |
+| **LAN**      | Local Area Network        | Building / Room / Campus (~1 km)  | Very High (1–10 Gbps) | Home WiFi, College Lab, Office Network     |
+| **CAN**      | Campus Area Network       | Multiple adjacent buildings       | High                  | University Campus, Corporate Park          |
+| **MAN**      | Metropolitan Area Network | City / Metropolitan Area (~50 km) | Medium-High           | Cable TV Network, City-wide Fibre          |
+| **WAN**      | Wide Area Network         | Country / Global                  | Variable              | The Internet, Enterprise Cross-Country WAN |
 
 ---
 
@@ -49,24 +36,36 @@ A **Computer Network** is an interconnected collection of autonomous devices (no
 
 Network topology defines the physical or logical layout of nodes and interconnections.
 
-```
-       Bus Topology                    Star Topology                 Ring Topology
-   [Node] [Node] [Node]                   [Node]                   [Node] --- [Node]
-     |      |      |                         |                       |          |
-  ===+------+------+=== (Bus)             [Switch]                 [Node] --- [Node]
-                                         /   |    \\
-                                    [Node] [Node] [Node]
+```mermaid
+flowchart TD
+    subgraph Bus["🚌 Bus Topology"]
+        B1["Node A"] --- BB["═══════ Shared Backbone Cable ═══════"]
+        B2["Node B"] --- BB
+        B3["Node C"] --- BB
+    end
+
+    subgraph Star["⭐ Star Topology"]
+        SW["🔀 Central Switch / Hub"]
+        SW --- S1["Node A"]
+        SW --- S2["Node B"]
+        SW --- S3["Node C"]
+        SW --- S4["Node D"]
+    end
+
+    subgraph Ring["💍 Ring Topology"]
+        R1["Node A"] --> R2["Node B"] --> R3["Node C"] --> R4["Node D"] --> R1
+    end
 ```
 
 #### Detailed Comparison Matrix
 
-| Topology | Key Characteristics | Advantages | Disadvantages | Failure Impact |
-| :--- | :--- | :--- | :--- | :--- |
-| **Bus** | Single backbone cable with terminators at both ends. | Inexpensive, easy to install for small networks. | Heavy collisions, difficult troubleshooting. | Main cable failure downs whole network. |
-| **Star** | Central node (Switch/Hub) connects to all endpoints. | Easy to manage, isolated node failure, high scale. | Central switch is single point of failure. | Central node crash downs whole network. |
-| **Ring** | Token passing along unidirectional circular loop. | No collisions, deterministic access time. | Unidirectional data delay, reconfiguration hard. | Single cable break breaks the ring loop. |
-| **Mesh** | Fully connected ($N(N-1)/2$ links) or partially connected. | Dedicated links, maximum fault tolerance, secure. | Extremely expensive, complex cabling ($N-1$ ports/node). | Individual link failure has zero network impact. |
-| **Hybrid** | Combination of two or more topologies (e.g. Star-Bus). | Scalable, flexible according to layout requirements. | Complex design, costly maintenance. | Isolated to affected sub-segment. |
+| Topology   | Key Characteristics                                        | Advantages                                           | Disadvantages                                            | Failure Impact                                   |
+| :--------- | :--------------------------------------------------------- | :--------------------------------------------------- | :------------------------------------------------------- | :----------------------------------------------- |
+| **Bus**    | Single backbone cable with terminators at both ends.       | Inexpensive, easy to install for small networks.     | Heavy collisions, difficult troubleshooting.             | Main cable failure downs whole network.          |
+| **Star**   | Central node (Switch/Hub) connects to all endpoints.       | Easy to manage, isolated node failure, high scale.   | Central switch is single point of failure.               | Central node crash downs whole network.          |
+| **Ring**   | Token passing along unidirectional circular loop.          | No collisions, deterministic access time.            | Unidirectional data delay, reconfiguration hard.         | Single cable break breaks the ring loop.         |
+| **Mesh**   | Fully connected ($N(N-1)/2$ links) or partially connected. | Dedicated links, maximum fault tolerance, secure.    | Extremely expensive, complex cabling ($N-1$ ports/node). | Individual link failure has zero network impact. |
+| **Hybrid** | Combination of two or more topologies (e.g. Star-Bus).     | Scalable, flexible according to layout requirements. | Complex design, costly maintenance.                      | Isolated to affected sub-segment.                |
 
 ---
 
@@ -74,44 +73,59 @@ Network topology defines the physical or logical layout of nodes and interconnec
 
 #### OSI 7-Layer Reference Model vs. TCP/IP Model
 
-```
-       OSI Reference Model (7 Layers)           TCP/IP Architecture (4 Layers)
-      +------------------------------+         +-------------------------------+
-    7 |      Application Layer       | \       |                               |
-      +------------------------------+  \      |       Application Layer       |
-    6 |      Presentation Layer      |   +---> |  (HTTP, DNS, SMTP, FTP, SSH)  |
-      +------------------------------+  /      |                               |
-    5 |        Session Layer         | /       +-------------------------------+
-      +------------------------------+         |        Transport Layer        |
-    4 |       Transport Layer        | ------->|          (TCP, UDP)           |
-      +------------------------------+         +-------------------------------+
-    3 |        Network Layer         | ------->|         Internet Layer        |
-      +------------------------------+         |      (IP, ICMP, ARP, NAT)     |
-    2 |       Data Link Layer        | \       +-------------------------------+
-      +------------------------------+  +----> |     Network Access Layer      |
-    1 |        Physical Layer        | /       |     (Ethernet, WiFi, MAC)     |
-      +------------------------------+         +-------------------------------+
+```mermaid
+flowchart LR
+    subgraph OSI["OSI Reference Model (7 Layers)"]
+        direction TB
+        L7["7. Application"]
+        L6["6. Presentation"]
+        L5["5. Session"]
+        L4["4. Transport"]
+        L3["3. Network"]
+        L2["2. Data Link"]
+        L1["1. Physical"]
+        L7 --> L6 --> L5 --> L4 --> L3 --> L2 --> L1
+    end
+
+    subgraph TCPIP["TCP/IP Architecture (4 Layers)"]
+        direction TB
+        T4["Application Layer<br/><i>(HTTP, DNS, SMTP, FTP, SSH)</i>"]
+        T3["Transport Layer<br/><i>(TCP, UDP)</i>"]
+        T2["Internet Layer<br/><i>(IP, ICMP, ARP, NAT)</i>"]
+        T1["Network Access Layer<br/><i>(Ethernet, Wi-Fi, MAC)</i>"]
+        T4 --> T3 --> T2 --> T1
+    end
+
+    L7 -.-> T4
+    L6 -.-> T4
+    L5 -.-> T4
+    L4 -.-> T3
+    L3 -.-> T2
+    L2 -.-> T1
+    L1 -.-> T1
 ```
 
 #### Detailed OSI Layer Breakdown
 
-| Layer # | Layer Name | Key Responsibilities & Functions | Protocol Data Unit (PDU) | Core Hardware & Protocols |
-| :---: | :--- | :--- | :--- | :--- |
-| **7** | **Application** | End-user network interfaces, high-level APIs. | Data | HTTP, HTTPS, DNS, FTP, SMTP, SSH |
-| **6** | **Presentation** | Data formatting, MIME types, encryption/decryption, compression. | Data | SSL/TLS, JPEG, ASCII, MPEG |
-| **5** | **Session** | Session setup, maintenance, checkpointing, teardown. | Data | NetBIOS, RPC, Sockets |
-| **4** | **Transport** | End-to-end process delivery, segmentation, flow/congestion control. | Segment (TCP) / Datagram (UDP) | TCP, UDP, SCTP |
-| **3** | **Network** | Logical addressing (IP), path routing, packet forwarding. | Packet | IP (v4/v6), ICMP, OSPF, BGP, Routers |
-| **2** | **Data Link** | Physical addressing (MAC), framing, error detection, media access. | Frame | Ethernet, WiFi (802.11), Switches, Bridges |
-| **1** | **Physical** | Bit transmission over physical medium, signal encoding, pinouts. | Bits | Cables, Fiber, Repeaters, Hubs, Modems |
+| Layer # | Layer Name       | Key Responsibilities & Functions                                    | Protocol Data Unit (PDU)       | Core Hardware & Protocols                  |
+| :-----: | :--------------- | :------------------------------------------------------------------ | :----------------------------- | :----------------------------------------- |
+|  **7**  | **Application**  | End-user network interfaces, high-level APIs.                       | Data                           | HTTP, HTTPS, DNS, FTP, SMTP, SSH           |
+|  **6**  | **Presentation** | Data formatting, MIME types, encryption/decryption, compression.    | Data                           | SSL/TLS, JPEG, ASCII, MPEG                 |
+|  **5**  | **Session**      | Session setup, maintenance, checkpointing, teardown.                | Data                           | NetBIOS, RPC, Sockets                      |
+|  **4**  | **Transport**    | End-to-end process delivery, segmentation, flow/congestion control. | Segment (TCP) / Datagram (UDP) | TCP, UDP, SCTP                             |
+|  **3**  | **Network**      | Logical addressing (IP), path routing, packet forwarding.           | Packet                         | IP (v4/v6), ICMP, OSPF, BGP, Routers       |
+|  **2**  | **Data Link**    | Physical addressing (MAC), framing, error detection, media access.  | Frame                          | Ethernet, WiFi (802.11), Switches, Bridges |
+|  **1**  | **Physical**     | Bit transmission over physical medium, signal encoding, pinouts.    | Bits                           | Cables, Fiber, Repeaters, Hubs, Modems     |
 
 > [!TIP]
 > **OSI Layer Mnemonic (Top-to-Bottom):**
-> *"**P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way"*
+> _"**P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way"_
+>
 > - **P**hysical (1) $\rightarrow$ **D**ata Link (2) $\rightarrow$ **N**etwork (3) $\rightarrow$ **T**ransport (4) $\rightarrow$ **S**ession (5) $\rightarrow$ **P**resentation (6) $\rightarrow$ **A**pplication (7)
 
 > [!NOTE]
 > **Conceptual Memory Tricks:**
+>
 > - **Port = Process:** Port numbers uniquely identify the destination software process on a host $\rightarrow$ **Transport Layer**.
 > - **IP = Identity:** IP addresses logically identify host interfaces on a global network $\rightarrow$ **Network Layer**.
 > - **MAC = Media:** MAC addresses physically identify network interface cards on a local link $\rightarrow$ **Data Link Layer**.
@@ -122,21 +136,23 @@ Network topology defines the physical or logical layout of nodes and interconnec
 
 Data encapsulation occurs as user data travels **down** the sender stack, adding headers (and trailers) at each layer. Decapsulation occurs as data travels **up** the receiver stack.
 
-```
- Sender Side (Encapsulation)                                  Receiver Side (Decapsulation)
- [ Application Data ]                                         [ Application Data ]
-         |                                                             ^
-         v                                                             |
- [ TCP Header | Data ]                 (Segment)              [ TCP Header | Data ]
-         |                                                             ^
-         v                                                             |
- [ IP Header | TCP Header | Data ]     (Packet)               [ IP Header | TCP Header | Data ]
-         |                                                             ^
-         |                                                             |
- [ MAC Hdr | IP Hdr | TCP | Data | Trailer ] (Frame)          [ MAC Hdr | IP Hdr | TCP | Data | Trailer ]
-         |                                                             ^
-         v                                                             |
- 011010010101110010101...              (Bits)                 011010010101110010101...
+```mermaid
+flowchart TD
+    subgraph Encapsulation["Sender Side (Encapsulation ⬇️)"]
+        D1["📄 Application Data"] -->|"Add TCP Header"| D2["📦 Segment (Transport)"]
+        D2 -->|"Add IP Header"| D3["📦 Packet (Network)"]
+        D3 -->|"Add MAC Header + Trailer"| D4["📦 Frame (Data Link)"]
+        D4 -->|"Convert to Signals"| D5["⚡ Bits: 01101001... (Physical)"]
+    end
+
+    subgraph Decapsulation["Receiver Side (Decapsulation ⬆️)"]
+        R5["⚡ Bits Received (Physical)"] -->|"Strip Frame Header/FCS"| R4["📦 Frame (Data Link)"]
+        R4 -->|"Strip IP Header"| R3["📦 Packet (Network)"]
+        R3 -->|"Strip Port Header"| R2["📦 Segment (Transport)"]
+        R2 -->|"Deliver to App"| R1["📄 Application Data"]
+    end
+
+    D5 ====>|"Physical Medium Transmission"| R5
 ```
 
 ---
@@ -170,8 +186,8 @@ Data encapsulation occurs as user data travels **down** the sender stack, adding
    - **Mechanism:** Learns host MAC addresses by inspecting source fields of incoming frames and populates a **CAM (Content Addressable Memory) Table**.
    - **Operation:** Performs **Unicast** forwarding based on destination MAC. If MAC is unknown or broadcast (`FF:FF:FF:FF:FF:FF`), it floods out all ports except incoming.
    - **Switching Modes:**
-     - *Store-and-Forward:* Receives complete frame, checks CRC for errors, then forwards (Highest reliability).
-     - *Cut-Through:* Reads destination MAC (first 6 bytes) and starts forwarding immediately (Lowest latency).
+     - _Store-and-Forward:_ Receives complete frame, checks CRC for errors, then forwards (Highest reliability).
+     - _Cut-Through:_ Reads destination MAC (first 6 bytes) and starts forwarding immediately (Lowest latency).
    - **Domains:** Provides **$N$ Collision Domains** (1 per port), but **1 Single Broadcast Domain** (unless divided by VLANs).
 
 4. **Bridge (Layer 2 - Data Link):**
@@ -202,30 +218,31 @@ Data encapsulation occurs as user data travels **down** the sender stack, adding
 ### 1. HTTP & HTTPS
 
 #### Core Properties
+
 - **HTTP (Hypertext Transfer Protocol):** Stateless client-server protocol operating over TCP port 80.
 - **HTTPS (HTTP Secure):** Encrypted HTTP operating over SSL/TLS on TCP port 443.
 
 #### HTTP Methods & Idempotency
 
-| Method | Description | Safe? | Idempotent? |
-| :--- | :--- | :---: | :---: |
-| **GET** | Retrieve data/resource from server. | Yes | Yes |
-| **POST** | Submit new data to server (creates resource). | No | No |
-| **PUT** | Replace/create target resource state completely. | No | Yes |
-| **DELETE** | Remove specified resource. | No | Yes |
-| **HEAD** | Same as GET, but returns response headers only (no body). | Yes | Yes |
-| **OPTIONS**| Describe communication options for target resource. | Yes | Yes |
-| **PATCH** | Apply partial modifications to a resource. | No | No |
+| Method      | Description                                               | Safe? | Idempotent? |
+| :---------- | :-------------------------------------------------------- | :---: | :---------: |
+| **GET**     | Retrieve data/resource from server.                       |  Yes  |     Yes     |
+| **POST**    | Submit new data to server (creates resource).             |  No   |     No      |
+| **PUT**     | Replace/create target resource state completely.          |  No   |     Yes     |
+| **DELETE**  | Remove specified resource.                                |  No   |     Yes     |
+| **HEAD**    | Same as GET, but returns response headers only (no body). |  Yes  |     Yes     |
+| **OPTIONS** | Describe communication options for target resource.       |  Yes  |     Yes     |
+| **PATCH**   | Apply partial modifications to a resource.                |  No   |     No      |
 
 #### HTTP Status Codes
 
-| Category | Range | Meaning | Famous Examples |
-| :--- | :--- | :--- | :--- |
-| **1xx** | Informational | Request received, continuing process. | `100 Continue`, `101 Switching Protocols` |
-| **2xx** | Success | Action successfully received & accepted. | `200 OK`, `201 Created`, `204 No Content` |
-| **3xx** | Redirection | Further action needed to complete request.| `301 Moved Permanently`, `302 Found`, `304 Not Modified` |
-| **4xx** | Client Error | Bad syntax or request cannot be fulfilled.| `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found` |
-| **5xx** | Server Error | Server failed to fulfill valid request. | `500 Internal Server Error`, `502 Bad Gateway`, `503 Service Unavailable`, `504 Gateway Timeout` |
+| Category | Range         | Meaning                                    | Famous Examples                                                                                  |
+| :------- | :------------ | :----------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| **1xx**  | Informational | Request received, continuing process.      | `100 Continue`, `101 Switching Protocols`                                                        |
+| **2xx**  | Success       | Action successfully received & accepted.   | `200 OK`, `201 Created`, `204 No Content`                                                        |
+| **3xx**  | Redirection   | Further action needed to complete request. | `301 Moved Permanently`, `302 Found`, `304 Not Modified`                                         |
+| **4xx**  | Client Error  | Bad syntax or request cannot be fulfilled. | `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`                          |
+| **5xx**  | Server Error  | Server failed to fulfill valid request.    | `500 Internal Server Error`, `502 Bad Gateway`, `503 Service Unavailable`, `504 Gateway Timeout` |
 
 #### Evolution of HTTP Protocols
 
@@ -237,20 +254,22 @@ Data encapsulation occurs as user data travels **down** the sender stack, adding
  (Suffers Head-of-Line Blocking)   (Single TCP HOL Blocking remains) (Zero HOL Blocking)
 ```
 
-| Feature | HTTP/1.1 | HTTP/2 | HTTP/3 |
-| :--- | :--- | :--- | :--- |
-| **Transport Layer** | TCP (Port 80/443) | TCP (Port 443) | **UDP / QUIC** (Port 443) |
-| **Format** | Plaintext ASCII | Binary Framing | Binary Framing |
-| **Multiplexing** | No (Pipelining limited) | Yes (Multiple streams per TCP) | Yes (Independent streams) |
-| **HOL Blocking** | Application & Transport level | Transport level (TCP drop stops all streams) | **Eliminated** (UDP packet drop affects 1 stream only) |
-| **Connection Setup** | 1 RTT (TCP) + 1-2 RTT (TLS) | 1 RTT (TCP) + 1 RTT (TLS 1.3) | **0-RTT or 1-RTT** (Combined Handshake) |
+| Feature              | HTTP/1.1                      | HTTP/2                                       | HTTP/3                                                 |
+| :------------------- | :---------------------------- | :------------------------------------------- | :----------------------------------------------------- |
+| **Transport Layer**  | TCP (Port 80/443)             | TCP (Port 443)                               | **UDP / QUIC** (Port 443)                              |
+| **Format**           | Plaintext ASCII               | Binary Framing                               | Binary Framing                                         |
+| **Multiplexing**     | No (Pipelining limited)       | Yes (Multiple streams per TCP)               | Yes (Independent streams)                              |
+| **HOL Blocking**     | Application & Transport level | Transport level (TCP drop stops all streams) | **Eliminated** (UDP packet drop affects 1 stream only) |
+| **Connection Setup** | 1 RTT (TCP) + 1-2 RTT (TLS)   | 1 RTT (TCP) + 1 RTT (TLS 1.3)                | **0-RTT or 1-RTT** (Combined Handshake)                |
 
 ---
 
 ### 2. Domain Name System (DNS)
 
 #### Overview
+
 DNS resolves human-readable domain names (e.g. `example.com`) to logical IP addresses (`93.184.216.34`).
+
 - **Ports Used:**
   - **UDP Port 53:** Used for standard DNS queries/responses (size $\le$ 512 bytes).
   - **TCP Port 53:** Used for Zone Transfers between DNS servers and responses exceeding 512 bytes.
@@ -280,15 +299,15 @@ DNS resolves human-readable domain names (e.g. `example.com`) to logical IP addr
 
 #### Primary DNS Resource Records (RR)
 
-| Record Type | Purpose | Example Value |
-| :--- | :--- | :--- |
-| **A** | Maps IPv4 address to hostname. | `example.com. IN A 93.184.216.34` |
-| **AAAA** | Maps IPv6 address to hostname. | `example.com. IN AAAA 2606:2800:220:1:248:1893:25c8:1946` |
-| **CNAME** | Canonical Name (Alias mapping to another domain). | `www.example.com. IN CNAME example.com.` |
-| **MX** | Mail Exchange server responsible for domain. | `example.com. IN MX 10 mail.example.com.` |
-| **NS** | Authoritative Name Server for domain. | `example.com. IN NS ns1.example.com.` |
-| **PTR** | Pointer record (Reverse lookup: IP to Name). | `34.216.184.93.in-addr.arpa. IN PTR example.com.` |
-| **TXT** | Arbitrary text (Used for SPF, DKIM, verification).| `v=spf1 include:_spf.google.com ~all` |
+| Record Type | Purpose                                            | Example Value                                             |
+| :---------- | :------------------------------------------------- | :-------------------------------------------------------- |
+| **A**       | Maps IPv4 address to hostname.                     | `example.com. IN A 93.184.216.34`                         |
+| **AAAA**    | Maps IPv6 address to hostname.                     | `example.com. IN AAAA 2606:2800:220:1:248:1893:25c8:1946` |
+| **CNAME**   | Canonical Name (Alias mapping to another domain).  | `www.example.com. IN CNAME example.com.`                  |
+| **MX**      | Mail Exchange server responsible for domain.       | `example.com. IN MX 10 mail.example.com.`                 |
+| **NS**      | Authoritative Name Server for domain.              | `example.com. IN NS ns1.example.com.`                     |
+| **PTR**     | Pointer record (Reverse lookup: IP to Name).       | `34.216.184.93.in-addr.arpa. IN PTR example.com.`         |
+| **TXT**     | Arbitrary text (Used for SPF, DKIM, verification). | `v=spf1 include:_spf.google.com ~all`                     |
 
 ---
 
@@ -302,12 +321,12 @@ DNS resolves human-readable domain names (e.g. `example.com`) to logical IP addr
  [ Receiver Client ] <--- (POP3/IMAP) <--- [ Receiver Mail Server ]
 ```
 
-| Feature | SMTP | POP3 | IMAP |
-| :--- | :--- | :--- | :--- |
-| **Role** | **Pushing / Sending** Email | **Pulling / Downloading** Email | **Syncing / Managing** Email |
-| **Default Port** | Port 25 (Plain), Port 587 (TLS) | Port 110 (Plain), Port 995 (SSL) | Port 143 (Plain), Port 993 (SSL) |
-| **Server Storage** | N/A (Relays message) | Downloads & deletes by default | Keeps emails on server sync |
-| **Multi-Device Support**| N/A | Poor (Messages downloaded to 1 device) | **Excellent** (State synced across all) |
+| Feature                  | SMTP                            | POP3                                   | IMAP                                    |
+| :----------------------- | :------------------------------ | :------------------------------------- | :-------------------------------------- |
+| **Role**                 | **Pushing / Sending** Email     | **Pulling / Downloading** Email        | **Syncing / Managing** Email            |
+| **Default Port**         | Port 25 (Plain), Port 587 (TLS) | Port 110 (Plain), Port 995 (SSL)       | Port 143 (Plain), Port 993 (SSL)        |
+| **Server Storage**       | N/A (Relays message)            | Downloads & deletes by default         | Keeps emails on server sync             |
+| **Multi-Device Support** | N/A                             | Poor (Messages downloaded to 1 device) | **Excellent** (State synced across all) |
 
 ---
 
@@ -325,8 +344,8 @@ FTP operates using **two separate TCP connections**:
 
 - **Control Connection (Port 21):** Stays open throughout session. Handles commands, authentication, state.
 - **Data Connection (Port 20 in Active Mode):** Opened temporarily per file transfer.
-  - *Active Mode:* Client sends `PORT` command; Server connects from Port 20 back to Client data port. (Fails behind client NAT/Firewall).
-  - *Passive Mode (PASV):* Client sends `PASV` command; Server opens an ephemeral listener port and Client initiates data connection.
+  - _Active Mode:_ Client sends `PORT` command; Server connects from Port 20 back to Client data port. (Fails behind client NAT/Firewall).
+  - _Passive Mode (PASV):_ Client sends `PASV` command; Server opens an ephemeral listener port and Client initiates data connection.
 
 ---
 
@@ -351,17 +370,18 @@ FTP operates using **two separate TCP connections**:
 
 #### Comparison of I/O Multiplexing System Calls
 
-| System Call | Scaling Complexity | Max File Descriptors | Data Structure Passed | Key Advantage / Drawback |
-| :--- | :--- | :--- | :--- | :--- |
-| **`select()`** | $O(N)$ scanning | 1024 (`FD_SETSIZE`) | Bitmasks (`fd_set`) | POSIX portable; Slow scanning, low limit. |
-| **`poll()`** | $O(N)$ scanning | Unlimited by OS | Array of `pollfd` structs | No hard limit; Still requires linear scan. |
-| **`epoll()`** | **$O(1)$ event-driven** | Unlimited by OS | Kernel Red-Black Tree + Ready List | High performance for 10k+ concurrent connections. |
+| System Call    | Scaling Complexity      | Max File Descriptors | Data Structure Passed              | Key Advantage / Drawback                          |
+| :------------- | :---------------------- | :------------------- | :--------------------------------- | :------------------------------------------------ |
+| **`select()`** | $O(N)$ scanning         | 1024 (`FD_SETSIZE`)  | Bitmasks (`fd_set`)                | POSIX portable; Slow scanning, low limit.         |
+| **`poll()`**   | $O(N)$ scanning         | Unlimited by OS      | Array of `pollfd` structs          | No hard limit; Still requires linear scan.        |
+| **`epoll()`**  | **$O(1)$ event-driven** | Unlimited by OS      | Kernel Red-Black Tree + Ready List | High performance for 10k+ concurrent connections. |
 
 ---
 
 ## Module 3: Transport Layer & Flow/Congestion Control
 
 ### 1. Transport Layer Overview
+
 - **Primary Function:** Provides logical, process-to-process communication across end systems.
 - **Multiplexing:** Combining data streams from multiple application sockets into transport packets with Source Port numbers.
 - **Demultiplexing:** Delivering incoming segments to correct application process using Destination Port numbers.
@@ -378,17 +398,17 @@ FTP operates using **two separate TCP connections**:
 
 ### 2. TCP vs. UDP Deep Comparison Matrix
 
-| Feature | TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |
-| :--- | :--- | :--- |
-| **Connection Type** | Connection-Oriented (3-Way Handshake) | Connectionless (No setup) |
-| **Reliability** | Guaranteed delivery (ACKs, Retransmissions) | Best-Effort (No ACKs, loss possible) |
-| **Data Stream** | **Byte-Stream** (No record boundaries) | **Datagram-Based** (Preserves message boundaries) |
-| **Header Size** | **20 Bytes (Base)** up to 60 Bytes with options | **Fixed 8 Bytes** |
-| **Flow Control** | Yes (Sliding Window / Receiver Window `rwnd`) | No |
-| **Congestion Control**| Yes (Slow Start, Congestion Avoidance, AIMD) | No |
-| **Ordering** | Guaranteed ordered delivery via Sequence Numbers| Unordered |
-| **Speed / Overhead** | Higher latency, larger overhead | Low latency, minimum overhead |
-| **Use Cases** | Web (HTTP/HTTPS), File Transfer (FTP), Mail, SSH | Video Streaming, DNS, VoIP, Online Gaming |
+| Feature                | TCP (Transmission Control Protocol)              | UDP (User Datagram Protocol)                      |
+| :--------------------- | :----------------------------------------------- | :------------------------------------------------ |
+| **Connection Type**    | Connection-Oriented (3-Way Handshake)            | Connectionless (No setup)                         |
+| **Reliability**        | Guaranteed delivery (ACKs, Retransmissions)      | Best-Effort (No ACKs, loss possible)              |
+| **Data Stream**        | **Byte-Stream** (No record boundaries)           | **Datagram-Based** (Preserves message boundaries) |
+| **Header Size**        | **20 Bytes (Base)** up to 60 Bytes with options  | **Fixed 8 Bytes**                                 |
+| **Flow Control**       | Yes (Sliding Window / Receiver Window `rwnd`)    | No                                                |
+| **Congestion Control** | Yes (Slow Start, Congestion Avoidance, AIMD)     | No                                                |
+| **Ordering**           | Guaranteed ordered delivery via Sequence Numbers | Unordered                                         |
+| **Speed / Overhead**   | Higher latency, larger overhead                  | Low latency, minimum overhead                     |
+| **Use Cases**          | Web (HTTP/HTTPS), File Transfer (FTP), Mail, SSH | Video Streaming, DNS, VoIP, Online Gaming         |
 
 ---
 
@@ -415,6 +435,7 @@ FTP operates using **two separate TCP connections**:
 ```
 
 #### TCP Flags Summary
+
 - **SYN (Synchronize):** Initiates connection; synchronizes initial sequence numbers (ISN).
 - **ACK (Acknowledgment):** Indicates `Acknowledgment Number` field is valid.
 - **FIN (Finish):** Sender has no more data to send; initiates connection teardown.
@@ -444,6 +465,7 @@ FTP operates using **two separate TCP connections**:
 
 > [!IMPORTANT]
 > **Why is `TIME_WAIT` State Needed?**
+>
 > 1. Ensures the final ACK from client reaches the server. If lost, server retransmits FIN.
 > 2. Allows old, stray segments from the closed connection to expire in the network so they don't corrupt a future connection using the same socket tuple.
 
@@ -452,6 +474,7 @@ FTP operates using **two separate TCP connections**:
 ### 5. Flow Control & Sliding Window Protocols
 
 #### Core Definitions
+
 - **Transmission Delay ($T_{trans}$):** $T_{trans} = \frac{L}{B}$ (where $L$ = packet length in bits, $B$ = bandwidth in bps).
 - **Propagation Delay ($T_{prop}$):** $T_{prop} = \frac{d}{v}$ (where $d$ = distance, $v$ = propagation velocity).
 - **Round Trip Time ($RTT$):** $RTT = 2 \times T_{prop}$ (assuming symmetric channel).
@@ -468,21 +491,22 @@ FTP operates using **two separate TCP connections**:
                                      all from lost packet)             ONLY lost packet)
 ```
 
-| Parameter | Stop-and-Wait | Go-Back-N (GBN) | Selective Repeat (SR) |
-| :--- | :--- | :--- | :--- |
-| **Sender Window ($W_S$)** | $1$ | $2^m - 1$ | $2^{m-1}$ |
-| **Receiver Window ($W_R$)** | $1$ | $1$ | $2^{m-1}$ |
-| **Efficiency ($\eta$)** | $\frac{1}{1 + 2a}$ | $\frac{W_S}{1 + 2a}$ | $\frac{W_S}{1 + 2a}$ |
-| **ACK Type** | Individual | **Cumulative** | **Individual / Selective** |
-| **Retransmission on Loss**| Single packet | **All unacknowledged packets in window** | **Only the missing lost packet** |
-| **Out-of-Order Buffering**| No | No (Discarded) | **Yes (Buffered at receiver)** |
-| **Sequence Numbers ($m$ bits)**| Minimum 1 bit (0 or 1) | $W_S + W_R = 2^m$ | $W_S + W_R = 2^m \implies W_S = 2^{m-1}$ |
+| Parameter                       | Stop-and-Wait          | Go-Back-N (GBN)                          | Selective Repeat (SR)                    |
+| :------------------------------ | :--------------------- | :--------------------------------------- | :--------------------------------------- |
+| **Sender Window ($W_S$)**       | $1$                    | $2^m - 1$                                | $2^{m-1}$                                |
+| **Receiver Window ($W_R$)**     | $1$                    | $1$                                      | $2^{m-1}$                                |
+| **Efficiency ($\eta$)**         | $\frac{1}{1 + 2a}$     | $\frac{W_S}{1 + 2a}$                     | $\frac{W_S}{1 + 2a}$                     |
+| **ACK Type**                    | Individual             | **Cumulative**                           | **Individual / Selective**               |
+| **Retransmission on Loss**      | Single packet          | **All unacknowledged packets in window** | **Only the missing lost packet**         |
+| **Out-of-Order Buffering**      | No                     | No (Discarded)                           | **Yes (Buffered at receiver)**           |
+| **Sequence Numbers ($m$ bits)** | Minimum 1 bit (0 or 1) | $W_S + W_R = 2^m$                        | $W_S + W_R = 2^m \implies W_S = 2^{m-1}$ |
 
 ---
 
 ### 6. Bandwidth-Delay Product (BDP) & Congestion Control
 
 #### Bandwidth-Delay Product (BDP)
+
 $$\text{BDP} = \text{Bandwidth (bps)} \times \text{RTT (seconds)}$$
 BDP represents the maximum number of bits that can be "in flight" in the network pipe at any single moment.
 
@@ -514,6 +538,7 @@ BDP represents the maximum number of bits that can be "in flight" in the network
 ## Module 4: Network Layer, IP Addressing & QoS
 
 ### 1. Network Layer Responsibilities
+
 - **Logical Addressing:** Assigning globally unique IP addresses to host interfaces.
 - **Routing:** Computing optical/electrical paths across autonomous networks.
 - **Forwarding:** Moving packets locally from input router interface to output router interface.
@@ -534,18 +559,20 @@ BDP represents the maximum number of bits that can be "in flight" in the network
 
 #### Special IPv4 Addresses
 
-| Address / Range | Description | Usage |
-| :--- | :--- | :--- |
-| `0.0.0.0 / 0` | Unknown host / Default route | Unspecified source IP during DHCP request. |
-| `127.0.0.0 / 8` | Loopback address range (`127.0.0.1`) | IPC testing on local host. |
-| `255.255.255.255` | Limited Broadcast Address | Broadcasts to all hosts on local subnet (not routed). |
-| `10.0.0.0 / 8` | Private IPv4 Range (Class A) | Internal network addressing (RFC 1918). |
-| `172.16.0.0 / 12` | Private IPv4 Range (Class B) | Internal network addressing (RFC 1918). |
-| `192.168.0.0 / 16`| Private IPv4 Range (Class C) | Home router internal addressing (RFC 1918). |
-| `169.254.0.0 / 16`| Automatic Private IP Addressing (APIPA)| Auto-assigned when DHCP server is unreachable. |
+| Address / Range    | Description                             | Usage                                                 |
+| :----------------- | :-------------------------------------- | :---------------------------------------------------- |
+| `0.0.0.0 / 0`      | Unknown host / Default route            | Unspecified source IP during DHCP request.            |
+| `127.0.0.0 / 8`    | Loopback address range (`127.0.0.1`)    | IPC testing on local host.                            |
+| `255.255.255.255`  | Limited Broadcast Address               | Broadcasts to all hosts on local subnet (not routed). |
+| `10.0.0.0 / 8`     | Private IPv4 Range (Class A)            | Internal network addressing (RFC 1918).               |
+| `172.16.0.0 / 12`  | Private IPv4 Range (Class B)            | Internal network addressing (RFC 1918).               |
+| `192.168.0.0 / 16` | Private IPv4 Range (Class C)            | Home router internal addressing (RFC 1918).           |
+| `169.254.0.0 / 16` | Automatic Private IP Addressing (APIPA) | Auto-assigned when DHCP server is unreachable.        |
 
 #### CIDR & Subnetting Mathematics
+
 For a subnet specified as `/N`:
+
 1. **Host Bits ($h$):** $h = 32 - N$.
 2. **Total IP Addresses:** $2^h$.
 3. **Usable Host Addresses:** $2^h - 2$ (Subtract Network Address where host bits = 0, and Broadcast Address where host bits = 1).
@@ -553,17 +580,17 @@ For a subnet specified as `/N`:
 
 #### CIDR Subnet Mask Reference Table
 
-| CIDR Prefix | Subnet Mask | Total IPs | Usable IPs | Host Bits ($h$) |
-| :---: | :--- | :---: | :---: | :---: |
-| **/24** | `255.255.255.0` | 256 | 254 | 8 |
-| **/25** | `255.255.255.128` | 128 | 126 | 7 |
-| **/26** | `255.255.255.192` | 64 | 62 | 6 |
-| **/27** | `255.255.255.224` | 32 | 30 | 5 |
-| **/28** | `255.255.255.240` | 16 | 14 | 4 |
-| **/29** | `255.255.255.248` | 8 | 6 | 3 |
-| **/30** | `255.255.255.252` | 4 | 2 | 2 |
-| **/31** | `255.255.255.254` | 2 | 2 (Point-to-point RFC 3021)| 1 |
-| **/32** | `255.255.255.255` | 1 | Single Host | 0 |
+| CIDR Prefix | Subnet Mask       | Total IPs |         Usable IPs          | Host Bits ($h$) |
+| :---------: | :---------------- | :-------: | :-------------------------: | :-------------: |
+|   **/24**   | `255.255.255.0`   |    256    |             254             |        8        |
+|   **/25**   | `255.255.255.128` |    128    |             126             |        7        |
+|   **/26**   | `255.255.255.192` |    64     |             62              |        6        |
+|   **/27**   | `255.255.255.224` |    32     |             30              |        5        |
+|   **/28**   | `255.255.255.240` |    16     |             14              |        4        |
+|   **/29**   | `255.255.255.248` |     8     |              6              |        3        |
+|   **/30**   | `255.255.255.252` |     4     |              2              |        2        |
+|   **/31**   | `255.255.255.254` |     2     | 2 (Point-to-point RFC 3021) |        1        |
+|   **/32**   | `255.255.255.255` |     1     |         Single Host         |        0        |
 
 ---
 
@@ -615,14 +642,14 @@ For a subnet specified as `/N`:
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 
-| Feature | IPv4 | IPv6 |
-| :--- | :--- | :--- |
-| **Address Length** | 32 Bits (4 Bytes) | **128 Bits (16 Bytes)** |
-| **Format** | Dotted Decimal (`192.168.1.1`) | Hexadecimal (`2001:db8::1`) |
-| **Header Size** | Variable (20 to 60 Bytes) | **Fixed 40 Bytes** |
-| **Header Checksum** | Yes (Recalculated every hop) | **None** (Removed for faster processing) |
-| **Router Fragmentation**| Yes (Routers fragment packets) | **No** (Sender performs PMTU discovery) |
-| **Address Auto-Config** | DHCP or Static | SLAAC (Stateless) or DHCPv6 |
+| Feature                  | IPv4                           | IPv6                                     |
+| :----------------------- | :----------------------------- | :--------------------------------------- |
+| **Address Length**       | 32 Bits (4 Bytes)              | **128 Bits (16 Bytes)**                  |
+| **Format**               | Dotted Decimal (`192.168.1.1`) | Hexadecimal (`2001:db8::1`)              |
+| **Header Size**          | Variable (20 to 60 Bytes)      | **Fixed 40 Bytes**                       |
+| **Header Checksum**      | Yes (Recalculated every hop)   | **None** (Removed for faster processing) |
+| **Router Fragmentation** | Yes (Routers fragment packets) | **No** (Sender performs PMTU discovery)  |
+| **Address Auto-Config**  | DHCP or Static                 | SLAAC (Stateless) or DHCPv6              |
 
 ---
 
@@ -645,6 +672,7 @@ NAT translates private non-routable IP addresses to a public routable IP.
 ### 6. Quality of Service (QoS) & Traffic Management
 
 #### Key QoS Parameters
+
 1. **Bandwidth:** Maximum data rate capacity (bps).
 2. **Delay / Latency:** Time taken for packet to travel from source to destination.
 3. **Jitter:** Variation/Flakiness in packet arrival delay.
@@ -666,10 +694,10 @@ NAT translates private non-routable IP addresses to a public routable IP.
 
 #### Leaky Bucket vs. Token Bucket
 
-| Algorithm | Mechanism | Handles Bursty Traffic? | Output Rate |
-| :--- | :--- | :---: | :--- |
-| **Leaky Bucket** | Packets enter bucket; leak out at fixed rate. | No (Drops overflow) | **Strictly Constant** |
-| **Token Bucket** | Tokens accumulate at rate $r$; burst allowed if tokens exist.| **Yes** (Up to bucket capacity $B$) | Variable / Bursty allowed |
+| Algorithm        | Mechanism                                                     |       Handles Bursty Traffic?       | Output Rate               |
+| :--------------- | :------------------------------------------------------------ | :---------------------------------: | :------------------------ |
+| **Leaky Bucket** | Packets enter bucket; leak out at fixed rate.                 |         No (Drops overflow)         | **Strictly Constant**     |
+| **Token Bucket** | Tokens accumulate at rate $r$; burst allowed if tokens exist. | **Yes** (Up to bucket capacity $B$) | Variable / Bursty allowed |
 
 ---
 
@@ -691,6 +719,7 @@ NAT translates private non-routable IP addresses to a public routable IP.
 ```
 
 #### Longest Prefix Match (LPM)
+
 When a router receives a packet, it compares the destination IP against all entries in its forwarding table and chooses the entry with the **most specific (longest) subnet mask match**.
 
 ---
@@ -705,24 +734,27 @@ When a router receives a packet, it compares the destination IP against all entr
  (Local knowledge, Global scope)                  (Global knowledge, Local computation)
 ```
 
-| Parameter | Distance Vector (DV) | Link State (LS) |
-| :--- | :--- | :--- |
-| **Algorithm** | Bellman-Ford Algorithm | Dijkstra's Algorithm |
-| **Information Shared** | Routing Table metrics | Link State Advertisements (LSA) |
-| **Sharing Scope** | **Neighbors only** | **All nodes in entire area (Flooding)** |
-| **Convergence Speed** | Slow | **Fast** |
-| **Protocol Example** | **RIP** (Routing Information Protocol) | **OSPF** (Open Shortest Path First) |
-| **Routing Metric** | Hop Count (Max 15) | Cost ($\text{Bandwidth}^{-1}$) |
-| **Loop Problems** | Count-to-Infinity problem | No count-to-infinity loops |
+| Parameter              | Distance Vector (DV)                   | Link State (LS)                         |
+| :--------------------- | :------------------------------------- | :-------------------------------------- |
+| **Algorithm**          | Bellman-Ford Algorithm                 | Dijkstra's Algorithm                    |
+| **Information Shared** | Routing Table metrics                  | Link State Advertisements (LSA)         |
+| **Sharing Scope**      | **Neighbors only**                     | **All nodes in entire area (Flooding)** |
+| **Convergence Speed**  | Slow                                   | **Fast**                                |
+| **Protocol Example**   | **RIP** (Routing Information Protocol) | **OSPF** (Open Shortest Path First)     |
+| **Routing Metric**     | Hop Count (Max 15)                     | Cost ($\text{Bandwidth}^{-1}$)          |
+| **Loop Problems**      | Count-to-Infinity problem              | No count-to-infinity loops              |
 
 #### Count-to-Infinity Problem & Mitigations
+
 In Distance Vector networks, link failures can cause two routers to iteratively update metrics to infinity.
+
 - **Mitigations:**
   1. **Split Horizon:** Never advertise a route back out the same interface from which it was learned.
   2. **Poison Reverse:** Advertise a failed link back out the same interface with metric = $\infty$ (16 in RIP).
   3. **Triggered Updates:** Send immediate update when link status changes (don't wait for timer).
 
 #### Dijkstra Algorithm Step-by-Step Method
+
 1. Set distance $D(v) = \infty$ for all nodes except source $s$ where $D(s) = 0$.
 2. Maintain set of visited nodes $N'$. Initially $N' = \{s\}$.
 3. For current node $u$, update neighbors $v$:
@@ -730,6 +762,7 @@ In Distance Vector networks, link failures can cause two routers to iteratively 
 4. Choose unvisited node $w$ with smallest $D(w)$, add to $N'$, and repeat until all nodes visited.
 
 #### Border Gateway Protocol (BGP)
+
 - **Scope:** Exterior Gateway Protocol (EGP) used for routing between **Autonomous Systems (AS)** on the Internet.
 - **Transport:** Runs over **TCP Port 179**.
 - **Type:** Path-Vector Protocol (Advertises complete sequence of AS numbers to prevent loops).
@@ -751,9 +784,9 @@ In Distance Vector networks, link failures can cause two routers to iteratively 
 ```
 
 - **Switching Fabric Types:**
-  1. *Memory:* CPU copies packet between input and output buffers (Slowest).
-  2. *Bus:* Input ports transfer packets directly to output ports over a shared bus (Subject to bus contention).
-  3. *Crossbar Matrix:* Grid of $N \times N$ buses allowing multiple parallel transmissions.
+  1. _Memory:_ CPU copies packet between input and output buffers (Slowest).
+  2. _Bus:_ Input ports transfer packets directly to output ports over a shared bus (Subject to bus contention).
+  3. _Crossbar Matrix:_ Grid of $N \times N$ buses allowing multiple parallel transmissions.
 - **Head-of-Line (HOL) Blocking:** Occurs when a queued packet at an input port cannot be forwarded because the output port it needs is busy, thereby blocking all subsequent packets behind it in the same queue.
 
 ---
@@ -787,7 +820,9 @@ SDN decouples the network control logic from the underlying forwarding hardware.
 ## Module 6: Data Link Layer, Error Control & Media Access
 
 ### 1. Data Link Layer Sublayer Architecture
+
 The Data Link Layer is divided into two IEEE sublayers:
+
 1. **Logical Link Control (LLC - IEEE 802.2):** Interfaces with the network layer, handles multiplexing and optional flow/error control.
 2. **Media Access Control (MAC - IEEE 802.3/802.11):** Handles physical hardware addressing, framing, and medium access arbitration.
 
@@ -795,18 +830,20 @@ The Data Link Layer is divided into two IEEE sublayers:
 
 ### 2. Framing Techniques
 
-| Technique | Description | Vulnerability / Mechanism |
-| :--- | :--- | :--- |
-| **Character Count** | Header contains integer length of frame. | Single bit error in count desynchronizes all subsequent frames. |
-| **Byte Stuffing** | Uses `FLAG` byte (`0x7E`) to mark boundaries. | Escapes data bytes matching `FLAG` or `ESC` by prefixing with `ESC` (`0x1B`). |
-| **Bit Stuffing** | Uses `01111110` (6 ones) flag. | **Sender inserts a `0` after five consecutive `1`s** in data. Receiver strips it. |
+| Technique           | Description                                   | Vulnerability / Mechanism                                                         |
+| :------------------ | :-------------------------------------------- | :-------------------------------------------------------------------------------- |
+| **Character Count** | Header contains integer length of frame.      | Single bit error in count desynchronizes all subsequent frames.                   |
+| **Byte Stuffing**   | Uses `FLAG` byte (`0x7E`) to mark boundaries. | Escapes data bytes matching `FLAG` or `ESC` by prefixing with `ESC` (`0x1B`).     |
+| **Bit Stuffing**    | Uses `01111110` (6 ones) flag.                | **Sender inserts a `0` after five consecutive `1`s** in data. Receiver strips it. |
 
 ---
 
 ### 3. Error Detection & Correction
 
 #### Cyclic Redundancy Check (CRC)
+
 CRC uses modulo-2 binary division via a Generator Polynomial $G(x)$ of degree $r$.
+
 1. Append $r$ zeros to data polynomial $D(x)$.
 2. Divide $(D(x) \cdot 2^r)$ by $G(x)$ using XOR binary division.
 3. The $r$-bit remainder $R$ is appended to the data as the CRC checksum.
@@ -837,6 +874,7 @@ CRC uses modulo-2 binary division via a Generator Polynomial $G(x)$ of degree $r
 ```
 
 #### Hamming Code & Hamming Distance
+
 - **Hamming Distance ($d_{\min}$):** Minimum number of bit flips required to convert one valid codeword into another.
 - **Error Detection:** To detect $s$ single-bit errors:
   $$d_{\min} \ge s + 1$$
@@ -863,14 +901,15 @@ CRC uses modulo-2 binary division via a Generator Polynomial $G(x)$ of degree $r
 
 #### Detailed MAC Protocol Comparison
 
-| Protocol | Medium Access Logic | Collision Action | Maximum Efficiency |
-| :--- | :--- | :--- | :---: |
-| **Pure ALOHA** | Transmit immediately whenever frame is ready. | Abort on collision; wait random backoff. | **18.4%** ($\frac{1}{2e}$) |
-| **Slotted ALOHA** | Transmit only at designated time slot boundaries. | Retransmit in future slot. | **36.8%** ($\frac{1}{e}$) |
-| **CSMA/CD** | Listen before transmit; **Listen while transmitting**. | Transmit Jam signal; Binary Exponential Backoff. | Very High ($>90\%$) |
-| **CSMA/CA** | Listen before transmit; **Collision Avoidance via RTS/CTS**. | Wait DIFS/SIFS + Random Backoff timer. | High |
+| Protocol          | Medium Access Logic                                          | Collision Action                                 |     Maximum Efficiency     |
+| :---------------- | :----------------------------------------------------------- | :----------------------------------------------- | :------------------------: |
+| **Pure ALOHA**    | Transmit immediately whenever frame is ready.                | Abort on collision; wait random backoff.         | **18.4%** ($\frac{1}{2e}$) |
+| **Slotted ALOHA** | Transmit only at designated time slot boundaries.            | Retransmit in future slot.                       | **36.8%** ($\frac{1}{e}$)  |
+| **CSMA/CD**       | Listen before transmit; **Listen while transmitting**.       | Transmit Jam signal; Binary Exponential Backoff. |    Very High ($>90\%$)     |
+| **CSMA/CA**       | Listen before transmit; **Collision Avoidance via RTS/CTS**. | Wait DIFS/SIFS + Random Backoff timer.           |            High            |
 
 #### CSMA/CD Minimum Frame Size Formula
+
 To ensure sender detects collisions before it finishes transmitting a frame:
 $$T_{trans} \ge 2 \times T_{prop}$$
 $$\frac{L_{\min}}{\text{Bandwidth}} \ge 2 \times \frac{\text{Distance}}{\text{Velocity}}$$
@@ -923,14 +962,15 @@ DHCP dynamically assigns IP addresses, subnet masks, default gateways, and DNS s
 - **VLAN Concept:** Logically partitions a physical switch into multiple isolated broadcast domains.
 - **IEEE 802.1Q Header Tagging:** Inserts a **4-byte Tag** into the Ethernet frame. Contains **VLAN ID (12 bits = 4096 VLANs)**.
 - **Switch Port Types:**
-  - *Access Port:* Belongs to a single untagged VLAN (connects endpoints).
-  - *Trunk Port:* Carries multi-VLAN traffic across switches using 802.1Q tags.
+  - _Access Port:_ Belongs to a single untagged VLAN (connects endpoints).
+  - _Trunk Port:_ Carries multi-VLAN traffic across switches using 802.1Q tags.
 
 ---
 
 ### 4. Wireless LAN (IEEE 802.11 Wi-Fi)
 
 #### Architecture
+
 - **BSS (Basic Service Set):** 1 Access Point (AP) + connected wireless stations.
 - **ESS (Extended Service Set):** Multiple BSSs connected via a wired Distribution System (DS) allowing seamless roaming/handoff.
 
@@ -952,6 +992,7 @@ DHCP dynamically assigns IP addresses, subnet masks, default gateways, and DNS s
 ### 1. Physical Transmission & Theoretical Limits
 
 #### Guided vs. Unguided Media
+
 - **Guided (Wired):** Twisted Pair (UTP/STP Cat5e/Cat6), Coaxial Cable, Fiber Optic (Single-Mode: Laser long haul; Multi-Mode: LED short haul).
 - **Unguided (Wireless):** Radio waves (Omnidirectional), Microwaves (Line-of-sight directional), Infrared.
 
@@ -959,11 +1000,11 @@ DHCP dynamically assigns IP addresses, subnet masks, default gateways, and DNS s
 
 1. **Nyquist Bit Rate (Noiseless Channel):**
    $$\text{Bit Rate} = 2 \times B \times \log_2(L)$$
-   *(where $B$ = Bandwidth in Hz, $L$ = Number of signal levels)*
+   _(where $B$ = Bandwidth in Hz, $L$ = Number of signal levels)_
 
 2. **Shannon Capacity Theorem (Noisy Channel):**
    $$C = B \times \log_2(1 + \text{SNR})$$
-   *(where $C$ = Channel Capacity in bps, $\text{SNR} = \frac{\text{Signal Power}}{\text{Noise Power}}$)*
+   _(where $C$ = Channel Capacity in bps, $\text{SNR} = \frac{\text{Signal Power}}{\text{Noise Power}}$)_
    $$\text{SNR}_{\text{dB}} = 10 \log_{10}(\text{SNR})$$
 
 ---
@@ -971,11 +1012,13 @@ DHCP dynamically assigns IP addresses, subnet masks, default gateways, and DNS s
 ### 2. Network Security Foundations
 
 #### The CIA Triad
+
 - **Confidentiality:** Data readable only by authorized recipients (Achieved via Encryption).
 - **Integrity:** Data cannot be modified undetected during transit (Achieved via Hashes/Signatures).
 - **Availability:** Services remain operational for authorized users (Achieved via Redundancy/DDoS mitigations).
 
 #### Attack Classifications
+
 - **Passive Attacks:** Eavesdropping, Traffic Analysis (No content alteration; violates Confidentiality).
 - **Active Attacks:** Spoofing, Replay, Message Modification, Denial of Service (DoS/DDoS) (Violates Integrity/Availability).
 
@@ -989,12 +1032,12 @@ DHCP dynamically assigns IP addresses, subnet masks, default gateways, and DNS s
  [ Ciphertext ] -> [ Shared Key K ] -> [ Plaintext ] [ Ciphertext ] -> [ Private Key ] -> [ Plaintext ]
 ```
 
-| Parameter | Symmetric Cryptography | Asymmetric Cryptography |
-| :--- | :--- | :--- |
-| **Keys Used** | 1 Shared Secret Key | Key Pair (Public Key & Private Key) |
-| **Speed** | Extremely Fast (Hardware accelerated) | Slow (Computationally heavy math) |
-| **Key Distribution**| Hard (Requires secure key exchange) | Easy (Public key distributed freely) |
-| **Algorithms** | **AES** (128/256 bit), DES, 3DES, ChaCha20 | **RSA**, ECC, Diffie-Hellman, ECDHE |
+| Parameter            | Symmetric Cryptography                     | Asymmetric Cryptography              |
+| :------------------- | :----------------------------------------- | :----------------------------------- |
+| **Keys Used**        | 1 Shared Secret Key                        | Key Pair (Public Key & Private Key)  |
+| **Speed**            | Extremely Fast (Hardware accelerated)      | Slow (Computationally heavy math)    |
+| **Key Distribution** | Hard (Requires secure key exchange)        | Easy (Public key distributed freely) |
+| **Algorithms**       | **AES** (128/256 bit), DES, 3DES, ChaCha20 | **RSA**, ECC, Diffie-Hellman, ECDHE  |
 
 > [!NOTE]
 > **ECDHE (Elliptic Curve Diffie-Hellman Ephemeral):**
@@ -1032,17 +1075,20 @@ DHCP dynamically assigns IP addresses, subnet masks, default gateways, and DNS s
 ### 6. Firewalls & IPSec
 
 #### Firewall Generations
+
 1. **Packet-Filtering Firewall (L3/L4):** Inspects IP headers and Port numbers against ACL rules.
 2. **Stateful Inspection Firewall (L3-L5):** Maintains a connection state table tracking active TCP streams.
 3. **Application Gateway / Proxy Firewall (L7):** Deep packet inspection of HTTP/DNS application payloads.
 
 #### IPSec (IP Security) Framework
+
 Operates at the **Network Layer (Layer 3)** to secure IP traffic.
+
 - **Protocols:**
   - **AH (Authentication Header):** Provides Data Integrity and Authentication; **No Encryption**.
   - **ESP (Encapsulating Security Payload):** Provides Data Integrity, Authentication, AND **Confidentiality (Encryption)**.
 - **Modes:**
-  - *Transport Mode:* Encrypts payload only; leaves original IP header visible (Host-to-Host).
-  - *Tunnel Mode:* Encrypts **entire original IP packet** and prepends a new outer IP header (Site-to-Site VPN).
+  - _Transport Mode:_ Encrypts payload only; leaves original IP header visible (Host-to-Host).
+  - _Tunnel Mode:_ Encrypts **entire original IP packet** and prepends a new outer IP header (Site-to-Site VPN).
 
 ---

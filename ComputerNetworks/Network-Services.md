@@ -12,6 +12,22 @@ Distributes traffic across multiple servers.
 
 ### Types
 
+```mermaid
+flowchart TD
+    Client["👥 Clients"] --> LB["⚖️ Load Balancer"]
+
+    subgraph L4["Layer 4 (Transport: IP + Port)"]
+        LB -->|"TCP / UDP Packet Forwarding"| AppS1["🖥️ Backend Server 1"]
+        LB -->|"TCP / UDP Packet Forwarding"| AppS2["🖥️ Backend Server 2"]
+    end
+
+    subgraph L7["Layer 7 (Application: Content-Aware)"]
+        LB -->|"/api/* (JSON)"| APISrv["🚀 API Microservice"]
+        LB -->|"/static/* (Images/CSS)"| StaticSrv["📦 Static CDN / NGINX"]
+        LB -->|"/video/*"| VideoSrv["🎥 Streaming Cluster"]
+    end
+```
+
 | Type             | Description                                |
 | :--------------- | :----------------------------------------- |
 | L4 Load Balancer | Operates at Transport Layer (TCP/UDP)      |
@@ -29,6 +45,28 @@ Distributes traffic across multiple servers.
 
 CDN = Content Delivery Network
 Stores website files in multiple locations worldwide.
+
+```mermaid
+flowchart LR
+    subgraph Users["🌍 Global Users"]
+        U_US["👤 User (USA)"]
+        U_EU["👤 User (Europe)"]
+        U_IN["👤 User (India)"]
+    end
+
+    subgraph CDN_Edge["⚡ CDN Edge Servers (PoPs)"]
+        Edge_US["📍 Edge US (Cache Hit ⚡ 10ms)"]
+        Edge_EU["📍 Edge EU (Cache Hit ⚡ 12ms)"]
+        Edge_IN["📍 Edge IN (Cache Miss ⏳ 150ms)"]
+    end
+
+    Origin["🏢 Origin Web Server (AWS us-east-1)"]
+
+    U_US --> Edge_US
+    U_EU --> Edge_EU
+    U_IN --> Edge_IN
+    Edge_IN -.->|"Fetch & Cache"| Origin
+```
 
 ### CDN Benefits
 

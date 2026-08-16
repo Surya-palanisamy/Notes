@@ -41,13 +41,28 @@ The server never says "remember the last user from Request 1" - each request is 
 ## 1. Client–Server
 
 UI and backend are separate and can be developed independently.
-**Example:**
 
-```
-Client (Web App)        →  API Server
-Angular App            →  Node.js Backend
-React App              →  Python Django
-Mobile App             →  Java Spring Boot
+```mermaid
+flowchart LR
+    subgraph Clients["📱 Heterogeneous Clients"]
+        React["⚛️ React Web App"]
+        Mobile["📱 iOS / Android App"]
+        Desktop["💻 Desktop Client"]
+    end
+
+    subgraph REST_API["🌐 RESTful HTTP API"]
+        GET["GET /api/users (Read)"]
+        POST["POST /api/users (Create)"]
+        PUT["PUT /api/users/:id (Update)"]
+        DELETE["DELETE /api/users/:id (Delete)"]
+    end
+
+    subgraph DataStore["🗄️ Database"]
+        DB["💾 Persistent Storage"]
+    end
+
+    Clients <==>|"JSON over HTTPS"| REST_API
+    REST_API <==> DataStore
 ```
 
 Benefits: Frontend team can work independently from backend team.

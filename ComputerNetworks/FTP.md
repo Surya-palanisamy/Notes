@@ -4,12 +4,29 @@
 
 FTP (File Transfer Protocol) is used to transfer files between a client and server over a network.
 
-## 2. Port Numbers
+## 2. Port Numbers & Dual-Channel Model
 
-| Mode        | Port |
-| :---------- | :--- |
-| FTP Control | 21   |
-| FTP Data    | 20   |
+```mermaid
+sequenceDiagram
+    participant Client as 💻 FTP Client
+    participant Server as 🖥️ FTP Server
+
+    Note over Client,Server: 1. Control Connection (Commands / Auth)
+    Client->>Server: TCP Port 21 (USER, PASS, LIST, CWD)
+    Server-->>Client: 200 OK / Responses
+
+    Note over Client,Server: 2. Data Connection (File Transfers / Directory Listing)
+    alt Active Mode
+        Server->>Client: Server connects from Port 20 → Client Port
+    else Passive Mode (PASV)
+        Client->>Server: Client connects to Server Random High Port (e.g., 50000)
+    end
+```
+
+| Mode        | Port | Purpose |
+| :---------- | :--- | :------ |
+| FTP Control | 21   | Commands, authentication, directory navigation |
+| FTP Data    | 20   | Actual file data stream (Active mode) |
 
 ---
 

@@ -122,23 +122,38 @@ Yes! In real DevOps pipelines, they are commonly used together.
 
 #### 🔥 Real-World Workflow Example
 
-1. **Terraform**
+```mermaid
+flowchart LR
+    subgraph Step1["1. Provision Infrastructure"]
+        TF["🧱 Terraform"] --> Cloud["☁️ Cloud Provider (AWS / GCP)<br/>• VPC & Subnets<br/>• EC2 Instances<br/>• Managed K8s (EKS)"]
+    end
 
+    subgraph Step2["2. Configure & Bootstrap"]
+        AN["📜 Ansible"] --> Conf["⚙️ System Configuration<br/>• Install Docker / packages<br/>• Harden security / SSH<br/>• Setup storage & users"]
+    end
+
+    subgraph Step3["3. Deploy & Orchestrate"]
+        K8S["☸️ Kubernetes"] --> Run["🚀 Workload Orchestration<br/>• Deploy Microservices<br/>• Auto-scaling (HPA)<br/>• Self-healing & Rollouts"]
+    end
+
+    Step1 ==> Step2 ==> Step3
+```
+
+1. **Terraform**
 - Creates AWS EC2
 - Creates VPC
 - Sets networking
 
 2. **Ansible**
-
 - Installs software
 - Configures servers
 - Prepares environment
 
-3.  **Kubernetes**
-
+3. **Kubernetes**
 - Deploys applications
 - Manages scaling & reliability
-  They are **teammates**, not competitors.
+
+> They are **teammates**, not competitors.
 
 ---
 

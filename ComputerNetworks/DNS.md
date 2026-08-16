@@ -13,10 +13,29 @@ Without DNS we would need to remember IP addresses for every website.
 
 ## 1. How DNS Works
 
+```mermaid
+sequenceDiagram
+    participant B as 🌐 Client Browser
+    participant R as 📡 ISP / Recursive Resolver
+    participant Root as 🌲 Root Server (.)
+    participant TLD as 🏛️ TLD Server (.com)
+    participant Auth as 🏢 Authoritative DNS (google.com)
+
+    B->>R: 1. Where is google.com?
+    R->>Root: 2. Ask Root server
+    Root-->>R: 3. Refer to .com TLD server
+    R->>TLD: 4. Ask .com TLD server
+    TLD-->>R: 5. Refer to google.com Auth server
+    R->>Auth: 6. Ask Authoritative server
+    Auth-->>R: 7. Returns IP: 142.250.183.14
+    R-->>B: 8. Returns IP & Caches result
+    Note over B: 9. Connects directly to 142.250.183.14:443
+```
+
 1. You type `google.com` in your browser
-2. Browser checks local cache
-3. If not found, asks DNS resolver
-4. DNS resolver queries root servers → TLD servers → Authoritative servers
+2. Browser checks local cache (Browser $\to$ OS $\to$ Router)
+3. If not found, asks recursive DNS resolver
+4. DNS resolver queries root servers $\to$ TLD servers $\to$ Authoritative servers
 5. IP address is returned
 6. Browser connects to the IP
 

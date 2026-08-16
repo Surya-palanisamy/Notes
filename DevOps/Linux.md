@@ -43,18 +43,19 @@ cd ~                   # Go to home directory
 
 ## Important Directories
 
-```
-/  (Root directory — everything starts here)
-├── /home         # User home directories (e.g., /home/john)
-├── /etc          # System-wide configuration files
-├── /var          # Variable data (logs, cache, databases, mail)
-│   └── /var/log  # System and application log files
-├── /usr          # User programs and read-only utilities
-├── /opt          # Optional / third-party software packages
-├── /tmp          # Temporary files (usually cleared on reboot)
-├── /dev          # Device files (hard drives, USB, etc.)
-├── /proc         # Virtual filesystem for process & system info
-└── /sys          # Kernel and hardware information (sysfs)
+```mermaid
+flowchart TD
+    Root["📁 / (Root)"]
+    Root --> Home["📁 /home (User home directories)"]
+    Root --> Etc["📁 /etc (System configuration)"]
+    Root --> Var["📁 /var (Logs, cache, variable data)"]
+    Var --> VarLog["📁 /var/log (System & app logs)"]
+    Root --> Usr["📁 /usr (User binaries & libraries)"]
+    Root --> Opt["📁 /opt (Third-party software)"]
+    Root --> Tmp["📁 /tmp (Temporary files)"]
+    Root --> Dev["📁 /dev (Device nodes)"]
+    Root --> Proc["📁 /proc (Virtual process info)"]
+    Root --> Sys["📁 /sys (Kernel & hardware sysfs)"]
 ```
 
 ## Disk Usage

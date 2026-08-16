@@ -52,6 +52,21 @@
 ---
 
 ### Encryption Flow
+ 
+```mermaid
+sequenceDiagram
+    participant Client as 💻 Browser (Client)
+    participant Server as 🖥️ Web Server (TLS)
+
+    Note over Client,Server: 🔒 TLS 1.3 Handshake (1-RTT)
+    Client->>Server: 1. ClientHello (TLS Version, Supported Ciphers, Client Random, Key Share)
+    Server->>Client: 2. ServerHello (Selected Cipher, Server Random, Key Share)
+    Server->>Client: 3. Server Certificate (Public Key + Signed by CA)
+    Server->>Client: 4. Server Finished (Encrypted Handshake Complete)
+    Client->>Server: 5. Client Finished
+    Note over Client,Server: ⚡ Symmetric Session Keys Established (AES-GCM-256)
+    Client<<-->>Server: 🔐 Encrypted Application Data (HTTP/2 / HTTP/3 over TLS)
+```
 
 **Sender:** Encrypts with **Public Key**  
 **Receiver:** Decrypts with **Private Key**

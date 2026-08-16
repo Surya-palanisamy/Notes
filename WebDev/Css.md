@@ -18,11 +18,39 @@ CSS selectors are used to "find" (or select) the HTML elements you want to style
 
 - Class Selector
 
-```
+```css
 selector {
-  property1: value1; # Declaration Block
+  property1: value1; /* Declaration Block */
   property2: value2;
 }
+```
+
+## CSS Box Model
+
+```mermaid
+flowchart TD
+    subgraph Margin["Margin (Outer Spacing)"]
+        subgraph Border["Border (Visible boundary)"]
+            subgraph Padding["Padding (Inner Spacing)"]
+                subgraph Content["Content (Text / Image / Children)"]
+                    Text["📦 Width × Height"]
+                end
+            end
+        end
+    end
+```
+
+## CSS Specificity Hierarchy
+
+```mermaid
+flowchart TD
+    Inline["1. Inline Styles <code>style='...'</code> (1000 pts)"]
+    IDs["2. IDs <code>#header</code> (100 pts)"]
+    Classes["3. Classes, Attributes & Pseudo-classes <code>.btn, [type='text'], :hover</code> (10 pts)"]
+    Elements["4. Elements & Pseudo-elements <code>div, p, ::before</code> (1 pt)"]
+    Universal["5. Universal Selector <code>*</code> (0 pts)"]
+
+    Inline --> IDs --> Classes --> Elements --> Universal
 ```
 
 ## CSS Text Properties

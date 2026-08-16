@@ -12,6 +12,22 @@
 - Infrastructure automation
   > Uses **YAML Playbooks** + works over **SSH**.
 
+```mermaid
+flowchart LR
+    subgraph ControlNode["💻 Ansible Control Node"]
+        direction TB
+        Inv["📋 Inventory File<br/>(hosts.ini)"]
+        PB["📜 Playbooks / Roles<br/>(site.yml)"]
+        Eng["⚙️ Ansible Engine"]
+        Inv --> Eng
+        PB --> Eng
+    end
+
+    Eng -->|"SSH (Port 22) / WinRM<br/>(Push Mode - Agentless)"| Node1["🖥️ Web Server 1<br/>(192.168.1.10)"]
+    Eng -->|"SSH (Port 22)"| Node2["🖥️ Web Server 2<br/>(192.168.1.11)"]
+    Eng -->|"SSH (Port 22)"| Node3["🗄️ Database Server<br/>(192.168.1.20)"]
+```
+
 ---
 
 ## 🧾 Check Installation

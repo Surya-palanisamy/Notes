@@ -417,6 +417,18 @@ app.listen(3000);
 
 ## 14. Middleware Example
 
+```mermaid
+flowchart LR
+    Req["🌐 Incoming HTTP Request"] --> M1["🛡️ CORS / Helmet"]
+    M1 -->|"next()"| M2["📝 BodyParser / Morgan"]
+    M2 -->|"next()"| M3["🔑 Auth / JWT Middleware"]
+    M3 -->|"next()"| Handler["🚀 Route Controller (app.get/post)"]
+    Handler --> Res["📤 HTTP Response (res.json / res.send)"]
+
+    M3 -.->|"Error: 401 Unauthorized"| Err["⚠️ Error Handler (err, req, res, next)"]
+    Err -.-> Res
+```
+
 ```js
 function logOriginalUrl(req, res, next) {
   console.log("URL:", req.originalUrl);
