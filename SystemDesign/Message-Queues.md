@@ -2,8 +2,6 @@
 
 Message queues enable **asynchronous, non-blocking communication** between distributed services. They decouple producers (services that send messages) from consumers (services that process messages).
 
-![Message Queue](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/message-queue.png)
-
 ---
 
 ## 1. Synchronous vs Asynchronous Communication
@@ -48,7 +46,6 @@ flowchart TD
 
 Kafka is an append-only distributed commit log optimized for ultra-high throughput event streaming.
 
-![Kafka Architecture](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/kafka.png)
 
 ```mermaid
 flowchart TD

@@ -2,8 +2,6 @@
 
 Microservices architecture structures an application as a distributed collection of loosely coupled, independently deployable services organized around specific business domains.
 
-![Microservices](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/microservices.png)
-
 ---
 
 ## 1. API Gateway Pattern

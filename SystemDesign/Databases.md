@@ -2,8 +2,6 @@
 
 Databases are the core persistence layer of every application. Choosing the right database paradigm directly determines your system's scalability, consistency guarantees, and query performance.
 
-![Database Types](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/database-types.png)
-
 ---
 
 ## 1. SQL (Relational Databases)

@@ -2,7 +2,6 @@
 
 System Design is the process of defining the architecture, components, modules, interfaces, and data flow of a system to satisfy specified business and technical requirements. It focuses on engineering software systems that are **scalable**, **reliable**, **available**, and **maintainable**.
 
-![System Design Overview](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/system-design.png)
 
 ---
 

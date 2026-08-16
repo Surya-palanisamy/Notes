@@ -2,7 +2,6 @@
 
 A distributed system is a collection of autonomous computing entities (nodes) communicating over a network that coordinates actions to appear to the end-user as a single coherent system.
 
-![Distributed System](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/distributed-system.png)
 
 ---
 

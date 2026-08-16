@@ -2,8 +2,6 @@
 
 A Load Balancer (LB) distributes incoming network traffic evenly across multiple backend servers to maximize throughput, minimize latency, optimize resource utilization, and eliminate single points of failure.
 
-![Load Balancer](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/load-balancer.png)
-
 ---
 
 ## 1. Why Use Load Balancers?

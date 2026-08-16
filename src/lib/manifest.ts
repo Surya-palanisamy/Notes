@@ -172,6 +172,7 @@ export function getManifest(): ManifestRoot {
         name: "Tools",
         children: [
           { name: "README", path: "Tools/README.md" },
+          { name: "CURL-Wget", path: "Tools/CURL-Wget.md" },
           { name: "Git-Github", path: "Tools/Git-Github.md" },
           { name: "Markdown", path: "Tools/Markdown.md" },
           { name: "Neovim", path: "Tools/Neovim.md" },
@@ -231,10 +232,6 @@ export function getManifest(): ManifestRoot {
           { name: "Security", path: "SystemDesign/Security.md" },
           { name: "Observability", path: "SystemDesign/Observability.md" },
           { name: "RateLimiting", path: "SystemDesign/RateLimiting.md" },
-          {
-            name: "Interview-Framework",
-            path: "SystemDesign/Interview-Framework.md",
-          },
         ],
       },
     ],

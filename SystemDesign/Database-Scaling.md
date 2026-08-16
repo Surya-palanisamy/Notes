@@ -8,7 +8,6 @@ As systems scale from thousands to millions of users, a single database instance
 
 Replication distributes copies of database data across multiple server instances.
 
-![Database Replication](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/replication.png)
 
 ### Primary-Replica (Master-Slave) Architecture:
 
@@ -36,7 +35,6 @@ flowchart TB
 
 Sharding splits huge datasets across multiple independent database nodes according to a **Shard Key**.
 
-![Sharding](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/sharding.png)
 
 ### Common Sharding Strategies:
 
@@ -58,8 +56,6 @@ Sharding splits huge datasets across multiple independent database nodes accordi
 ## 3. CAP Theorem
 
 The CAP theorem (Brewer's Theorem) states that a distributed data store can guarantee at most **two out of three** properties in the event of a network failure.
-
-![CAP Theorem](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/cap-theorem.png)
 
 | Property | Core Guarantee |
 | --- | --- |

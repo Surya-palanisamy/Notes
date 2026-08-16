@@ -2,28 +2,26 @@
 
 System Design is the process of defining the architecture, components, modules, interfaces, and data flow of a system to satisfy specified requirements. It focuses on making software that is **scalable**, **reliable**, **available**, and **maintainable**.
 
-
 ---
 
 **Example: Designing Instagram at Scale**
 
-```
-User Request
-     ↓
-   DNS → Resolves domain to IP
-     ↓
-   CDN → Serves static assets (images, CSS, JS)
-     ↓
- Load Balancer → Distributes traffic across servers
-     ↓
- API Gateway → Routes, auth, rate limiting
-     ↓
- ┌─────────────────┬──────────────────┬───────────────────┐
- ↓                 ↓                  ↓                   ↓
-Auth Service    Feed Service     Upload Service     Notification
-     ↓                 ↓                  ↓                   ↓
-  User DB         Feed Cache        Object Store       Message Queue
- (PostgreSQL)      (Redis)            (S3)              (Kafka)
+```mermaid
+flowchart TD
+    User["User Request"] --> DNS["DNS<br/>(Resolves domain to IP)"]
+    DNS --> CDN["CDN<br/>(Serves static assets: images, CSS, JS)"]
+    CDN --> LB["Load Balancer<br/>(Distributes traffic across servers)"]
+    LB --> APIGW["API Gateway<br/>(Routes, auth, rate limiting)"]
+    
+    APIGW --> Auth["Auth Service"]
+    APIGW --> Feed["Feed Service"]
+    APIGW --> Upload["Upload Service"]
+    APIGW --> Notif["Notification Service"]
+    
+    Auth --> UserDB[("User DB<br/>(PostgreSQL)")]
+    Feed --> FeedCache[("Feed Cache<br/>(Redis)")]
+    Upload --> ObjStore[("Object Store<br/>(S3)")]
+    Notif --> MQ["Message Queue<br/>(Kafka)"]
 ```
 
 ---
@@ -102,7 +100,6 @@ HTTP (HyperText Transfer Protocol) is the foundation of data communication on th
 
 ## 1.3 TCP vs UDP
 
-![TCP vs UDP](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/tcp-vs-udp.png)
 
 | Feature          | TCP                                           | UDP                                |
 | ---------------- | --------------------------------------------- | ---------------------------------- |
@@ -115,16 +112,15 @@ HTTP (HyperText Transfer Protocol) is the foundation of data communication on th
 
 **TCP Three-Way Handshake:**
 
-```
-Client                    Server
-  |                         |
-  |---- SYN (seq=100) ----->|
-  |                         |
-  |<-- SYN-ACK (ack=101) --|
-  |                         |
-  |---- ACK (ack=301) ----->|
-  |                         |
-  |   Connection Established |
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client
+    actor Server
+    Client->>Server: SYN (seq=100)
+    Server-->>Client: SYN-ACK (seq=300, ack=101)
+    Client->>Server: ACK (ack=301)
+    Note over Client,Server: Connection Established
 ```
 
 ---
@@ -133,20 +129,19 @@ Client                    Server
 
 DNS is the "phonebook of the internet" — it translates human-readable domain names to IP addresses.
 
-![DNS Resolution](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/dns.png)
+
 
 **DNS Resolution Process:**
 
-```
-Browser Cache → OS Cache → Router Cache → ISP DNS Resolver
-                                                ↓
-                                          Root DNS Server (.com, .org, .net)
-                                                ↓
-                                          TLD DNS Server (.com)
-                                                ↓
-                                      Authoritative DNS Server (google.com)
-                                                ↓
-                                          IP: 142.250.183.14
+```mermaid
+flowchart TD
+    BC["Browser Cache"] --> OC["OS Cache"]
+    OC --> RC["Router Cache"]
+    RC --> ISP["ISP DNS Resolver"]
+    ISP --> Root["Root DNS Server (.com, .org, .net)"]
+    Root --> TLD["TLD DNS Server (.com)"]
+    TLD --> Auth["Authoritative DNS Server (google.com)"]
+    Auth --> IP["IP: 142.250.183.14"]
 ```
 
 **DNS Record Types:**
@@ -191,9 +186,24 @@ DELETE /api/users/123      → Delete user 123
 
 WebSockets provide **full-duplex, persistent connections** between client and server.
 
-```
-HTTP:       Client ──request──> Server ──response──> Client (closes)
-WebSocket:  Client <══════════════════════════════> Server (persistent)
+```mermaid
+sequenceDiagram
+    box "HTTP (Request-Response)"
+    participant C1 as Client
+    participant S1 as Server
+    end
+    C1->>S1: HTTP Request
+    S1-->>C1: HTTP Response (Connection closes)
+
+    box "WebSocket (Persistent Bidirectional)"
+    participant C2 as Client
+    participant S2 as Server
+    end
+    C2->>S2: HTTP Handshake (Upgrade)
+    S2-->>C2: 101 Switching Protocols
+    Note over C2,S2: Persistent Bi-directional Connection
+    C2->>S2: Bi-directional Message
+    S2->>C2: Bi-directional Message
 ```
 
 | Feature        | HTTP Polling    | Long Polling    | SSE             | WebSocket     |
@@ -235,24 +245,15 @@ WebSocket:  Client <════════════════════
 
 The client-server model is the backbone of virtually every web application.
 
-![Client Server Model](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/client-server.png)
-
 ---
 
 ## 2.1 How It Works
 
-```
-┌──────────┐         HTTP Request         ┌──────────┐
-│          │ ──────────────────────────>  │          │
-│  Client  │                              │  Server  │
-│ (Browser)│ <──────────────────────────  │  (API)   │
-│          │         HTTP Response        │          │
-└──────────┘                              └──────────┘
-                                               │
-                                               ↓
-                                          ┌──────────┐
-                                          │ Database │
-                                          └──────────┘
+```mermaid
+flowchart LR
+    Client["Client (Browser/Mobile)"] -- "HTTP Request" --> Server["Server (API)"]
+    Server -- "HTTP Response" --> Client
+    Server <--> DB[("Database")]
 ```
 
 - **Client**: Makes requests (browser, mobile app, another server)
@@ -276,8 +277,7 @@ The client-server model is the backbone of virtually every web application.
 ---
 
 ## 2.3 Vertical vs Horizontal Scaling
-
-![Scaling](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/scaling.png)
+)
 
 | Aspect         | Vertical Scaling (Scale Up)          | Horizontal Scaling (Scale Out)             |
 | -------------- | ------------------------------------ | ------------------------------------------ |
@@ -294,7 +294,7 @@ The client-server model is the backbone of virtually every web application.
 
 ## 2.4 Monolith vs Microservices
 
-![Monolith vs Microservices](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/monolith-vs-microservices.png)
+
 
 | Aspect         | Monolith                   | Microservices                              |
 | -------------- | -------------------------- | ------------------------------------------ |
@@ -317,7 +317,6 @@ The client-server model is the backbone of virtually every web application.
 
 Databases are the heart of any system. Choosing the right database is one of the most critical design decisions.
 
-![Database Types](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/database-types.png)
 
 ---
 
@@ -416,21 +415,25 @@ As your application grows, a single database becomes a bottleneck. Database scal
 
 Replication creates copies of your database across multiple servers.
 
-![Database Replication](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/replication.png)
 
 **Primary-Replica Architecture:**
 
-```
-                    Writes
-Application ──────────────────> Primary DB
-     │                              │
-     │                     Replicates data
-     │                    ┌─────────┼─────────┐
-     │                    ↓         ↓         ↓
-     │              Replica 1   Replica 2   Replica 3
-     │                    ↑         ↑         ↑
-     └────────────────────┴─────────┴─────────┘
-                        Reads
+```mermaid
+flowchart TD
+    App["Application"]
+    Primary[("Primary DB")]
+    Rep1[("Replica 1")]
+    Rep2[("Replica 2")]
+    Rep3[("Replica 3")]
+
+    App -- "Writes" --> Primary
+    Primary -- "Replicates data" --> Rep1
+    Primary -- "Replicates data" --> Rep2
+    Primary -- "Replicates data" --> Rep3
+    
+    App -- "Reads" --> Rep1
+    App -- "Reads" --> Rep2
+    App -- "Reads" --> Rep3
 ```
 
 | Aspect               | Single DB               | Primary-Replica             |
@@ -446,7 +449,7 @@ Application ──────────────────> Primary DB
 
 Sharding splits data across multiple databases based on a **shard key**.
 
-![Sharding](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/sharding.png)
+
 
 **Example: Sharding users by user_id**
 
@@ -483,7 +486,6 @@ User ID 6  → Shard 2
 
 The CAP theorem states that a distributed system can guarantee only **two out of three** properties simultaneously.
 
-![CAP Theorem](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/cap-theorem.png)
 
 | Property                    | Meaning                                                    |
 | --------------------------- | ---------------------------------------------------------- |
@@ -514,8 +516,7 @@ The CAP theorem states that a distributed system can guarantee only **two out of
 # 5. Caching ⚡
 
 Caching stores frequently accessed data in fast storage (memory) to reduce latency and database load.
-
-![Caching](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/caching.png)
+)
 
 > _"There are only two hard things in Computer Science: cache invalidation and naming things." — Phil Karlton_
 
@@ -543,14 +544,14 @@ Caching stores frequently accessed data in fast storage (memory) to reduce laten
 
 **Cache-Aside Pattern (Most Common):**
 
-```
-1. App receives request
-2. Check cache for data
-   ├── Cache HIT → Return cached data ✅
-   └── Cache MISS
-       ├── Query database
-       ├── Store result in cache (with TTL)
-       └── Return data
+```mermaid
+flowchart TD
+    Req["1. App receives request"] --> Check["2. Check Cache for data"]
+    Check --> Hit{"Cache HIT?"}
+    Hit -- "Yes (HIT)" --> ReturnHit["Return cached data ✅"]
+    Hit -- "No (MISS)" --> QueryDB["3. Query Database"]
+    QueryDB --> StoreCache["4. Store result in Cache (with TTL)"]
+    StoreCache --> ReturnData["5. Return data to client"]
 ```
 
 ---
@@ -618,19 +619,25 @@ When the cache is full, which items do we remove?
 
 A load balancer distributes incoming traffic across multiple servers to ensure no single server is overwhelmed.
 
-![Load Balancer](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/load-balancer.png)
 
 ---
 
 ## 6.1 Why Load Balancers?
 
-```
-Without Load Balancer:                 With Load Balancer:
+```mermaid
+flowchart LR
+    subgraph Without_LB["Without Load Balancer"]
+        direction TB
+        Users1["Users"] --> SingleServer["Single Server<br/>(Overloaded / SPOF ❌)"]
+    end
 
-Users ──→ Single Server               Users ──→ Load Balancer
-          (overloaded!)                         ├──→ Server 1 (30%)
-          (single point of failure)             ├──→ Server 2 (35%)
-                                                └──→ Server 3 (35%)
+    subgraph With_LB["With Load Balancer"]
+        direction TB
+        Users2["Users"] --> LB["Load Balancer"]
+        LB --> S1["Server 1 (30%)"]
+        LB --> S2["Server 2 (35%)"]
+        LB --> S3["Server 3 (35%)"]
+    end
 ```
 
 **Benefits:**
@@ -672,10 +679,20 @@ Users ──→ Single Server               Users ──→ Load Balancer
 
 Load balancers continuously check server health:
 
-```
-Load Balancer ──→ GET /health ──→ Server 1: 200 OK ✅
-                                  Server 2: 200 OK ✅
-                                  Server 3: Timeout  ❌ (removed from pool)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant LB as Load Balancer
+    participant S1 as Server 1
+    participant S2 as Server 2
+    participant S3 as Server 3
+
+    LB->>S1: GET /health
+    S1-->>LB: 200 OK ✅
+    LB->>S2: GET /health
+    S2-->>LB: 200 OK ✅
+    LB->>S3: GET /health
+    S3--xLB: Timeout ❌ (Removed from pool)
 ```
 
 **Health check types:**
@@ -702,29 +719,28 @@ Load Balancer ──→ GET /health ──→ Server 1: 200 OK ✅
 # 7. Message Queues & Event-Driven Systems
 
 Message queues enable **asynchronous communication** between services, decoupling producers from consumers.
-
-![Message Queue](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/message-queue.png)
-
 ---
 
 ## 7.1 Why Message Queues?
 
-**Without a queue (synchronous):**
+**Without a queue (synchronous) vs With a queue (asynchronous):**
 
-```
-User → API → Send Email → Send SMS → Update Analytics → Response
-                    Total: 2000ms (all sequential)
-```
+```mermaid
+flowchart TD
+    subgraph Sync["Without Queue (Synchronous — Total: ~2000ms)"]
+        direction LR
+        U1["User"] --> API1["API"] --> M1["Send Email"] --> M2["Send SMS"] --> M3["Update Analytics"] --> R1["Response (Slow)"]
+    end
 
-**With a queue (asynchronous):**
-
-```
-User → API → Publish to Queue → Response (50ms!)
-                    ↓
-            ┌───────────────────┐
-            ↓         ↓         ↓
-        Send Email  Send SMS  Analytics
-        (Worker 1)  (Worker 2) (Worker 3)
+    subgraph Async["With Message Queue (Asynchronous — 50ms Response)"]
+        direction TB
+        U2["User"] --> API2["API"]
+        API2 -- "Publish message" --> MQ["Message Queue"]
+        API2 -- "Response (50ms!) ✅" --> U2
+        MQ --> W1["Send Email (Worker 1)"]
+        MQ --> W2["Send SMS (Worker 2)"]
+        MQ --> W3["Analytics (Worker 3)"]
+    end
 ```
 
 ---
@@ -747,30 +763,28 @@ User → API → Publish to Queue → Response (50ms!)
 
 Kafka is a distributed event streaming platform designed for high-throughput, fault-tolerant messaging.
 
-![Kafka Architecture](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/kafka.png)
 
 **Kafka Architecture:**
 
-```
-Producers ──→ Kafka Cluster
-              ┌─────────────────────────────┐
-              │ Topic: "orders"              │
-              │ ┌─────────┐ ┌─────────┐     │
-              │ │ Part. 0 │ │ Part. 1 │     │
-              │ │ msg1    │ │ msg2    │     │
-              │ │ msg3    │ │ msg4    │     │
-              │ └─────────┘ └─────────┘     │
-              │                              │
-              │ Broker 1    Broker 2         │
-              └─────────────────────────────┘
-                              │
-                    ┌─────────┼──────────┐
-                    ↓         ↓          ↓
-              Consumer 1  Consumer 2  Consumer 3
-              (Group A)   (Group A)   (Group B)
+```mermaid
+flowchart TD
+    P1["Producers"] --> Kafka
+
+    subgraph Kafka["Kafka Cluster (Broker 1, Broker 2)"]
+        subgraph Topic["Topic: orders"]
+            Part0["Part. 0<br/>msg1, msg3"]
+            Part1["Part. 1<br/>msg2, msg4"]
+        end
+    end
+
+    Part0 --> C1["Consumer 1 (Group A)"]
+    Part1 --> C2["Consumer 2 (Group A)"]
+    Part0 --> C3["Consumer 3 (Group B)"]
+    Part1 --> C3
 ```
 
 **Why Kafka?**
+
 
 | Feature         | Value                          |
 | --------------- | ------------------------------ |
@@ -795,10 +809,11 @@ Producers ──→ Kafka Cluster
 
 When a message fails processing after max retries, it goes to a Dead Letter Queue for investigation.
 
-```
-Main Queue ──→ Consumer (fails 3x) ──→ Dead Letter Queue
-                                           │
-                                    Manual review / alerting
+```mermaid
+flowchart LR
+    MQ["Main Queue"] --> Consumer["Consumer (Fails 3x)"]
+    Consumer --> DLQ["Dead Letter Queue"]
+    DLQ --> Review["Manual review / alerting"]
 ```
 
 ---
@@ -806,8 +821,6 @@ Main Queue ──→ Consumer (fails 3x) ──→ Dead Letter Queue
 # 8. Distributed Systems
 
 A distributed system is a collection of independent computers that appear to the user as a single coherent system.
-
-![Distributed System](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/distributed-system.png)
 
 ---
 
@@ -849,12 +862,15 @@ How do multiple nodes agree on a value?
 
 **Raft — Leader Election:**
 
-```
-1. All nodes start as Followers
-2. If a follower doesn't hear from leader → becomes Candidate
-3. Candidate requests votes from other nodes
-4. Majority votes → becomes Leader
-5. Leader sends heartbeats to maintain authority
+```mermaid
+stateDiagram-v2
+    [*] --> Follower: 1. All nodes start as Followers
+    Follower --> Candidate: 2. Heartbeat timeout
+    Candidate --> Candidate: 3. Candidate requests votes
+    Candidate --> Leader: 4. Receives majority votes
+    Candidate --> Follower: Discovers higher term / valid leader
+    Leader --> Follower: Discovers server with higher term
+    Leader --> Leader: 5. Sends periodic heartbeats
 ```
 
 ---
@@ -955,23 +971,20 @@ Large media files?             → Object Storage with CDN
 
 A CDN is a geographically distributed network of servers that delivers content to users from the **nearest edge location**, reducing latency.
 
-![CDN](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/cdn.png)
-
 ---
 
 ## 10.1 How CDN Works
 
-```
-User in Tokyo                        User in New York
-     │                                      │
-     ↓                                      ↓
-  CDN Edge (Tokyo)                    CDN Edge (Virginia)
-     │                                      │
-     │ Cache HIT? ──→ Serve immediately     │ Cache HIT? ──→ Serve immediately
-     │ Cache MISS? ──→ Fetch from Origin    │ Cache MISS? ──→ Fetch from Origin
-     │                                      │
-     └──────────────→ Origin Server ←───────┘
-                    (San Francisco)
+```mermaid
+flowchart TD
+    UserTYO["User in Tokyo"] --> EdgeTYO["CDN Edge (Tokyo)"]
+    UserNYC["User in New York"] --> EdgeVA["CDN Edge (Virginia)"]
+
+    EdgeTYO -- "Cache HIT → Serve immediately" --> UserTYO
+    EdgeVA -- "Cache HIT → Serve immediately" --> UserNYC
+
+    EdgeTYO -- "Cache MISS → Fetch from Origin" --> Origin[("Origin Server (San Francisco)")]
+    EdgeVA -- "Cache MISS → Fetch from Origin" --> Origin
 ```
 
 ---
@@ -1015,28 +1028,26 @@ How to update content when it changes:
 
 Microservices architecture structures an application as a collection of **small, autonomous services** that are independently deployable.
 
-![Microservices](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/microservices.png)
-
 ---
 
 ## 11.1 API Gateway
 
 An API Gateway is the **single entry point** for all client requests in a microservices architecture.
 
-```
-Mobile App ──┐
-Web App   ──┤──→ API Gateway ──┬──→ User Service
-CLI Tool  ──┘     │            ├──→ Order Service
-                  │            ├──→ Payment Service
-                  │            └──→ Notification Service
-                  │
-            Handles:
-            - Authentication
-            - Rate Limiting
-            - Request Routing
-            - Response Aggregation
-            - SSL Termination
-            - Logging
+```mermaid
+flowchart LR
+    Mobile["Mobile App"] --> APIGW
+    Web["Web App"] --> APIGW
+    CLI["CLI Tool"] --> APIGW
+
+    subgraph Gateway["API Gateway"]
+        APIGW["API Gateway<br/>─────────────<br/>• Authentication<br/>• Rate Limiting<br/>• Request Routing<br/>• Response Aggregation<br/>• SSL Termination<br/>• Logging"]
+    end
+
+    APIGW --> UserSvc["User Service"]
+    APIGW --> OrderSvc["Order Service"]
+    APIGW --> PaymentSvc["Payment Service"]
+    APIGW --> NotifSvc["Notification Service"]
 ```
 
 ---
@@ -1049,19 +1060,22 @@ CLI Tool  ──┘     │            ├──→ Order Service
 | **Asynchronous (Message Queue)** | Service A publishes event, Service B consumes | Fire-and-forget, eventual consistency |
 | **Event-Driven**                 | Services react to events                      | Decoupled, scalable                   |
 
-**Synchronous:**
+**Synchronous vs Asynchronous Communication:**
 
-```
-Order Service ──HTTP──→ Payment Service ──HTTP──→ Inventory Service
-                (waits)                    (waits)
-```
+```mermaid
+flowchart TD
+    subgraph Sync["Synchronous (HTTP)"]
+        direction LR
+        S_Order["Order Service"] -- "HTTP (waits)" --> S_Payment["Payment Service"] -- "HTTP (waits)" --> S_Inventory["Inventory Service"]
+    end
 
-**Asynchronous:**
-
-```
-Order Service ──→ Kafka ──→ Payment Service
-                       ──→ Inventory Service
-                       ──→ Notification Service
+    subgraph Async["Asynchronous (Kafka)"]
+        direction LR
+        A_Order["Order Service"] --> Kafka["Kafka"]
+        Kafka --> A_Payment["Payment Service"]
+        Kafka --> A_Inventory["Inventory Service"]
+        Kafka --> A_Notif["Notification Service"]
+    end
 ```
 
 ---
@@ -1084,18 +1098,13 @@ Prevents cascading failures when a downstream service is failing.
 
 **Three States:**
 
-```
-     ┌──────────────────────────────────────────┐
-     │                                          │
-     ↓                                          │
-  ┌──────┐   Failures exceed    ┌──────┐    Timer expires    ┌───────────┐
-  │CLOSED│──── threshold ──────→│ OPEN │─────────────────→   │ HALF-OPEN │
-  └──────┘                      └──────┘                     └───────────┘
-     ↑                             ↑                              │
-     │                             │                              │
-     │                             └── Test request fails ────────┘
-     │                                                            │
-     └────────────── Test request succeeds ───────────────────────┘
+```mermaid
+stateDiagram-v2
+    [*] --> Closed
+    Closed --> Open: Failures exceed threshold
+    Open --> HalfOpen: Timer expires
+    HalfOpen --> Open: Test request fails
+    HalfOpen --> Closed: Test request succeeds
 ```
 
 | State         | Behavior                                            |
@@ -1112,14 +1121,23 @@ Since microservices can't use traditional database transactions across services,
 
 **Example: E-commerce Order**
 
-```
-1. Order Service    → Create Order        ✅
-2. Payment Service  → Charge Payment      ✅
-3. Inventory Service → Reserve Stock      ❌ (fails!)
-   ↓
-   Compensating transactions:
-4. Payment Service  → Refund Payment      ↩️
-5. Order Service    → Cancel Order        ↩️
+```mermaid
+sequenceDiagram
+    autonumber
+    participant OS as Order Service
+    participant PS as Payment Service
+    participant IS as Inventory Service
+
+    Note over OS,IS: 1. Forward Transactions
+    OS->>OS: Create Order ✅
+    OS->>PS: Charge Payment ✅
+    PS->>IS: Reserve Stock ❌ (fails!)
+
+    Note over OS,IS: 2. Compensating Transactions (Rollback)
+    IS-->>PS: Notify Failure
+    PS->>PS: Refund Payment ↩️
+    PS-->>OS: Notify Refund Complete
+    OS->>OS: Cancel Order ↩️
 ```
 
 ---
@@ -1152,18 +1170,17 @@ Building systems that continue operating correctly even when components fail.
 
 ## 12.2 Redundancy & Failover
 
-```
-Active-Passive Failover:
-┌──────────┐     ┌──────────┐
-│ Active   │     │ Passive  │
-│ Server   │────→│ Standby  │  (takes over if active fails)
-└──────────┘     └──────────┘
+```mermaid
+flowchart TD
+    subgraph AP["Active-Passive Failover"]
+        direction LR
+        AP_Active["Active Server"] -- "Takes over if active fails" --> AP_Passive["Passive Standby"]
+    end
 
-Active-Active Failover:
-┌──────────┐     ┌──────────┐
-│ Active   │     │ Active   │
-│ Server 1 │←──→│ Server 2  │  (both handle traffic)
-└──────────┘     └──────────┘
+    subgraph AA["Active-Active Failover"]
+        direction LR
+        AA_S1["Active Server 1"] <--> AA_S2["Active Server 2"]
+    end
 ```
 
 | Pattern            | How                           | Pros                | Cons                     |
@@ -1248,18 +1265,22 @@ OAuth 2.0 is the industry standard for **authorization**. It lets apps access us
 
 **Authorization Code Flow (Most Common):**
 
-```
-1. User clicks "Login with Google"
-     ↓
-2. App redirects to Google's auth page
-     ↓
-3. User logs in and grants permission
-     ↓
-4. Google redirects back with Authorization Code
-     ↓
-5. App exchanges Code for Access Token (server-to-server)
-     ↓
-6. App uses Access Token to call Google APIs
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant App as Client App
+    participant GoogleAuth as Google Auth Server
+    participant GoogleAPI as Google API Server
+
+    User->>App: 1. Clicks "Login with Google"
+    App-->>User: 2. Redirects to Google's auth page
+    User->>GoogleAuth: 3. Logs in and grants permission
+    GoogleAuth-->>App: 4. Redirects back with Authorization Code
+    App->>GoogleAuth: 5. Exchanges Code for Access Token (Server-to-Server)
+    GoogleAuth-->>App: Returns Access Token
+    App->>GoogleAPI: 6. Uses Access Token to call APIs
+    GoogleAPI-->>App: Returns Protected Data
 ```
 
 **OAuth Roles:**
@@ -1307,23 +1328,22 @@ TLS (Transport Layer Security) encrypts communication between client and server.
 
 **TLS Handshake:**
 
-```
-Client                              Server
-  │                                    │
-  │── Client Hello (supported ciphers)─→│
-  │                                    │
-  │←── Server Hello (chosen cipher) ───│
-  │←── Server Certificate ─────────────│
-  │←── Server Key Exchange ────────────│
-  │                                    │
-  │── Client Key Exchange ────────────→│
-  │── Change Cipher Spec ─────────────→│
-  │── Finished ───────────────────────→│
-  │                                    │
-  │←── Change Cipher Spec ─────────────│
-  │←── Finished ───────────────────────│
-  │                                    │
-  │═══ Encrypted Communication ════════│
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Client
+    participant Server
+
+    Client->>Server: Client Hello (supported ciphers)
+    Server-->>Client: Server Hello (chosen cipher)
+    Server-->>Client: Server Certificate
+    Server-->>Client: Server Key Exchange
+    Client->>Server: Client Key Exchange
+    Client->>Server: Change Cipher Spec
+    Client->>Server: Finished
+    Server-->>Client: Change Cipher Spec
+    Server-->>Client: Finished
+    Note over Client,Server: 🔒 Encrypted Communication
 ```
 
 ---
@@ -1447,18 +1467,25 @@ In microservices, a single user request can span multiple services. Tracing show
 
 **Example Trace:**
 
-```
-Trace ID: abc-123
-
-[API Gateway]──────────────────────────────────────────── 200ms total
-  ├─[Auth Service]────── 15ms
-  ├─[User Service]────────────── 45ms
-  │   └─[Database Query]──── 20ms
-  ├─[Order Service]──────────────────── 80ms
-  │   ├─[Inventory Check]──── 25ms
-  │   └─[Payment Service]──────── 50ms ← bottleneck!
-  │       └─[Stripe API]──────── 40ms
-  └─[Notification Service]── 10ms (async)
+```mermaid
+gantt
+    title Distributed Trace (Trace ID: abc-123)
+    dateFormat X
+    axisFormat %s ms
+    section API Gateway
+    API Gateway (Total: 200ms)    :active, 0, 200
+    section Auth Service
+    Auth Service (15ms)           :crit, 5, 20
+    section User Service
+    User Service (45ms)           :20, 65
+    Database Query (20ms)         :30, 50
+    section Order Service
+    Order Service (80ms)          :65, 145
+    Inventory Check (25ms)        :70, 95
+    Payment Service (50ms - Bottleneck) :crit, 95, 145
+    Stripe API (40ms)             :100, 140
+    section Notification Service
+    Notification Service (10ms async) :145, 155
 ```
 
 **Each span contains:**
@@ -1475,28 +1502,24 @@ Trace ID: abc-123
 
 **Typical Production Stack:**
 
-```
-┌──────────────────────────────────────────────────┐
-│                 Applications                     │
-│  (emit logs, metrics, traces)                    │
-└───────┬───────────┬────────────┬─────────────────┘
-        ↓           ↓            ↓
-  ┌──────────┐ ┌──────────┐ ┌──────────┐
-  │ Logs     │ │ Metrics  │ │ Traces   │
-  │ (Loki/   │ │(Prometh- │ │ (Jaeger/ │
-  │  ELK)    │ │eus)     │ │  Zipkin) │
-  └────┬─────┘ └────┬─────┘ └────┬─────┘
-       │            │            │
-       └──────┬─────┘            │
-              ↓                  │
-        ┌──────────┐             │
-        │ Grafana  │←────────────┘
-        │Dashboard │
-        └────┬─────┘
-             ↓
-       ┌───────────┐
-       │ Alerting  │──→ PagerDuty / Slack / Email
-       └───────────┘
+```mermaid
+flowchart TD
+    Apps["Applications<br/>(emit logs, metrics, traces)"]
+
+    Logs["Logs<br/>(Loki / ELK)"]
+    Metrics["Metrics<br/>(Prometheus)"]
+    Traces["Traces<br/>(Jaeger / Zipkin)"]
+
+    Apps --> Logs
+    Apps --> Metrics
+    Apps --> Traces
+
+    Logs --> Grafana["Grafana Dashboard"]
+    Metrics --> Grafana
+    Traces --> Grafana
+
+    Grafana --> Alerting["Alerting"]
+    Alerting --> Notify["PagerDuty / Slack / Email"]
 ```
 
 **Tools Worth Knowing:**
@@ -1541,35 +1564,3 @@ Trace ID: abc-123
 | **Monitoring**     | Metrics, logs, traces             | Prometheus, Grafana, Datadog |
 
 ---
-
-# 🎯 System Design Interview Framework
-
-Use this 4-step framework for any system design interview:
-
-## Step 1: Requirements (5 min)
-
-- **Functional**: What should the system do?
-- **Non-functional**: Scale, latency, availability, consistency
-
-## Step 2: High-Level Design (10 min)
-
-- Draw the major components
-- Define APIs
-- Identify data models
-
-## Step 3: Deep Dive (20 min)
-
-- Database schema and scaling
-- Caching strategy
-- How to handle failures
-- Specific algorithms
-
-## Step 4: Wrap Up (5 min)
-
-- Review trade-offs
-- Discuss bottlenecks
-- Mention monitoring and alerting
-
----
-
-> **💡 Remember:** There is no single "correct" answer in system design. It's about **trade-offs**, **reasoning**, and **communication**.

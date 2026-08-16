@@ -1,9 +1,6 @@
 # Networking Fundamentals
 
 Understanding networking is the foundation of system design. Every distributed system communicates across networks using standardized protocols and architectures.
-
-![How the Internet Works](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/ip.png)
-
 ---
 
 ## 1. What Happens When You Type a URL?
@@ -62,7 +59,6 @@ HTTP (HyperText Transfer Protocol) is the fundamental protocol for transferring 
 
 ## 3. TCP vs UDP
 
-![TCP vs UDP](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/tcp-vs-udp.png)
 
 | Feature | TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |
 | --- | --- | --- |
@@ -90,8 +86,6 @@ sequenceDiagram
 ## 4. DNS (Domain Name System)
 
 DNS maps human-friendly domain names to machine-routable IP addresses.
-
-![DNS Resolution](https://raw.githubusercontent.com/karanpratapsingh/system-design/main/assets/dns.png)
 
 ### Resolution Hierarchy:
 

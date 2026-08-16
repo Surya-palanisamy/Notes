@@ -38,17 +38,25 @@ A Database Management System (DBMS) is software that manages databases, providin
 
 ## Three-Schema Architecture
 
-```
-┌─────────────────────────────────────────┐
-│           External Level                │  ← User Views (View 1, View 2, ...)
-│         (View Schema)                   │
-├─────────────────────────────────────────┤
-│          Conceptual Level               │  ← Logical Structure
-│       (Logical Schema)                  │
-├─────────────────────────────────────────┤
-│           Internal Level                │  ← Physical Storage
-│        (Physical Schema)                │
-└─────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph External["External Level (View Schema)"]
+        direction LR
+        V1["View 1"]
+        V2["View 2"]
+        Vn["View n"]
+    end
+
+    subgraph Conceptual["Conceptual Level (Logical Schema)"]
+        Logical["Logical Structure<br/>(Entities, Relationships, Constraints)"]
+    end
+
+    subgraph Internal["Internal Level (Physical Schema)"]
+        Physical["Physical Storage<br/>(Indexes, Access Paths, Data Files)"]
+    end
+
+    External <--> Conceptual
+    Conceptual <--> Internal
 ```
 
 ## Data Independence
@@ -65,17 +73,15 @@ A Database Management System (DBMS) is software that manages databases, providin
 
 ## DBMS Components
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        DBMS COMPONENTS                       │
-├─────────────────────────────────────────────────────────────┤
-│  Query Processor         │  Parses and optimizes queries    │
-│  Storage Manager         │  Manages disk storage            │
-│  Transaction Manager     │  Handles ACID properties         │
-│  Buffer Manager          │  Manages memory buffers          │
-│  Lock Manager            │  Controls concurrent access      │
-│  Recovery Manager        │  Ensures durability & recovery   │
-└─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    User["Users & Applications"] --> QP["Query Processor<br/>(Parses & Optimizes Queries)"]
+    QP --> TM["Transaction Manager<br/>(Handles ACID Properties)"]
+    TM --> LM["Lock Manager<br/>(Controls Concurrent Access)"]
+    TM --> RM["Recovery Manager<br/>(Ensures Durability & Recovery)"]
+    QP --> BM["Buffer Manager<br/>(Manages Memory Buffers)"]
+    BM --> SM["Storage Manager<br/>(Manages Disk Storage)"]
+    SM --> Disk[("Data & Log Files")]
 ```
 
 ---
@@ -88,12 +94,14 @@ A Database Management System (DBMS) is software that manages databases, providin
 - Parent-child relationships
 - One-to-many relationships only
 
-```
-         [Company]
-        /    |    \
-   [Dept1] [Dept2] [Dept3]
-    /   \
-[Emp1] [Emp2]
+```mermaid
+flowchart TD
+    Company["Company"]
+    Company --> Dept1["Department 1"]
+    Company --> Dept2["Department 2"]
+    Company --> Dept3["Department 3"]
+    Dept1 --> Emp1["Employee 1"]
+    Dept1 --> Emp2["Employee 2"]
 ```
 
 **Pros**: Simple navigation, fast access
@@ -105,11 +113,12 @@ A Database Management System (DBMS) is software that manages databases, providin
 - Allows many-to-many relationships
 - Uses sets to represent relationships
 
-```
-    [Student]─────┬─────[Student]
-        │         │         │
-        ▼         ▼         ▼
-    [Course]   [Course]  [Course]
+```mermaid
+flowchart TD
+    S1["Student 1"] --> C1["Course 1"]
+    S1 --> C2["Course 2"]
+    S2["Student 2"] --> C2
+    S2 --> C3["Course 3"]
 ```
 
 **Pros**: More flexible than hierarchical
@@ -169,12 +178,17 @@ A conceptual data model used to describe the structure of a database.
 - **Strong Entity**: Has its own primary key
 - **Weak Entity**: Depends on another entity for identification
 
-```
-┌───────────────┐        ╔═══════════════╗
-│   Student     │        ║   Dependent   ║
-│  (Strong)     │        ║    (Weak)     ║
-└───────────────┘        ╚═══════════════╝
-     Rectangle          Double Rectangle
+```mermaid
+erDiagram
+    STUDENT ||--o{ DEPENDENT : has
+    STUDENT {
+        int student_id PK
+        string name
+    }
+    DEPENDENT {
+        string dep_name PK
+        string relation
+    }
 ```
 
 #### 2. Attributes
@@ -207,13 +221,11 @@ A conceptual data model used to describe the structure of a database.
 
 ## ER Diagram Notation
 
-```
-┌─────────────┐         ◇─────────◇         ┌─────────────┐
-│   Entity    │─────────│Relationship│───────│   Entity    │
-└─────────────┘         ◇─────────◇         └─────────────┘
-      │
-      │
-    ○─○ (Attribute)
+```mermaid
+flowchart LR
+    E1["Entity 1 (e.g. Student)"] --- R{"Relationship<br/>(e.g. Enrolls)"} --- E2["Entity 2 (e.g. Course)"]
+    A1(["Attribute 1 (ID)"]) --- E1
+    A2(["Attribute 2 (Name)"]) --- E1
 ```
 
 ## Extended ER (EER) Concepts
@@ -222,12 +234,11 @@ A conceptual data model used to describe the structure of a database.
 
 Defining subclasses from a superclass
 
-```
-        [Person]
-           │
-     ┌─────┴─────┐
-     ▼           ▼
-[Employee]   [Customer]
+```mermaid
+flowchart TD
+    Person["Person (Superclass)"]
+    Person --> Employee["Employee (Subclass)"]
+    Person --> Customer["Customer (Subclass)"]
 ```
 
 #### Generalization (Bottom-up)
@@ -238,14 +249,14 @@ Combining subclasses into a superclass
 
 Treating a relationship as an entity
 
-```
-┌─────────────────────────────┐
-│    [Works_On] relationship  │
-│   (Employee works on Project)│
-└──────────────┬──────────────┘
-               │
-               ▼
-        [Monitors] ← Manager monitors Works_On
+```mermaid
+flowchart TD
+    subgraph Aggregation["Works_On (Aggregated Relationship)"]
+        direction LR
+        Emp["Employee"] --- WorksOn{"Works_On"} --- Proj["Project"]
+    end
+    
+    Mgr["Manager"] --- Monitors{"Monitors"} --> Aggregation
 ```
 
 ---
@@ -496,22 +507,16 @@ A transaction is a logical unit of work that contains one or more database opera
 
 ## Transaction States
 
-```
-        ┌──────────┐
-        │  Active  │ ← Transaction executing
-        └────┬─────┘
-             │
-    ┌────────┴────────┐
-    ▼                 ▼
-┌─────────┐     ┌──────────┐
-│Partially│     │  Failed  │ ← Error occurred
-│Committed│     └────┬─────┘
-└────┬────┘          │
-     │               ▼
-     ▼          ┌──────────┐
-┌──────────┐    │ Aborted  │ ← Rolled back
-│Committed │    └──────────┘
-└──────────┘
+```mermaid
+stateDiagram-v2
+    [*] --> Active: Begin Transaction
+    Active --> PartiallyCommitted: Final Operation Executed
+    Active --> Failed: Error / Exception Detected
+    PartiallyCommitted --> Committed: Changes Flushed to Log & Disk
+    PartiallyCommitted --> Failed: Commit Failure
+    Failed --> Aborted: Rollback / Undo Completed
+    Aborted --> [*]
+    Committed --> [*]
 ```
 
 ## Concurrency Problems
@@ -568,9 +573,12 @@ A transaction is a logical unit of work that contains one or more database opera
 
 When two or more transactions wait for each other's locks indefinitely.
 
-```
-Transaction T1: Holds Lock A, Wants Lock B
-Transaction T2: Holds Lock B, Wants Lock A
+```mermaid
+flowchart LR
+    T1["Transaction T1"] -- "Holds" --> LockA["Lock A"]
+    LockA -- "Waited on by" --> T2["Transaction T2"]
+    T2 -- "Holds" --> LockB["Lock B"]
+    LockB -- "Waited on by" --> T1
 ```
 
 **Deadlock Handling**:
@@ -623,12 +631,22 @@ A data structure that improves data retrieval speed at the cost of additional st
 - Most common index type
 - O(log n) search complexity
 
-```
-            [50]
-           /    \
-      [30]        [70]
-     /    \      /    \
-  [10,20] [40] [60] [80,90]
+```mermaid
+flowchart TD
+    Root["[ 50 ]"]
+    N1["[ 30 ]"]
+    N2["[ 70 ]"]
+    L1["[ 10, 20 ]"]
+    L2["[ 40 ]"]
+    L3["[ 60 ]"]
+    L4["[ 80, 90 ]"]
+
+    Root --> N1
+    Root --> N2
+    N1 --> L1
+    N1 --> L2
+    N2 --> L3
+    N2 --> L4
 ```
 
 #### B+ Tree Index
@@ -694,14 +712,17 @@ A data structure that improves data retrieval speed at the cost of additional st
 
 A distributed system can only guarantee two of these three properties:
 
-```
-        Consistency
-           /\
-          /  \
-         /    \
-        /      \
-       /________\
-Availability  Partition Tolerance
+```mermaid
+flowchart TD
+    subgraph CAP["CAP Theorem (Pick Any 2)"]
+        C["Consistency (C)<br/>All nodes see same data"]
+        A["Availability (A)<br/>Every request gets response"]
+        P["Partition Tolerance (P)<br/>Tolerates network failures"]
+    end
+    
+    C <--> A
+    A <--> P
+    P <--> C
 ```
 
 | Property                | Description                           |
@@ -900,9 +921,11 @@ Durability  - Committed = Permanent
 
 ## Isolation Levels (Increasing Strictness)
 
-```
-READ UNCOMMITTED → READ COMMITTED → REPEATABLE READ → SERIALIZABLE
-      (fastest)                                         (safest)
+```mermaid
+flowchart LR
+    RU["READ UNCOMMITTED<br/>⚡ Fastest / Weakest"] --> RC["READ COMMITTED"]
+    RC --> RR["REPEATABLE READ"]
+    RR --> SER["SERIALIZABLE<br/>🔒 Safest / Highest Isolation"]
 ```
 
 ## Key Types

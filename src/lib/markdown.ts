@@ -143,7 +143,8 @@ export const getMarkdownContent = cache(async function getMarkdownContent(filePa
 
       // Mermaid diagrams: output raw markup for client-side rendering
       if (lang === "mermaid") {
-        return `<div class="mermaid">${code}</div>`;
+        const encoded = encodeURIComponent(code);
+        return `<div class="mermaid not-prose" data-graph="${encoded}">${code}</div>`;
       }
 
       let highlighted: string;

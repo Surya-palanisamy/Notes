@@ -666,7 +666,8 @@ td {
 }
 
 /* Mermaid diagram styling */
-.prose .mermaid {
+.prose .mermaid,
+.mermaid {
   @apply my-6 py-6 px-4 rounded-xl overflow-x-auto;
   background-color: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -675,19 +676,73 @@ td {
   align-items: center;
   -webkit-overflow-scrolling: touch;
 }
-.prose .mermaid-rendered {
+
+.prose .mermaid-rendered,
+.mermaid-rendered {
   min-height: 60px;
 }
-.prose .mermaid svg {
+
+.prose .mermaid svg,
+.mermaid svg {
   max-width: 100%;
   height: auto;
 }
-.light .prose .mermaid {
+
+/* Ensure Mermaid text matches Mermaid box calculation dimensions perfectly */
+.mermaid .node foreignObject {
+  overflow: visible !important;
+}
+
+.mermaid .node foreignObject > div {
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label,
+.mermaid text {
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+  font-family: inherit !important;
+}
+
+.mermaid .edgeLabel {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+}
+
+.mermaid .edgeLabel foreignObject {
+  overflow: visible !important;
+}
+
+.mermaid .edgeLabel foreignObject > div {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  padding: 2px 4px !important;
+}
+
+.mermaid .node rect,
+.mermaid .node circle,
+.mermaid .node ellipse,
+.mermaid .node polygon,
+.mermaid .node path {
+  rx: 6px;
+  ry: 6px;
+}
+
+.light .prose .mermaid,
+.light .mermaid {
   background-color: rgba(0, 0, 0, 0.02);
   border-color: rgba(0, 0, 0, 0.08);
 }
+
 @media (max-width: 640px) {
-  .prose .mermaid {
+  .prose .mermaid,
+  .mermaid {
     @apply my-4 py-4 px-3 rounded-lg;
   }
 }
