@@ -44,3 +44,5 @@ A comprehensive guide to database technologies, covering both relational (SQL) a
 - **Basically Available** - System guarantees availability
 - **Soft state** - State may change over time
 - **Eventual consistency** - System becomes consistent eventually
+
+
